@@ -1,0 +1,21 @@
+title: Jeremiah Sturdivant
+url: "https://crdzw4vmty-art.github.io"
+timezone: America/Chicago
+markdown: kramdown
+theme: null
+collections:
+  papers:
+    output: true
+    permalink: /writing/:name/
+defaults:
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
+      kind: Paper
+      topic: Political science
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

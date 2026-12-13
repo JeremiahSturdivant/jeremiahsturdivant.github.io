@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Jeremiah Sturdivant</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.summary | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% unless page.demo %}<meta name="citation_title" content="{{ page.title | escape }}">
+<meta name="citation_author" content="Sturdivant, Jeremiah">
+<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endunless %}
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c1b">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta property="og:image" content="https://crdzw4vmty-art.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/reddit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/figures.css"><link rel="stylesheet" href="/charts.css">
+<script defer src="/figures.js"></script>
+<script defer src="/site.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<link rel="stylesheet" href="/paper.css">
+<script defer src="/charts.js"></script>
+<script defer src="/reader.js"></script>
+</head>
+<body class="reader">
+<header class="nav nav--centre">
+  <div class="wrap mast">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a href="/#top" class="signature" aria-label="Jeremiah Sturdivant home"><img src="/mark.svg" alt="" width="38" height="36">J. Sturdivant</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="/#top" >Home</a>
+      <a href="/#writing" aria-current="page">Writing</a>
+      <a href="/#lab">Data Lab</a>
+      <a href="/#about">About</a>
+    </nav>
+    <div class="actions">
+      <button type="button" id="find" aria-label="Search writing" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20.5 20.5 16 16m2-6a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+      <button class="nav__toggle" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog id="search" aria-labelledby="search-title">
+  <div class="search-head"><label id="search-title" for="query">Search writing</label><button class="round" aria-label="Close search"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <input type="search" id="query" placeholder="Try “AI” or “elections”" autocomplete="off" autofocus>
+  <div id="matches" aria-live="polite"></div>
+</dialog>
+<main id="top" tabindex="-1">
+  <article>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All writing</a>
+    <div class="byline"><span class="tag">{{ page.kind | escape }}</span> · {{ page.topic | escape }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="abstract">{{ page.summary | escape }}</p>
+    <div class="byline tools">
+      <div>{% if page.demo %}AI-assisted teaching example{% else %}Jeremiah Sturdivant{% endif %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></div>
+      <div><button type="button" id="cite"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></svg> Cite</button><button type="button" id="print"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print / PDF</button></div>
+    </div>
+    <div class="citation" hidden>
+      <p id="reference">{% unless page.demo %}Sturdivant, J. {% endunless %}({{ page.date | date: "%Y, %B %-d" }}). {{ page.title | escape }}{% if page.demo %} [AI-assisted teaching example]{% endif %}. {{ page.url | absolute_url }}</p>
+      <button type="button" id="copy">Copy citation</button><span id="copy-status" role="status"></span>
+    </div>
+    <div class="prose">{{ content }}</div>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to writing</a>
+  </article>
+</main>
+<footer class="wrap"><div class="endline"><span>© 2026 Jeremiah Sturdivant</span><a href="https://github.com/crdzw4vmty-art/crdzw4vmty-art.github.io">Site on GitHub <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body>
+</html>

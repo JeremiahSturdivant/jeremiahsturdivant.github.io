@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a0c1b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Writing desk · Jeremiah Sturdivant</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/paper.css">
+  <link rel="stylesheet" href="/figures.css"><link rel="stylesheet" href="/charts.css">
+  <link rel="stylesheet" href="/write.css">
+  <script defer src="/vendor/marked.js"></script>
+  <script defer src="/vendor/purify.js"></script>
+  <script defer src="/figures.js"></script>
+  <script defer src="/charts.js"></script>
+  <script defer src="/write.js"></script>
+</head>
+<body class="desk" data-view="write">
+  <header class="desk-nav">
+    <div class="desk-inner">
+      <a class="desk-logo" href="/" aria-label="J. Sturdivant home"><img src="/mark.svg" alt="" width="38" height="38"><span>J. Sturdivant</span></a>
+      <h1>Writing desk</h1>
+      <div class="desk-actions">
+        <button class="desk-btn" id="new" type="button">New</button>
+        <input hidden type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+        <button class="desk-btn" id="open" type="button">Open<span> file</span></button>
+        <button class="desk-btn primary" type="button" id="export">Export<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <noscript>Enable JavaScript to write and save drafts in this browser.</noscript>
+  <main class="desk-inner">
+    <div class="desk-switch" role="group" aria-label="Writing desk view">
+      <button class="desk-btn" type="button" data-show="write" aria-pressed="true">Write</button>
+      <button class="desk-btn" type="button" data-show="preview" aria-pressed="false">Preview</button>
+    </div>
+    <div class="desk-grid">
+      <section class="manuscript" aria-label="Draft">
+        <div class="desk-meta">
+          <div id="save-state" role="status">Saved in this browser</div>
+          <span id="count">0 words</span>
+        </div>
+        <form id="draft" autocomplete="off">
+          <label class="desk-hidden" for="title">Title</label>
+          <textarea id="title" name="title" rows="1" placeholder="Untitled paper" wrap="soft"></textarea>
+          <div class="fields">
+            <label>Type
+              <select id="kind" name="kind">
+                <option>Paper</option><option>Essay</option><option>Interactive</option><option>Note</option>
+              </select>
+            </label>
+            <label>Topic<input id="topic" name="topic" type="text" placeholder="Political science"></label>
+            <label>Date<input id="date" name="date" type="date" required></label>
+          </div>
+          <label class="abstract" for="summary">Summary</label>
+          <textarea id="summary" name="summary" rows="2" placeholder="What question does this piece answer?"></textarea>
+          <div class="tools" role="group" aria-label="Format text and insert figures">
+            <button type="button" data-insert="heading" aria-label="Section heading" title="Section heading">H2</button>
+            <button type="button" data-insert="bold" aria-label="Bold" title="Bold" class="strong">B</button>
+            <button type="button" data-insert="italic" aria-label="Italic" title="Italic" class="em">I</button>
+            <button type="button" data-insert="link" aria-label="Add link" title="Add link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-3 3M8 10l-3 3a4.25 4.25 0 0 0 6 6l2-2"/></svg></button>
+            <span class="tool-rule"></span>
+            <button type="button" id="figure"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></svg>Figure</button>
+            <button type="button" id="help" aria-label="Markdown guide" title="Markdown guide"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.8a2.5 2.5 0 1 1 3.7 2.2c-1 .5-1.3 1-1.3 2m0 2.5v.1"/></svg></button>
+          </div>
+          <label class="desk-hidden" for="body">Markdown text</label>
+          <textarea id="body" name="body" rows="17" spellcheck="true" placeholder="Start writing in Markdown…"></textarea>
+        </form>
+      </section>
+      <section class="reading" aria-label="Reading preview">
+        <div class="desk-meta"><span>Reading preview</span><button id="expand" class="desk-btn" type="button" aria-pressed="false">Expand</button></div>
+        <article id="preview">
+          <p id="details"></p>
+          <h2 id="headline"></h2>
+          <p id="deck"></p>
+          <div class="prose" id="content"></div>
+        </article>
+        <div id="empty">
+          <svg class="empty-icon" viewBox="0 0 56 56" aria-hidden="true">
+            <path d="M7 39a21 21 0 1 1 42 0M3 39h50M13 45h30m-23 6h16M8 33h40M10 27h36"/>
+          </svg>
+          <p>Your reading preview</p>
+          <span>As you write, the text and interactive figures appear here. Drafts stay in this browser until you export them.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="inserts" aria-labelledby="insert-title">
+    <button class="desk-close" type="button" data-close aria-label="Close">×</button>
+    <h2 id="insert-title">Insert a figure</h2>
+    <p>Choose a figure to add at the cursor. Try it in the reading preview.</p>
+    <button type="button" class="figure-choice" data-insert="chart">Bar chart <span>Replace the rows in the table with your own labels and values.</span></button>
+    <button type="button" class="figure-choice" data-insert="districts">Voting districts <span>Change a map and compare how many seats each party wins.</span></button>
+    <button type="button" class="figure-choice" data-insert="backlog">Benefits backlog <span>Adjust the number of applications and the office’s capacity.</span></button>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="desk-close" type="button" data-close aria-label="Close">×</button>
+    <h2 id="guide-title">Markdown guide</h2>
+    <p>Leave a blank line between paragraphs and before and after every figure.</p>
+    <dl>
+      <dt>Section heading</dt><dd>## Methods</dd>
+      <dt>Subheading</dt><dd>### Data collection</dd>
+      <dt>Emphasis</dt><dd>*italic* or **bold**</dd>
+      <dt>Quotation</dt><dd>&gt; A quoted passage</dd>
+      <dt>Source link</dt><dd>[Source](https://www.census.gov/)</dd>
+      <dt>List item</dt><dd>- First finding</dd>
+    </dl>
+    <p>Use Figure to add a chart. Keep the <code>{: .chart}</code> line directly under the table and cite the data source in the text.</p>
+    <p>Preview is approximate. External images are hidden here. Download a copy before changing browsers or clearing site data.</p>
+  </dialog>
+  <dialog id="publish" aria-labelledby="publish-title">
+    <button class="desk-close" type="button" data-close aria-label="Close">×</button>
+    <h2 id="publish-title">Export your draft</h2>
+    <p>Save a Markdown file for later, or publish it through GitHub.</p>
+    <label for="slug">Filename</label>
+    <div class="slug-row"><input id="slug" type="text" autocapitalize="none" spellcheck="false" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="100"><span>.md</span></div>
+    <p id="export-status" role="status"></p>
+    <div class="export-actions">
+      <button type="button" class="desk-btn primary" id="download">Download .md</button>
+      <button type="button" class="desk-btn" id="copy">Copy Markdown</button>
+    </div>
+    <h3>Publish to the site</h3>
+    <ol>
+      <li>Check the title, summary and date. Download your file.</li>
+      <li>Sign in as the site owner and upload the file to <code>_papers</code>. Use a unique filename for each new piece.</li>
+      <li>Choose <strong>Commit changes</strong>. The source becomes public, and GitHub Pages rebuilds the site.</li>
+    </ol>
+    <a class="desk-btn" href="https://github.com/crdzw4vmty-art/crdzw4vmty-art.github.io/upload/main/_papers" target="_blank" rel="noopener noreferrer">Open GitHub upload ↗</a>
+  </dialog>
+  <dialog id="replace" aria-labelledby="replace-title">
+    <button class="desk-close" type="button" data-close aria-label="Close">×</button>
+    <h2 id="replace-title">Replace this draft?</h2>
+    <p>This will replace the draft saved in this browser. Export a copy first if you want to keep it.</p>
+    <div class="export-actions">
+      <button type="button" class="desk-btn" data-close>Cancel</button>
+      <button type="button" class="desk-btn primary" id="confirm">Replace draft</button>
+    </div>
+  </dialog>
+</body>
+</html>
