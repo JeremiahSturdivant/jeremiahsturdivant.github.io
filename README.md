@@ -1,16 +1,16 @@
 # Jeremiah Sturdivant
 
-[Academic site](https://crdzw4vmty-art.github.io/) · [Writing desk](https://crdzw4vmty-art.github.io/write.html) · [Data Lab](https://crdzw4vmty-art.github.io/#lab)
+[Academic site](https://jeremiahsturdivant.github.io/) · [Writing desk](https://jeremiahsturdivant.github.io/write.html) · [Data Lab](https://jeremiahsturdivant.github.io/#lab)
 
 ## Publish a paper
 
 1. Open the writing desk. Start a draft or open an existing Markdown file. Enter the title, format, topic, date and summary.
 2. Write in Markdown. Use **Figure** to insert an interactive chart or a model. Use the preview to check the result. On mobile, switch between **Write** and **Preview**.
 3. Choose **Export**, then **Download .md**. Keep a local copy. The editor autosaves one draft in the current browser. Anyone with access to the same browser profile can open it. Drafts do not sync across devices.
-4. Select [Open GitHub upload](https://github.com/crdzw4vmty-art/crdzw4vmty-art.github.io/upload/main/_papers). Upload the downloaded file to `_papers`. Verify the file name and select **Commit changes**. Use a unique filename for a new work. Files committed to this repository are public, including the version history.
+4. Select [Open GitHub upload](https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/upload/main/_papers). Upload the downloaded file to `_papers`. Verify the file name and select **Commit changes**. Use a unique filename for a new work. Files committed to this repository are public, including the version history.
 5. After Pages finishes deploying, your paper appears under Writing and in search. For example, `_papers/my-first-paper.md` becomes `/writing/my-first-paper/`. Keep the filename when revising to preserve shared links.
 
-For a correction, open the file under [the papers folder](https://github.com/crdzw4vmty-art/crdzw4vmty-art.github.io/tree/main/_papers) and use GitHub's pencil button, or download the raw file, open it in the writing desk, export it, and update the original file. You can paste **Copy Markdown** into GitHub’s file editor.
+For a correction, open the file under [the papers folder](https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/tree/main/_papers) and use GitHub's pencil button, or download the raw file, open it in the writing desk, export it, and update the original file. You can paste **Copy Markdown** into GitHub’s file editor.
 
 ## Chart syntax
 
