@@ -20,42 +20,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/reddit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/base.css">
-<link rel="stylesheet" href="/figures.css"><link rel="stylesheet" href="/charts.css">
-<script defer src="/figures.js"></script>
-<script defer src="/site.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
-<link rel="stylesheet" href="/paper.css">
-<script defer src="/charts.js"></script>
-<script defer src="/reader.js"></script>
+<link rel="stylesheet" href="/assets/build/site-5TURIWT7.css">
+<script type="module" src="/assets/build/app-FN7A3CEN.js"></script>
 </head>
 <body class="reader">
-<header class="nav nav--centre">
-  <div class="wrap mast">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a href="/#top" class="signature" aria-label="Jeremiah Sturdivant home"><img src="/mark.svg" alt="" width="38" height="36">J. Sturdivant</a>
-    <nav id="navigation" aria-label="Main">
-      <a href="/#top" >Home</a>
-      <a href="/#writing" aria-current="page">Writing</a>
-      <a href="/#lab">Data Lab</a>
-      <a href="/#about">About</a>
-    </nav>
-    <div class="actions">
-      <button type="button" id="find" aria-label="Search writing" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20.5 20.5 16 16m2-6a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
-      <button class="nav__toggle" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-    </div>
-  </div>
-</header>
-<dialog id="search" aria-labelledby="search-title">
-  <div class="search-head"><label id="search-title" for="query">Search writing</label><button class="round" aria-label="Close search"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-  <input type="search" id="query" placeholder="Try “AI” or “elections”" autocomplete="off" autofocus>
-  <div id="matches" aria-live="polite"></div>
-</dialog>
+<div id="head"><link rel="preload" as="image" href="/mark.svg"/><header class="nav solid"><div class="wrap mast"><a class="skip" href="#top">Skip to content</a><a href="/#top" class="signature" aria-label="Jeremiah Sturdivant home"><img src="/mark.svg" alt="" width="40" height="38"/>J. Sturdivant</a><nav id="navigation" aria-label="Main" class=""><a href="/#top">Home</a><a href="/#writing" aria-current="location">Papers</a><a href="/#lab">Data Lab</a><a href="/#about">About</a></nav><div class="actions"><button id="find" aria-label="Search papers" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>Search</span><kbd>⌘ K</kbd></button><button class="burger" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></header></div>
+<div class="progress" aria-hidden="true"></div>
 <main id="top" tabindex="-1">
   <article>
-    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All writing</a>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All papers and notes</a>
     <div class="byline"><span class="tag">{{ page.kind | escape }}</span> · {{ page.topic | escape }}</div>
     <h1>{{ page.title | escape }}</h1>
     <p class="abstract">{{ page.summary | escape }}</p>
@@ -67,10 +40,13 @@
       <p id="reference">{% unless page.demo %}Sturdivant, J. {% endunless %}({{ page.date | date: "%Y, %B %-d" }}). {{ page.title | escape }}{% if page.demo %} [AI-assisted teaching example]{% endif %}. {{ page.url | absolute_url }}</p>
       <button type="button" id="copy">Copy citation</button><span id="copy-status" role="status"></span>
     </div>
+    {% if page.pdf %}
+      <a class="btn attachment" href="{{ page.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' }}">Open full paper (PDF) ↗</a>
+    {% endif %}
     <div class="prose">{{ content }}</div>
-    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to writing</a>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to papers and notes</a>
   </article>
 </main>
-<footer class="wrap"><div class="endline"><span>© 2026 Jeremiah Sturdivant</span><a href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io">Site on GitHub <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+<footer class="wrap"><span>© 2026 Jeremiah Sturdivant</span><a href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io">GitHub<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="#top">Back to top<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></footer>
 </body>
 </html>

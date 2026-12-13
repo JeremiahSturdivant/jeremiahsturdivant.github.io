@@ -19,3 +19,8 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - papers/README.md

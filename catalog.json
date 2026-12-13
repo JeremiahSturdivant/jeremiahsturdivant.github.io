@@ -1,18 +1,58 @@
 ---
 layout: null
 ---
-{% assign entries = site.papers | sort: 'date' | reverse %}
+{%- assign entries = site.papers | sort: 'date' | reverse -%}
+{%- assign uploads = '' | split: '' -%}
+{%- for file in site.static_files -%}
+  {%- assign folder = file.path | slice: 0, 8 -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if folder == '/papers/' and extension == '.pdf' -%}
+    {%- assign uploads = uploads | push: file -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign paths = uploads | map: 'path' -%}
+{%- assign attached = entries | map: 'pdf' -%}
+{%- assign comma = '' -%}
 [
-{% for article in entries %}
+{%- for article in entries -%}
+  {%- assign pdf = '' -%}
+  {%- if paths contains article.pdf -%}
+    {%- assign pdf = article.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' -%}
+  {%- endif -%}
+  {%- assign published = '' -%}
+  {%- if article.date and article.date != site.time -%}
+    {%- assign published = article.date | date: "%Y-%m-%d" -%}
+  {%- endif -%}
+{{ comma }}
 {
  "title": {{ article.title | jsonify }},
  "url": {{ article.url | jsonify }},
- "date": {{ article.date | date: "%Y-%m-%d" | jsonify }},
+ "pdf": {{ pdf | jsonify }},
+ "date": {{ published | jsonify }},
  "kind": {{ article.kind | jsonify }},
  "demo": {{ article.demo | default: false | jsonify }},
  "topic": {{ article.topic | jsonify }},
- "summary": {{ article.summary | jsonify }},
+ "summary": {{ article.summary | default: '' | jsonify }},
  "text": {{ article.content | strip_html | strip_newlines | truncatewords: 1800 | jsonify }}
-}{% unless forloop.last %},{% endunless %}
-{% endfor %}
+}
+{%- assign comma = ',' -%}
+{%- endfor -%}
+{%- for file in uploads -%}
+  {%- if attached contains file.path -%}{%- continue -%}{%- endif -%}
+  {%- assign pdf = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' -%}
+  {%- assign title = file.basename | replace: '_', ' ' | replace: '-', ' ' | strip -%}
+{{ comma }}
+{
+ "title": {{ title | default: file.basename | jsonify }},
+ "url": {{ pdf | jsonify }},
+ "pdf": {{ pdf | jsonify }},
+ "date": "",
+ "kind": "Paper",
+ "demo": false,
+ "topic": "",
+ "summary": "",
+ "text": ""
+}
+{%- assign comma = ',' -%}
+{%- endfor %}
 ]

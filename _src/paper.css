@@ -1,4 +1,3 @@
-/* Reading pages share their text measure, tables and figure rules with the writing desk. */
 .reader main{width:min(810px,100% - 2 * var(--gut));margin:auto;padding-block:calc(var(--nav) + 34px) 80px}
 .reader .back{color:var(--muted);font-size:16px}
 .reader .back:hover{color:var(--pink)}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Jeremiah Sturdivant</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.summary | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% unless page.demo %}<meta name="citation_title" content="{{ page.title | escape }}">
+<meta name="citation_author" content="Sturdivant, Jeremiah">
+<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endunless %}
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c1b">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta property="og:image" content="https://jeremiahsturdivant.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/reddit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="%%CSS%%">
+<script type="module" src="%%JS%%"></script>
+</head>
+<body class="reader">
+<div id="head">%%HEADER%%</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="top" tabindex="-1">
+  <article>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All papers and notes</a>
+    <div class="byline"><span class="tag">{{ page.kind | escape }}</span> · {{ page.topic | escape }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="abstract">{{ page.summary | escape }}</p>
+    <div class="byline tools">
+      <div>{% if page.demo %}AI-assisted teaching example{% else %}Jeremiah Sturdivant{% endif %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></div>
+      <div><button type="button" id="cite"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></svg> Cite</button><button type="button" id="print"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print / PDF</button></div>
+    </div>
+    <div class="citation" hidden>
+      <p id="reference">{% unless page.demo %}Sturdivant, J. {% endunless %}({{ page.date | date: "%Y, %B %-d" }}). {{ page.title | escape }}{% if page.demo %} [AI-assisted teaching example]{% endif %}. {{ page.url | absolute_url }}</p>
+      <button type="button" id="copy">Copy citation</button><span id="copy-status" role="status"></span>
+    </div>
+    {% if page.pdf %}
+      <a class="btn attachment" href="{{ page.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' }}">Open full paper (PDF) ↗</a>
+    {% endif %}
+    <div class="prose">{{ content }}</div>
+    <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to papers and notes</a>
+  </article>
+</main>
+%%FOOTER%%
+</body>
+</html>

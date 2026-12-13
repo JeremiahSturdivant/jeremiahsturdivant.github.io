@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publish a paper · Jeremiah Sturdivant</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="%%CSS%%">
+</head>
+<body class="reader"><main>
+<a class="back" href="/">← Jeremiah Sturdivant</a>
+<h1>Publish a paper</h1>
+<p class="abstract">Sign in to GitHub and upload a PDF. Use the paper title as the filename, then commit the change. The file and its history will be public.</p>
+<p><a class="btn primary" href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/upload/main/papers">Upload a PDF ↗</a></p>
+<a class="inline" href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io#readme">Post a note or add a chart ↗</a>
+<p><a id="recover" class="btn" hidden download="draft.md">Download your previous draft</a></p>
+</main>
+<script>
+try {
+  const d=JSON.parse(localStorage.getItem('js-writing-desk-v1'))
+  if (d && (d.body || d.title || d.summary)) {
+    const a=document.getElementById('recover')
+    const meta=['title','date','kind','topic','summary','demo'].filter(k=>d[k]).map(k=>k+': '+JSON.stringify(d[k]))
+    a.href=URL.createObjectURL(new Blob([['---',...meta,'---','',d.body||''].join('\n')],{type:'text/markdown'}))
+    a.hidden=false
+  }
+} catch {}
+</script></body></html>

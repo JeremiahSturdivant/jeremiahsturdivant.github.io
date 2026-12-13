@@ -1,0 +1,5 @@
+node_modules/
+.taste-skill/
+_site/
+.jekyll-cache/
+.DS_Store

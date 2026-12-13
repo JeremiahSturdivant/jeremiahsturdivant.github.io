@@ -1,140 +1,30 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en" data-motion data-type="software" data-buttons="solid">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeremiah Sturdivant · Political Science</title>
-<meta name="description" content="Political science writing and interactive models by Jeremiah Sturdivant, a student at the University of North Texas interested in government, AI and democracy.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Jeremiah Sturdivant · Political Science">
-<meta property="og:description" content="Writing and interactive explorations of AI, government and political representation.">
-<link rel="canonical" href="https://jeremiahsturdivant.github.io/">
-<link rel="icon" href="/mark.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0c1b">
+<meta name="description" content="Papers, notes, and interactive models about democracy, public policy, and AI by Jeremiah Sturdivant at the University of North Texas.">
+<meta name="theme-color" content="#090b18">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
+<link rel="canonical" href="https://jeremiahsturdivant.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeremiahsturdivant.github.io/">
+<meta property="og:title" content="Jeremiah Sturdivant · Political Science">
+<meta property="og:description" content="Explore an election in 3D, model a benefits backlog, and read papers and notes on public policy.">
 <meta property="og:image" content="https://jeremiahsturdivant.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/miami.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/reddit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/base.css">
-<link rel="stylesheet" href="/figures.css">
-<script defer src="/figures.js"></script>
-<script defer src="/site.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
 <link rel="preload" href="/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home.css">
-<link rel="stylesheet" href="/assets/moments/counter-rolls/moment.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script type="module" src="/assets/moments/moments.js"></script>
+<link rel="preload" href="/fonts/reddit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/build/site-5TURIWT7.css">
+<script type="module" src="/assets/build/app-FN7A3CEN.js"></script>
 </head>
 <body>
-<!-- Academic site • Miami dusk • photo hero • centered navigation • dark band • type close • footer columns • counter-rolls -->
-<header class="nav nav--centre">
-  <div class="wrap mast">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a href="#top" class="signature" aria-label="Jeremiah Sturdivant home"><img src="/mark.svg" alt="" width="38" height="36">J. Sturdivant</a>
-    <nav id="navigation" aria-label="Main">
-      <a href="#top" aria-current="page">Home</a>
-      <a href="#writing">Writing</a>
-      <a href="#lab">Data Lab</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="actions">
-      <button type="button" id="find" aria-label="Search writing" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20.5 20.5 16 16m2-6a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
-      <button class="nav__toggle" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-    </div>
-  </div>
-</header>
-<dialog id="search" aria-labelledby="search-title">
-  <div class="search-head"><label id="search-title" for="query">Search writing</label><button class="round" aria-label="Close search"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-  <input type="search" id="query" placeholder="Try “AI” or “elections”" autocomplete="off" autofocus>
-  <div id="matches" aria-live="polite"></div>
-</dialog>
-<main id="top" tabindex="-1">
-  <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <img class="hero__bg" src="/miami.webp" alt="" width="1983" height="793" fetchpriority="high">
-    <div class="wrap">
-      <div class="hero-text">
-        <div class="hero__text">
-          <p class="eyebrow"><span></span> Political Science</p>
-          <h1 id="hero-h" aria-label="Jeremiah Sturdivant">Jeremiah <em>Sturdivant</em></h1>
-          <p class="hero__lead">I’m a student at the University of North Texas writing about AI, democracy, and public policy.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6.5-1-10 1ZM12 6v14"/></svg> Browse writing</a>
-            <a class="btn btn--secondary" href="#lab"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg> Open Data Lab</a>
-          </div>
-        </div>
-      </div>
-      <a class="feature" href="/writing/district-lines/">
-        <span class="mini-map" aria-hidden="true"><b></b><b></b><b></b><i></i><i></i><b></b><b></b><i></i><b></b><i></i><b></b><i></i><i></i><b></b><b></b><b></b><i></i><b></b><i></i><b></b><b></b><i></i><i></i><i></i><i></i></span>
-        <div><span class="tag">Featured interactive</span><strong>How district lines change an election</strong></div>
-        <div class="stats" data-moment="counter-rolls">
-          <span><b data-count>25</b> voters</span>
-          <span><b data-count>5</b> districts</span>
-          <span><b data-count>3</b> maps</span>
-        </div>
-        <span class="round"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-      </a>
-    </div>
-  </section>
-  <section class="section" id="writing" aria-labelledby="writing-title">
-    <div class="wrap">
-      <div class="row-head">
-        <h2 id="writing-title">Writing</h2>
-        <div id="filters" role="group" aria-label="Filter by format"></div>
-      </div>
-      <div id="articles" class="archive" aria-live="polite">
-        <a href="/writing/ai-and-appeals/">Who can challenge an automated decision?</a>
-        <a href="/writing/district-lines/">How district lines change an election</a>
-        <a href="/writing/benefits-backlog/">What would it take to clear a benefits backlog?</a>
-      </div>
-      <div id="pagination" hidden>
-        <button type="button" id="prev"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Newer</button><span></span><button type="button" id="next">Older <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="lab" aria-labelledby="lab-h">
-    <div class="wrap">
-      <div class="lab-layout">
-        <div class="lab-info">
-          <h2 id="lab-h">Data Lab</h2>
-          <p>Run a hypothetical election or manage a benefits office. Change one assumption and see what happens.</p>
-          <div class="models" role="group" aria-label="Select an interactive">
-            <button type="button" data-show="districts" aria-pressed="true">District lines <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-            <button type="button" data-show="backlog" aria-pressed="false">Benefits backlog <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-          </div>
-          <a class="inline" id="lab-link" href="/writing/district-lines/">Read the explanation <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        </div>
-        <div class="app__pane">
-          <div data-figure="districts"></div>
-          <div data-figure="backlog" hidden></div>
-        </div>
-      </div>
-      <noscript>Enable JavaScript to use the models. Each written explanation also includes the calculations.</noscript>
-    </div>
-  </section>
-</main>
-<footer class="closing" id="about">
-  <div class="wrap">
-    <div class="bio">
-      <h2>About me</h2>
-      <div class="bio-copy">
-        <p>I’m Jeremiah, a political science student at the University of North Texas. I’m interested in what happens between a law passing and somebody getting the help it promises.</p>
-        <p>That’s why I’m drawn to questions about how public agencies use AI, who can challenge a decision, and how political representation works.</p>
-      </div>
-      <a class="inline" href="#writing">Browse writing <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-    </div>
-    <div>
-      <div class="footnav">
-        <a href="#top" class="signature"><img src="/mark.svg" alt="" width="38" height="36">J. Sturdivant</a>
-        <nav aria-label="Footer"><a href="#writing">Writing</a><a href="#lab">Data Lab</a><a href="/write.html">Writing desk</a></nav>
-      </div>
-      <div class="endline"><span>© 2026 Jeremiah Sturdivant</span><a href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io">Site on GitHub <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </div>
-  </div>
-</footer>
+<div id="root"><link rel="preload" as="image" href="/mark.svg"/><header class="nav "><div class="wrap mast"><a class="skip" href="#writing">Skip to content</a><a href="/#top" class="signature" aria-label="Jeremiah Sturdivant home"><img src="/mark.svg" alt="" width="40" height="38"/>J. Sturdivant</a><nav id="navigation" aria-label="Main" class=""><a href="/#top" aria-current="location">Home</a><a href="/#writing">Papers</a><a href="/#lab">Data Lab</a><a href="/#about">About</a></nav><div class="actions"><button id="find" aria-label="Search papers" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>Search</span><kbd>⌘ K</kbd></button><button class="burger" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></header><main><section class="hero" id="top" data-enter=""><div class="vista"><div class="art"><div class="frame"><canvas aria-hidden="true"></canvas></div></div><div class="wrap intro"><div class="kicker">Political science</div><h1><span>Jeremiah</span> <em>Sturdivant</em></h1><p>I’m a student at the University of North Texas writing about democracy, AI, and public policy.</p><div class="routes"><a class="btn primary" href="#writing">Browse papers <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a class="btn" href="#lab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" aria-hidden="true"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></svg>Data Lab</a></div></div></div><div class="wrap"><a class="feature" href="#city" aria-haspopup="dialog"><svg class="city-icon" viewBox="0 0 92 80" aria-hidden="true"><path d="M2 56L46 34L90 56L46 78Z" stroke="#65eade" fill="#0a1523"></path><g transform="translate(46 42)" stroke="#65eade" stroke-width=".85"><path d="M-5 0V-16l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -16l5 -2.5 5 2.5 -5 2.5Z" fill="#65eade"></path><path d="M0 2.5v-16l5 -2.5v16Z" fill="#65eade" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(60 49)" stroke="#65eade" stroke-width=".85"><path d="M-5 0V-29l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -29l5 -2.5 5 2.5 -5 2.5Z" fill="#65eade"></path><path d="M0 2.5v-29l5 -2.5v29Z" fill="#65eade" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -17l3 1.5m2 0 3 -1.5"></path><path d="M-4 -20.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -24l3 1.5m2 0 3 -1.5"></path><path d="M-4 -27.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(74 56)" stroke="#ff79a5" stroke-width=".85"><path d="M-5 0V-15l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -15l5 -2.5 5 2.5 -5 2.5Z" fill="#ff79a5"></path><path d="M0 2.5v-15l5 -2.5v15Z" fill="#ff79a5" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(32 49)" stroke="#65eade" stroke-width=".85"><path d="M-5 0V-23l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -23l5 -2.5 5 2.5 -5 2.5Z" fill="#65eade"></path><path d="M0 2.5v-23l5 -2.5v23Z" fill="#65eade" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -17l3 1.5m2 0 3 -1.5"></path><path d="M-4 -20.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(46 56)" stroke="#ff79a5" stroke-width=".85"><path d="M-5 0V-46l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -46l5 -2.5 5 2.5 -5 2.5Z" fill="#ff79a5"></path><path d="M0 2.5v-46l5 -2.5v46Z" fill="#ff79a5" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -17l3 1.5m2 0 3 -1.5"></path><path d="M-4 -20.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -24l3 1.5m2 0 3 -1.5"></path><path d="M-4 -27.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -31l3 1.5m2 0 3 -1.5"></path><path d="M-4 -34.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -38l3 1.5m2 0 3 -1.5"></path><path d="M-4 -41.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(60 63)" stroke="#65eade" stroke-width=".85"><path d="M-5 0V-32l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -32l5 -2.5 5 2.5 -5 2.5Z" fill="#65eade"></path><path d="M0 2.5v-32l5 -2.5v32Z" fill="#65eade" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -17l3 1.5m2 0 3 -1.5"></path><path d="M-4 -20.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -24l3 1.5m2 0 3 -1.5"></path><path d="M-4 -27.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(18 56)" stroke="#65eade" stroke-width=".85"><path d="M-5 0V-11l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -11l5 -2.5 5 2.5 -5 2.5Z" fill="#65eade"></path><path d="M0 2.5v-11l5 -2.5v11Z" fill="#65eade" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(32 63)" stroke="#ff79a5" stroke-width=".85"><path d="M-5 0V-22l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -22l5 -2.5 5 2.5 -5 2.5Z" fill="#ff79a5"></path><path d="M0 2.5v-22l5 -2.5v22Z" fill="#ff79a5" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path><path d="M-4 -13.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -17l3 1.5m2 0 3 -1.5"></path><path d="M-4 -20.5l3 1.5m2 0 3 -1.5"></path></g><g transform="translate(46 70)" stroke="#ff79a5" stroke-width=".85"><path d="M-5 0V-13l5 -2.5 5 2.5V0l-5 2.5Z" fill="#0a1020"></path><path d="M-5 -13l5 -2.5 5 2.5 -5 2.5Z" fill="#ff79a5"></path><path d="M0 2.5v-13l5 -2.5v13Z" fill="#ff79a5" opacity=".4"></path><path d="M-4 -3l3 1.5m2 0 3 -1.5"></path><path d="M-4 -6.5l3 1.5m2 0 3 -1.5"></path><path d="M-4 -10l3 1.5m2 0 3 -1.5"></path></g></svg><span class="feature-title"><small>Interactive model</small><b>Election City</b></span><span class="hook" data-moment="counter-rolls">Can <span data-count="">52%</span> of the vote win just one seat?</span><span class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>Explore in 3D<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></div></section><section id="writing" class="wrap section"><div class="heading"><h2>Papers <em>&amp; notes</em></h2><div class="seg" role="group" aria-label="Filter by format"><button aria-pressed="true">All</button></div></div><div aria-live="polite" class="shelf"><p>Loading papers…</p></div></section><section id="lab"><div class="wrap section lab-grid"><div><h2>Data <em>Lab</em></h2><p>What changes when you move a district line or hire another reviewer? Try both with simulated data.</p><div role="group" aria-label="Select a model" class="chooser"><button aria-pressed="true"><span>Voting districts</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button aria-pressed="false"><span>Benefits backlog</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div><div class="under"><button class="link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>Explore in 3D</button><a class="link" href="/writing/district-lines/">Read the explainer<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><div class="demo"></div></div></section><section id="about" class="wrap section"><div><h2>About <em>me</em></h2><p>I’m Jeremiah Sturdivant, a political science student at the University of North Texas.</p><p>I’m interested in who gets represented, how public agencies make decisions, and what happens when governments put AI in charge of part of that process.</p><a class="link" href="#writing">Browse papers and notes<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div><div class="sunset"></div></section></main><footer class="wrap"><span>© 2026 Jeremiah Sturdivant</span><a href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io">GitHub<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="#top">Back to top<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></footer></div>
+<noscript><p class="wrap">Interactive models and search require JavaScript. <a href="https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/tree/main/papers">Browse PDFs on GitHub</a>.</p></noscript>
 </body>
 </html>
