@@ -5,6 +5,8 @@ if(byId('root')){
   hydrateRoot(byId('root'),<Home/>)
 } else if(byId('head')){
   hydrateRoot(byId('head'),<Header reader/>)
+}
+if(byId('cite')){
   const progress=document.querySelector<HTMLElement>('.progress')!
   function read(){
     const range=document.documentElement.scrollHeight-innerHeight

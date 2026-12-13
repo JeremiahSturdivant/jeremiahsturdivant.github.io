@@ -10,9 +10,9 @@ function Seats({counts}:{counts:Map<string,number>}){
   const n=Array.from(counts.values())
   return <svg viewBox="0 0 280 42" className="seatChart" role="img" aria-label={n.map((v,i)=>'District '+(i+1)+', '+v+' to '+(5-v)).join('. ')}>
     {cells.map(d=><g key={d} transform={'translate('+scale(d)+' 0)'}>
-      <rect y="1" width={scale.bandwidth()} height="30" rx="4" fill={n[d]>=3?'var(--aqua)':'var(--pink)'}/>
-      <text x={scale.bandwidth()/2} y="21" textAnchor="middle" fontSize="14" fontWeight="700" fill="#090c1b">{n[d]>=3?'A':'B'}</text>
-      {cells.map(i=><circle key={i} cx={7+i*9.5} cy="38" r="2.5" fill={i<n[d]?'var(--aqua)':'var(--pink)'}/>)}
+      <rect y="1" width={scale.bandwidth()} height="30" rx="4" fill={n[d]>=3?'var(--accent)':'var(--alt)'}/>
+      <text x={scale.bandwidth()/2} y="21" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--on-accent)">{n[d]>=3?'A':'B'}</text>
+      {cells.map(i=><circle key={i} cx={7+i*9.5} cy="38" r="2.5" fill={i<n[d]?'var(--accent)':'var(--alt)'}/>)}
     </g>)}
   </svg>
 }
@@ -31,12 +31,21 @@ export default function Election({close}:{close:()=>void}){
   const flat=map||fallback
   useEffect(()=>{
     const surface=canvas.current!
+    const context=surface.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
+    if(!context){setFallback(true);return}
     let cancelled=false
-    const fail=()=>setFallback(true)
+    const fail=()=>{
+      if(cancelled)return
+      cancelled=true
+      city.current?.dispose()
+      city.current=null
+      point(null)
+      setFallback(true)
+    }
     surface.addEventListener('webglcontextlost',fail)
     import('./city').then(({createCity})=>{
       if(cancelled)return
-      city.current=createCity(surface,change,point,matchMedia('(prefers-reduced-motion: reduce)').matches)
+      city.current=createCity(surface,context,change,point,matchMedia('(prefers-reduced-motion: reduce)').matches,fail)
       ready(true)
     }).catch(fail)
     return ()=>{cancelled=true;surface.removeEventListener('webglcontextlost',fail);city.current?.dispose()}
@@ -46,11 +55,11 @@ export default function Election({close}:{close:()=>void}){
   return <div className="e-inner">
     <div className="e-head">
       <span className="kicker">Data Lab</span>
-      <button className="circle" aria-label="Close Election City" onClick={close}><X/></button>
+      <button autoFocus className="circle" aria-label="Close Election City" onClick={close}><X/></button>
     </div>
     <div className="e-body">
       <div className="e-info">
-        <h2>Election <em>City</em></h2>
+        <h2>Election City</h2>
         <p>25 voters. Five districts. One seat each. Switch the map to see who wins without changing a single vote.</p>
         <div className="seg" role="group" aria-label="District map">{(Object.keys(plans) as Plan[]).map(p=>
           <button key={p} aria-pressed={p===plan} onClick={()=>setPlan(p)}>{p}</button>)}</div>
@@ -66,8 +75,8 @@ export default function Election({close}:{close:()=>void}){
           {flat&&<div className="e-flat" role="group" aria-label="Change a vote">
             {votes.map((v,i)=>{
               const district=plans[plan][i]
-              return <button key={i} onClick={()=>change(i)} aria-label={'Voter '+(i+1)+', district '+district+', party '+v+'. Switch party'}
-                onFocus={()=>point(i)} onBlur={()=>point(null)} style={{background:v==='A'?'var(--aqua)':'var(--pink)',
+              return <button key={i} onClick={()=>change(i)} aria-label={v+district+', voter '+(i+1)+'. Party '+v+', district '+district+'. Switch party'}
+                onFocus={()=>point(i)} onBlur={()=>point(null)} style={{background:v==='A'?'var(--accent)':'var(--alt)',
                 borderRightWidth:i%5!==4&&plans[plan][i+1]!==district?7:1,
                 borderBottomWidth:i<20&&plans[plan][i+5]!==district?7:1}}>{v}<sup>{district}</sup></button>
             })}

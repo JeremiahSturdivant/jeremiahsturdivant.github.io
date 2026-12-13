@@ -117,7 +117,7 @@ export function Districts() {
           return <button key={i} type="button" data-party={party} data-district={id}
             style={{ borderColor: borders.map(edge => edge ? 'var(--ink)' : 'transparent').join(' ') }}
             tabIndex={active === i ? 0 : -1}
-            aria-label={`Row ${row + 1}, column ${col + 1}, district ${id}, party ${party}. Change party`}
+            aria-label={`${id}${party}, row ${row + 1}, column ${col + 1}. District ${id}, party ${party}. Switch party`}
             onKeyDown={event => move(event, i)}
             onClick={() => {
               setActive(i)
@@ -224,9 +224,9 @@ function Projection({ rows, week, select }: {rows: Week[], week: number, select:
         <path d={fill(rows) ?? ''} fill={`url(#${id})`} />
         <path d={path(rows) ?? ''} stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" fill="none" />
         {rows.map(d => <circle key={d.week} fill="currentColor" cx={x(d.week)} cy={y(d.pending)} r="2.8" />)}
-        <path d={`M${x(week)} ${top}V${bottom}`} stroke="var(--pink)" strokeDasharray="3 4" />
-        <circle cx={x(week)} cy={y(pending)} r="11" fill="var(--pink)" fillOpacity=".22" />
-        <circle cx={x(week)} cy={y(pending)} r="5" fill="var(--pink)" stroke="var(--ink)" strokeWidth="1.5" />
+        <path d={`M${x(week)} ${top}V${bottom}`} stroke="var(--alt)" strokeDasharray="3 4" />
+        <circle cx={x(week)} cy={y(pending)} r="11" fill="var(--alt)" fillOpacity=".22" />
+        <circle cx={x(week)} cy={y(pending)} r="5" fill="var(--alt)" stroke="var(--ink)" strokeWidth="1.5" />
       </svg>
       <input type="range" min={0} max={weeks} step={1} value={week}
         style={{ left: left - 8, width: `calc(100% - ${width - right + left - 16}px)` }}
@@ -352,7 +352,7 @@ export function TableChart({ columns, rows }: TableProps) {
           <b>{value}{percent && !value.endsWith('%') ? '%' : ''}</b>
           <div className="rm-track" aria-hidden="true">
             <span style={{ left: x(Math.min(n, 0)) + '%', width: Math.abs(x(n) - x(0)) + '%',
-              background: n < 0 ? 'var(--pink)' : 'var(--aqua)' }} />
+              background: n < 0 ? 'var(--alt)' : 'var(--accent)' }} />
             <i style={{ left: x(0) + '%' }} />
           </div>
         </div>)}

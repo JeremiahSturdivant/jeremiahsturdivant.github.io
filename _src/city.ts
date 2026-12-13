@@ -4,8 +4,8 @@ import * as THREE from 'three'
 // single colored mesh per plot so switching parties costs one tint change.
 const azimuth = .56
 const elevation = .959
-const mint = new THREE.Color('#61ead9')
-const rose = new THREE.Color('#ff77a5')
+const blue = new THREE.Color('#68b7ff')
+const amber = new THREE.Color('#ffae6b')
 const highlight = new THREE.Color('#ffffff')
 
 type Block = (x: number, y: number, z: number, w: number, h: number, d: number, color: number) => void
@@ -155,11 +155,15 @@ function haloMap() {
 
 export function createCity(
   canvas: HTMLCanvasElement,
+  context: WebGL2RenderingContext,
   choose: (index: number) => void,
   hover: (index: number | null) => void,
   reduce: boolean,
+  fallback: () => void,
 ) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' })
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
+  // Dispose only after Three has finished the current draw.
+  renderer.debug.onShaderError = () => queueMicrotask(fallback)
   const camera = new THREE.OrthographicCamera(-4, 4, 4, -4, .1, 35)
   const scene = new THREE.Scene()
   const base = island()
@@ -223,7 +227,7 @@ export function createCity(
 
     towers.forEach((item, i) => {
       const { tower, glow, tint } = item
-      const goal = votes[i] === 'A' ? mint : rose
+      const goal = votes[i] === 'A' ? blue : amber
       tint.r = toward(tint.r, goal.r)
       tint.g = toward(tint.g, goal.g)
       tint.b = toward(tint.b, goal.b)
@@ -263,7 +267,7 @@ export function createCity(
       districts = nextDistricts
     }
     towers.forEach((item, i) => {
-      if (!votes) item.tint.copy(nextVotes[i] === 'A' ? mint : rose)
+      if (!votes) item.tint.copy(nextVotes[i] === 'A' ? blue : amber)
       else if (votes[i] !== nextVotes[i] && !reduce) item.kick = .36
     })
     votes = nextVotes
