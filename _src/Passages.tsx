@@ -1,4 +1,5 @@
 import {useId,useState,type ReactNode} from 'react'
+import {flushSync} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {ChevronDown} from 'lucide-react'
 import {csvParse,extent,line,max,min,range,scaleLinear} from 'd3'
@@ -169,15 +170,20 @@ const examples:Record<string,()=>ReactNode>={
 
 // Only enhance marked passages. The submitted text, caption order and image
 // nodes stay intact, including for print and when JavaScript is unavailable.
-export function enhancePaper(paper:HTMLElement,loadOriginals:()=>void){
-  for(const paragraph of paper.querySelectorAll<HTMLElement>('p[data-example]')){
-    const example=examples[paragraph.id]
-    if(!example)continue
-    const chart=document.createElement('div')
-    chart.className='reading-chart'
-    paragraph.after(chart)
-    createRoot(chart).render(example())
+export function enhancePaper(paper:HTMLElement){
+  function mountCharts(){
+    for(const paragraph of paper.querySelectorAll<HTMLElement>('p[data-example]')){
+      const example=examples[paragraph.id]
+      if(!example)continue
+      const chart=document.createElement('div')
+      chart.className='reading-chart'
+      paragraph.after(chart)
+      createRoot(chart).render(example())
+    }
   }
+  // A link near the end of a paper needs the charts' final height before scrolling.
+  if(location.hash)flushSync(mountCharts)
+  else mountCharts()
 
   if(!paper.querySelector('.reading-chart'))return
   const figures=Array.from(paper.querySelectorAll<HTMLElement>('figure[id]')).filter(f=>f.querySelector('.visual'))
@@ -188,7 +194,6 @@ export function enhancePaper(paper:HTMLElement,loadOriginals:()=>void){
   button.setAttribute('aria-controls',figures.map(f=>f.id).join(' '))
   const label=figures.length===1?'original figure':'original figures 1–'+figures.length
   function show(open:boolean){
-    if(open)loadOriginals()
     button.setAttribute('aria-expanded',String(open))
     button.textContent=(open?'Hide ':'Show ')+label
     for(const figure of figures)figure.classList.toggle('folded',!open)

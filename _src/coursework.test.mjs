@@ -72,6 +72,10 @@ for(const source of originals){
     assert.equal(textDigest(text),source.text)
     const images=[...body.matchAll(/<img src="(\/assets\/originals\/[^"]+)"/g)]
     assert.equal(digest(Buffer.concat(images.map(([,url])=>readFileSync(site+url)))),source.images)
+    // Print dialogs can capture deferred images before the full PNG has arrived.
+    for(const [,url] of images){
+      assert.ok(body.includes('<img src="'+url+'" loading="eager" fetchpriority="low"'),url)
+    }
   })
 
   test(source.slug+' preserves the submitted PDF text',t=>{

@@ -22,17 +22,12 @@ if(byId('cite')){
     box.hidden=!box.hidden
     cite.setAttribute('aria-expanded',String(!box.hidden))
   }
-  // The originals may still be folded away when a reader goes straight to print.
+  // Wait for the full-resolution originals on slow connections.
   const originals=Array.from(document.querySelectorAll<HTMLImageElement>('.submission .visual img'))
-  function loadOriginals(){
-    for(const image of originals)image.loading='eager'
-  }
-  addEventListener('beforeprint',loadOriginals)
   const printButton=byId('print') as HTMLButtonElement
   printButton.onclick=async()=>{
     printButton.disabled=true
     try{
-      loadOriginals()
       await Promise.allSettled(originals.map(image=>image.decode()))
       print()
     }finally{
@@ -46,7 +41,7 @@ if(byId('cite')){
   }
   const paper=document.querySelector<HTMLElement>('.submission')
   if(paper?.querySelector('p[data-example]')){
-    import('./Passages').then(({enhancePaper})=>enhancePaper(paper,loadOriginals))
+    import('./Passages').then(({enhancePaper})=>enhancePaper(paper))
       .catch(()=>{ /* The complete submission is readable without the charts. */ })
   }
   if(document.querySelector('table.chart'))import('./Models').then(({TableChart})=>{
