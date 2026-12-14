@@ -11,23 +11,26 @@
 <title>{{ page.title | escape }} · Jeremiah Sturdivant</title>
 <meta name="description" content="{{ page.summary | escape }}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.summary | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-{% unless page.demo %}<meta name="citation_title" content="{{ page.title | escape }}">
+<meta name="citation_title" content="{{ page.title | escape }}">
 <meta name="citation_author" content="Sturdivant, Jeremiah">
-<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endunless %}
+{% if page.pdf %}<meta name="citation_pdf_url" content="{{ page.pdf | absolute_url | escape }}">{% endif %}
+{% unless page.undated %}<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endunless %}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <meta property="og:image" content="https://jeremiahsturdivant.github.io/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="672">
-<meta property="og:image:alt" content="Jeremiah Sturdivant’s political science portfolio, with a blue glass globe and the Election City model.">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="756">
+<meta property="og:image:alt" content="Jeremiah Sturdivant’s political science portfolio, with a blue glass globe and a map of Texas.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="%%CSS%%">
 <script type="module" src="%%JS%%"></script>
+<noscript><style>.reader .actions,.reader .progress,.reader .tools>div:last-child{display:none!important}</style></noscript>
 </head>
 <body class="reader">
 <div id="head">%%HEADER%%</div>
@@ -35,21 +38,33 @@
 <main id="top" tabindex="-1">
   <article>
     <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All papers and notes</a>
-    <div class="byline"><span class="tag">{{ page.kind | escape }}</span> · {{ page.topic | escape }}</div>
+    <div class="byline classification">
+      <span class="tag">{{ page.kind | escape }}</span>
+      {% if page.origin %} · {{ page.origin | escape }}{% endif %}
+      {% if page.interactive and page.kind != 'Interactive' %} · Interactive{% endif %}
+      {% if page.topic %} · {{ page.topic | escape }}{% endif %}
+    </div>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.credits %}
+    <div class="credits">{% for line in page.credits %}<p>{{ line | escape }}</p>{% endfor %}</div>
+    {% elsif page.summary %}
     <p class="abstract">{{ page.summary | escape }}</p>
+    {% endif %}
     <div class="byline tools">
-      <div>{% if page.demo %}AI-assisted teaching example{% else %}Jeremiah Sturdivant{% endif %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></div>
+      {% unless page.credits %}<div>Jeremiah Sturdivant{% unless page.undated %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endunless %}</div>{% endunless %}
+      {% if page.pdf or page.csv %}
+      <div class="resources">
+        {% if page.pdf %}<a class="link" href="{{ page.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' }}" download>Download PDF</a>{% endif %}
+        {% if page.csv %}<a class="link" href="{{ page.csv | escape }}" download>Chart data (CSV)</a>{% endif %}
+      </div>
+      {% endif %}
       <div><button type="button" id="cite"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></svg> Cite</button><button type="button" id="print"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print / PDF</button></div>
     </div>
     <div class="citation" hidden>
-      <p id="reference">{% unless page.demo %}Sturdivant, J. {% endunless %}({{ page.date | date: "%Y, %B %-d" }}). {{ page.title | escape }}{% if page.demo %} [AI-assisted teaching example]{% endif %}. {{ page.url | absolute_url }}</p>
+      <p id="reference">Sturdivant, J. ({% if page.undated %}n.d.{% else %}{{ page.date | date: "%Y, %B %-d" }}{% endif %}). {{ page.title | escape }}{% if page.origin == 'Coursework' %} [Coursework]{% endif %}. {{ page.url | absolute_url }}</p>
       <button type="button" id="copy">Copy citation</button><span id="copy-status" role="status"></span>
     </div>
-    {% if page.pdf %}
-      <a class="btn attachment" href="{{ page.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' }}">Open full paper (PDF) ↗</a>
-    {% endif %}
-    <div class="prose">{{ content }}</div>
+    <div class="prose{% if page.submitted %} submission{% endif %}">{{ content }}</div>
     <a class="back inline" href="/#writing"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to papers and notes</a>
   </article>
 </main>

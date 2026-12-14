@@ -3,7 +3,7 @@ import {writeFile, rm, readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 
 const dir = 'assets/build'
-const common = {bundle:true, format:'esm', jsx:'automatic'}
+const common = {bundle:true, format:'esm', jsx:'automatic', loader:{'.csv':'text'}}
 await rm(dir, {recursive:true, force:true})
 const result = await build({...common, entryPoints:['_src/app.tsx','_src/site.css'], outdir:dir,
   splitting:true, target:'es2020', legalComments:'linked', charset:'utf8', minify:true,

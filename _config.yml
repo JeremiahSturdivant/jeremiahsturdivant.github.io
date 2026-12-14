@@ -16,6 +16,7 @@ defaults:
       kind: Paper
       topic: Political science
 exclude:
+  - AGENTS.md
   - README.md
   - Gemfile
   - Gemfile.lock

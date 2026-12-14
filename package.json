@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:papers": "node --test _src/coursework.test.mjs",
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && node _src/build.mjs"
   },

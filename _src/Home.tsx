@@ -1,18 +1,21 @@
-import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEventHandler, type PointerEvent, type ReactNode} from 'react'
-import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,Box,ChartNoAxesCombined,FileText,Menu,Moon,Search,Sun,X} from 'lucide-react'
+import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react'
+import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,ChartNoAxesCombined,FileText,Menu,Moon,Search,Sun,X} from 'lucide-react'
 import {Globe} from './Globe'
-import {Tide, Field, Cover, CityIcon} from './Prints'
+import {Tide, Field, Cover, TexasMark} from './Prints'
+import {studies} from './studies'
 
 export const repo = "https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io"
 const links = [['top','Home'],['writing','Papers'],['lab','Data Lab'],['about','About']]
-const models = [
-  {title:'Voting districts', slug:'district-lines'},
-  {title:'Benefits backlog', slug:'benefits-backlog'}
-]
-const Districts = lazy(()=>import('./Models').then(m=>({default:m.Districts})))
-const Backlog = lazy(()=>import('./Models').then(m=>({default:m.Backlog})))
-const Election = lazy(()=>import('./Election'))
-type Entry = {title:string,url:string,date:string,summary:string,kind:string,topic:string,demo:boolean,pdf:string,text:string}
+const Explorer = lazy(()=>import('./Figures'))
+type Entry = {
+  title:string, url:string, date:string, summary:string, kind:string, topic:string,
+  origin:string, interactive:boolean, pdf:string, text:string
+}
+const formats = ['All','Paper','Essay','Note','Interactive']
+const origins = ['All','Coursework','Independent']
+const tags = (item:Entry) => [
+  item.kind, item.origin, item.interactive && item.kind!=='Interactive' && 'Interactive', item.topic
+].filter(Boolean).join(' · ')
 let pending:Promise<Entry[]> | undefined
 function useCatalog() {
   const [list,setList]=useState<Entry[]>()
@@ -24,7 +27,7 @@ function useCatalog() {
       if(!r.ok) throw Error('catalog')
       return r.json() as Promise<Entry[]>
     }).then(entries=>entries.filter(item=>item.title && /^\/(?!\/)/.test(item.url))
-      .sort((a,b)=>Number(!!a.demo)-Number(!!b.demo) || (b.date||'').localeCompare(a.date||'')))
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||'')))
     pending.then(l=>{if(active)setList(l)}).catch(()=>{pending=undefined;if(active)setError(true)})
     return ()=>{active=false}
   },[cycle])
@@ -32,9 +35,8 @@ function useCatalog() {
   return {list,status}
 }
 const date=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
-const format=(item:Entry)=>item.url===item.pdf?'PDF':item.kind
 const matches=(item:Entry,q:string)=>q.toLowerCase().trim().split(/\s+/).every(term=>
-  [item.title,item.summary,item.topic,item.kind,format(item),item.text].join(' ').toLowerCase().includes(term))
+  [item.title,item.summary,tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase().includes(term))
 
 export function Modal({children,close,label,style}:{children:ReactNode,close:()=>void,label:string,style:string}) {
   const ref=useRef<HTMLDialogElement>(null)
@@ -55,7 +57,9 @@ function Finder({close}:{close:()=>void}) {
   const found=list?.filter(item=>matches(item,q))
   return <Modal label="Search papers and notes" close={close} style="finder">
     <div><div className="searchBar"><Search/><input aria-label="Search papers and notes" placeholder="Search papers and notes" type="search" value={q}
-      onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&found?.length)location.assign(found[0].url)
+      onChange={e=>setQ(e.target.value)} onKeyDown={e=>{
+      if(e.key==='Escape'){e.preventDefault();close();return}
+      if(e.key==='Enter'&&found?.length)location.assign(found[0].url)
       if(e.key==='ArrowDown'){e.preventDefault();document.querySelector<HTMLElement>('.results a')?.focus()}}}/>
       <button className="circle" aria-label="Close search" onClick={close}><X/></button></div>
     <div className="results" aria-live="polite" onKeyDown={e=>{
@@ -64,7 +68,7 @@ function Finder({close}:{close:()=>void}) {
       if(e.key==='ArrowUp'){e.preventDefault();((e.target.previousElementSibling||document.querySelector('.searchBar input')) as HTMLElement)?.focus()}
     }}>{status}
       {found?.length===0?<p>No matches. Try a title or topic.</p>:found?.map(item=><a key={item.url} href={item.url}>
-        <span><small>{[format(item),item.topic,item.demo?'Example':''].filter(Boolean).join(' · ')}</small>{item.title}</span><ArrowUpRight/>
+        <span><small>{tags(item)}</small>{item.title}</span><ArrowUpRight/>
       </a>)}
     </div></div>
   </Modal>
@@ -125,7 +129,7 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
       setFocus(next)
     }
     const key=(e:KeyboardEvent)=>{
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('.election')){
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
         e.preventDefault()
         open()
       }
@@ -159,8 +163,7 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
   </>
 }
 
-type OpenCity=MouseEventHandler<HTMLButtonElement>
-function Hero({open,covered}:{open:OpenCity,covered:boolean}){
+function Hero({covered}:{covered:boolean}){
   useEffect(()=>{
     let cancelled=false
     let end:(()=>void)|undefined
@@ -190,7 +193,7 @@ function Hero({open,covered}:{open:OpenCity,covered:boolean}){
           }
         })
         end=action.destroy
-      }).catch(()=>{ /* The static percentage remains readable. */ })
+      }).catch(()=>{ /* The static figure remains readable. */ })
     }
     return ()=>{cancelled=true;end?.()}
   },[])
@@ -209,20 +212,32 @@ function Hero({open,covered}:{open:OpenCity,covered:boolean}){
         </div>
         <Globe covered={covered}/>
       </div>
-      <button type="button" className="feature glass card" onPointerMove={reflect} aria-haspopup="dialog" onClick={open}>
-        <CityIcon/>
-        <span className="feature-title"><small>Featured interactive</small><b>Election City</b></span>
-        <span className="hook" data-moment="counter-rolls">Can <span data-count="">52%</span> of the vote win just one seat?</span>
-        <span className="launch">Explore in 3D<ArrowUpRight/></span>
-      </button>
+      <a className="feature glass card" onPointerMove={reflect} href={studies[0].path+'#'+studies[0].figure}>
+        <TexasMark/>
+        <span className="feature-title"><small>Featured interactive</small><b>Child poverty in Texas</b></span>
+        <span className="hook" data-moment="counter-rolls">How did child poverty change across <span data-count="">5</span> counties?</span>
+        <span className="launch">Explore data<ArrowUpRight/></span>
+      </a>
     </div>
   </section>
 }
+
+function Filters({label,options,value,onChange}:{
+  label:string,options:string[],value:string,onChange:(value:string)=>void
+}){
+  return <div className="filter-line">
+    <span>{label}</span>
+    <div className="seg glass" onPointerMove={reflect} role="group" aria-label={'Filter by '+label.toLowerCase()}>
+      {options.map(option=><button key={option} aria-pressed={value===option} onClick={()=>onChange(option)}>{option}</button>)}
+    </div>
+  </div>
+}
 function Papers(){
   const {list,status}=useCatalog()
-  const [filter,setFilter]=useState('All')
+  const [format,setFormat]=useState('All')
+  const [origin,setOrigin]=useState('All')
   // The live feed can add many rows above a bookmarked section. Resolve the
-  // first deep link again after the rows, typefaces and model settle.
+  // first deep link again after the rows, typefaces and figures settle.
   useEffect(()=>{
     if(!list)return
     const hash=location.hash
@@ -230,7 +245,7 @@ function Papers(){
     const stop=()=>{cancelled=true}
     window.addEventListener('wheel',stop,{once:true})
     window.addEventListener('touchstart',stop,{once:true})
-    Promise.all([document.fonts.ready,import('./Models')]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    Promise.allSettled([document.fonts.ready,import('./Figures')]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(!cancelled && hash===location.hash && ['#lab','#about','#writing'].includes(hash)){
         document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'})
       }
@@ -238,46 +253,62 @@ function Papers(){
     })))
     return ()=>{stop();window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop)}
   },[list])
-  const filters=['All',...new Set(list?.map(i=>i.kind))]
-  const visible=list?.filter(i=>i.kind===filter||filter==='All')
+  const kinds=[...new Set([...formats,...(list??[]).map(i=>i.kind).filter(Boolean)])]
+  const visible=list?.filter(i=>
+    (format==='All'||i.kind===format||(format==='Interactive'&&i.interactive)) &&
+    (origin==='All'||i.origin===origin))
   return <section id="writing" className="section">
     <div className="wrap">
       <div className="heading">
         <h2>Papers &amp; notes</h2>
-        <div className="seg glass" onPointerMove={reflect} role="group" aria-label="Filter by format">{filters.map(f=><button key={f} aria-pressed={f===filter} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+        <div className="filters">
+          <Filters label="Format" options={kinds} value={format} onChange={setFormat}/>
+          <Filters label="Origin" options={origins} value={origin} onChange={setOrigin}/>
+        </div>
       </div>
       <div aria-live="polite" className="shelf">
         {status}
+        <noscript>
+          <a className="link" href={studies[0].path}>Child Poverty Across Five Texas Counties</a><br/>
+          <a className="link" href={studies[1].path}>The Future of Plastic Surgery</a>
+        </noscript>
         {visible?.map(item=><a key={item.url} className="paper" href={item.url}>
           <Cover path={item.url}/>
           <span className="summary">
-            <small>{[format(item),item.topic,item.demo?'Example':''].filter(Boolean).join(' · ')}</small>
+            <small>{tags(item)}</small>
             <b>{item.title}</b>
             {item.summary&&<span>{item.summary}</span>}
           </span>
-          <span className="date">{item.url===item.pdf?<><FileText size={18}/>Open PDF</>:<time dateTime={item.date}>{date(item.date)}</time>}</span>
+          <span className="date">{item.url===item.pdf?<><FileText size={18}/>Open PDF</>:item.date?<time dateTime={item.date}>{date(item.date)}</time>:'Read paper'}</span>
           <span className="circle"><ArrowUpRight/></span>
         </a>)}
-        {visible?.length===0&&<p>No papers in this section yet.</p>}
+        {visible?.length===0&&<p>Nothing here for now</p>}
       </div>
     </div>
   </section>
 }
-function Lab({open}:{open:OpenCity}){
-  const [index,set]=useState(0)
+function Lab(){
+  const [index,setIndex]=useState(0)
   const [active,activate]=useState(false)
   useEffect(()=>activate(true),[])
+  const study=studies[index]
   return <section id="lab" className="section"><div className="wrap lab-grid">
     <div><h2>Data Lab</h2>
-      <p>What changes when you move a district line or hire another reviewer? Try both with simulated data.</p>
-      <div role="group" aria-label="Select a model" className="chooser">{models.map((m,i)=>
-        <button key={m.slug} aria-pressed={i===index} onClick={()=>set(i)}>
-          <span>{m.title}</span><ArrowRight/></button>)}</div>
-      <div className="under">{index===0&&<button className="link" aria-haspopup="dialog" onClick={open}><Box/>Explore in 3D</button>}
-        <a className="link" href={'/writing/'+models[index].slug+'/'}>Read the explainer<ArrowUpRight/></a></div>
+      <p>Compare child poverty rates across five Texas counties or follow changes in cosmetic surgery by age group.</p>
+      <noscript>
+        {studies.map(item=><div key={item.figure}><a className="link" href={item.data} download>{item.title} (CSV)</a></div>)}
+      </noscript>
+      <div role="group" aria-label="Select a study" className="chooser">{studies.map((item,i)=>
+        <button key={item.figure} aria-pressed={i===index} onClick={()=>setIndex(i)}>
+          <span>{item.title}</span><ArrowRight/></button>)}</div>
+      <div className="under">
+        <a className="link" href={study.path+'#'+study.figure}>View figure in paper<ArrowUpRight/></a>
+      </div>
     </div>
-    <div className="demo">
-      {active&&<Suspense fallback={<p>Loading model…</p>}>{index===0?<Districts/>:<Backlog/>}</Suspense>}
+    <div className="lab-figure">
+      {active&&<Suspense fallback={<p>Loading figure…</p>}>
+        <Explorer key={study.figure} figure={study.figure} lab/>
+      </Suspense>}
     </div>
   </div></section>
 }
@@ -285,52 +316,21 @@ export function Footer(){
   return <footer className="wrap"><span>© 2026 Jeremiah Sturdivant</span><a href={repo}>GitHub<ArrowUpRight/></a><a href="#top">Back to top<ArrowUp/></a></footer>
 }
 export function Home(){
-  const [city,setCity]=useState(false)
   const [covered,setCovered]=useState(false)
   const [awake,wake]=useState(false)
   useEffect(()=>{wake(true)},[])
-  // Keep the original launch control across Back and Forward. A dialog
-  // reopened by history has no newly focused button to return to.
-  const opener=useRef<HTMLButtonElement>(null)
-  const open:OpenCity=e=>{
-    opener.current=e.currentTarget
-    if(location.hash!=='#city')history.pushState({fromPortfolio:true},'','#city')
-    setCity(true)
-  }
-  function close(){
-    if(history.state?.fromPortfolio){
-      history.back()
-      return
-    }
-    history.replaceState(null,'','#top')
-    setCity(false)
-  }
-  useEffect(()=>{
-    if(!city && opener.current?.isConnected)opener.current.focus({preventScroll:true})
-  },[city])
-  useEffect(()=>{
-    const change=()=>{setCity(location.hash==='#city')}
-    change()
-    addEventListener('hashchange',change)
-    return ()=>removeEventListener('hashchange',change)
-  },[])
   return <>
     <Header onCover={setCovered}/>
-    <main><Hero open={open} covered={city||covered}/><Papers/><Lab open={open}/>
+    <main><Hero covered={covered}/><Papers/><Lab/>
       <section id="about" className="section"><div className="wrap about-grid">
         <div><h2>About me</h2>
           <p>I study political science at the University of North Texas. I’m interested in who gets represented when voters elect a council and who gets heard when a public agency makes a mistake.</p>
-          <p>Here, you can redraw an election map, see how long a benefits queue takes to clear, or follow an appeal after an automated decision.</p>
+          <p>My coursework here looks at child poverty in Texas and the changing age distribution of cosmetic surgery procedures.</p>
           <a className="btn primary" href="#writing">Browse papers<ArrowUp/></a>
         </div>
         <div className="field">{awake&&<Field/>}</div></div>
       </section>
     </main>
     <Footer/>
-    {city&&<Modal label="Election City" style="election" close={close}>
-      <Suspense fallback={<div className="waiting">Loading Election City… <button className="circle" aria-label="Close" onClick={close}><X/></button></div>}>
-        <Election close={close}/>
-      </Suspense>
-    </Modal>}
   </>
 }

@@ -14,6 +14,7 @@ if(byId('cite')){
   }
   addEventListener('scroll',read,{passive:true})
   read()
+  new ResizeObserver(read).observe(document.querySelector('article')!)
   const box=document.querySelector<HTMLElement>('.citation')!
   const cite=byId('cite')
   cite.setAttribute('aria-expanded','false')
@@ -27,11 +28,17 @@ if(byId('cite')){
     try{await navigator.clipboard.writeText(ref.textContent||'');status.textContent='Copied'}
     catch{window.getSelection()?.selectAllChildren(ref);status.textContent='Select Copy to finish.'}
   }
-  import('./Models').then(({TableChart,Districts,Backlog})=>{
-    document.querySelectorAll<HTMLElement>('.prose [data-figure]').forEach(container=>{
-      if(container.dataset.figure==='districts')createRoot(container).render(<><Districts/><a className="link toCity" href="/#city">Explore Election City in 3D ↗</a></>)
-      if(container.dataset.figure==='backlog')createRoot(container).render(<Backlog/>)
+  const figures=document.querySelectorAll<HTMLElement>('.prose .visual[data-figure]')
+  if(figures.length)import('./Figures').then(({default:Explorer})=>{
+    figures.forEach(container=>{
+      // Retain the submitted image for print, the original toggle and offline fallback.
+      const host=document.createElement('div')
+      host.className='companion'
+      container.prepend(host)
+      createRoot(host).render(<Explorer figure={container.dataset.figure!}/>)
     })
+  })
+  if(document.querySelector('table.chart'))import('./Models').then(({TableChart})=>{
     document.querySelectorAll<HTMLTableElement>('.prose table.chart').forEach(table=>{
       const [columns,...rows]=Array.from(table.rows,row=>Array.from(row.cells,c=>c.textContent?.trim()||''))
       if(!columns?.length || !rows.length)return

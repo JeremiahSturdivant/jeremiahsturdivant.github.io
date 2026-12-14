@@ -27,7 +27,7 @@ try {
   const d=JSON.parse(localStorage.getItem('js-writing-desk-v1'))
   if (d && (d.body || d.title || d.summary)) {
     const a=document.getElementById('recover')
-    const meta=['title','date','kind','topic','summary','demo'].filter(k=>d[k]).map(k=>k+': '+JSON.stringify(d[k]))
+    const meta=['title','date','kind','origin','interactive','topic','summary'].filter(k=>d[k]).map(k=>k+': '+JSON.stringify(d[k]))
     a.href=URL.createObjectURL(new Blob([['---',...meta,'---','',d.body||''].join('\n')],{type:'text/markdown'}))
     a.hidden=false
   }

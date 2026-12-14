@@ -1,0 +1,177 @@
+/* The submitted image stays in the document even when its companion is active. */
+@media screen {
+  .visual:has([data-view=interactive])>img{display:none}
+}
+.explorer{
+  --pad:clamp(14px,3.5cqi,28px);
+  container:figure / inline-size;
+  width:100%;min-width:0;
+  background:var(--glass),var(--panel);
+  border:1px solid var(--shine);border-radius:24px;
+  box-shadow:var(--bevel),var(--lift);
+  color:var(--ink);font:400 15px/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.explorer button,.explorer select{min-height:44px;font-size:14px;font-weight:520}
+.explorer button{transition:color .2s,background-color .2s,box-shadow .2s}
+.explorer button:hover,.explorer select:hover{color:var(--accent)}
+.explorer button:focus-visible{outline-offset:1px}
+.explorer b{font-weight:570}
+.explorer .presentation,.surgery-options,.data-credit{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;
+}
+.presentation{padding:10px var(--pad);border-bottom:1px solid var(--line)}
+.explorer[data-view=original] .presentation{border:0}
+.switch-figure{display:flex;align-items:center;gap:7px;color:var(--body);margin-left:auto}
+.switch-figure svg{width:17px}
+.choice{
+  background:var(--tint);display:flex;gap:2px;border-radius:30px;padding:3px;align-items:center;
+}
+.choice button{color:var(--body);padding:0 16px;white-space:nowrap;border-radius:26px}
+.choice button[aria-pressed=true]{
+  background:var(--active);color:var(--accent);box-shadow:0 1px 4px #0e347619,var(--bevel);
+}
+.plot{padding:var(--pad)}
+.data-credit{color:var(--muted);font-size:14px;margin:12px 0 0}
+.data-credit .link{font-size:14px}
+.explorer .sr-only{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+
+/* Map and trend share their selection, readout and time control. */
+.readings{display:grid;grid-template-columns:repeat(3,1fr);color:var(--body)}
+.readings>span{display:grid;gap:6px;text-align:center}
+.readings>span+span{border-left:1px solid var(--line)}
+.readings b{font:470 clamp(28px,6cqi,44px)/1.12 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.readings>span:first-child b{color:var(--accent)}
+.readings abbr{font:500 .48em var(--sans);text-decoration:none}
+.texas-data{display:grid;align-items:center;gap:18px 5%;margin-top:18px}
+.map-view{grid-template-columns:53% 42%}
+.map-view .year-control{grid-column:1/-1}
+.line-view .county-choice{grid-row:1/3;grid-column:2}
+.line-view .year-control{padding:0 6.5px 0 31.5px}
+.line-view{grid-template-columns:66% 29%}
+.county-map{width:100%;max-height:325px}
+.detail-county{cursor:pointer;font-size:11.6px;font-weight:550;letter-spacing:-.02em}
+.detail-county :is(path,rect){stroke:var(--panel);stroke-width:1.5px;fill:var(--accent);transition:fill .24s}
+.detail-county:is([data-selected=true],:hover) :is(path,rect){fill:var(--alt)}
+.detail-county text{fill:var(--on-accent);pointer-events:none}
+.detail-county text+text{font-weight:700}
+.county-shape{cursor:pointer;transition:fill .24s}
+.county-shape:hover{fill:var(--alt)}
+.pin{pointer-events:none;transition:transform .35s cubic-bezier(.19,.9,.29,1)}
+.county-choice{display:grid;gap:6px}
+.county-choice button{
+  padding:0 12px;border:1px solid transparent;border-radius:12px;
+  display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--body);
+}
+.county-choice button:is([aria-pressed=true],:hover){
+  background:var(--tint);color:var(--accent);border-color:var(--groove)
+}
+.county-choice button[aria-pressed=true]{font-weight:650}
+.trend{padding-right:17px}
+.trend-legend,.key{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--body)}
+.trend-legend{margin-bottom:22px;justify-content:center}
+.trend-legend span,.key span{display:inline-flex;gap:6px;align-items:center}
+.trend-legend span:before{content:"";width:19px;border-top:3px solid var(--accent)}
+.trend-legend span+span:before{border-top:2px dashed currentColor}
+.trend-lines{position:relative;margin-left:42px;height:clamp(142px,32cqi,208px);cursor:crosshair;touch-action:pan-y}
+.trend-lines svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.trend-lines :is(path,line){vector-effect:non-scaling-stroke}
+.trend-lines .draw{stroke-dasharray:1;animation:draw-line .52s ease-out}
+@keyframes draw-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.trend-lines span{white-space:nowrap;position:absolute;right:100%;transform:translateY(-50%);font-size:12px;color:var(--muted);padding-right:8px}
+.trend-lines{background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 20%);box-shadow:0 1px var(--line)}
+.trend-lines i{
+  position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--accent);border:1.5px solid var(--panel);transition:top .35s;
+}
+.trend-lines .state-dot{background:var(--body)}
+.trend-lines i[data-active=true]{width:13px;height:13px;box-shadow:0 0 0 5px var(--tint)}
+.year-control{position:relative;padding:0 12px 0 31.5px}
+.year-control label{position:absolute;left:0;top:0;font-size:13px;line-height:44px;color:var(--muted)}
+.year-control input{
+  width:100%;height:44px;appearance:none;cursor:pointer;display:block;margin:0;
+  background:linear-gradient(var(--accent),var(--accent)) left center no-repeat,linear-gradient(var(--line),var(--line)) left center no-repeat;
+}
+.year-control input::-webkit-slider-thumb{
+  appearance:none;width:21px;height:21px;background:var(--accent);border:3px solid var(--panel);
+  border-radius:50%;box-shadow:0 2px 7px #13387038,0 0 0 1px var(--line)
+}
+.year-control input::-moz-range-thumb{
+  width:15px;height:15px;background:var(--accent);border:3px solid var(--panel);
+  border-radius:50%;box-shadow:0 2px 7px #13387038,0 0 0 1px var(--line)
+}
+.year-control div{display:flex;justify-content:space-between;margin:0 -13.5px -9px}
+.year-control button{color:var(--muted);width:48px;border-radius:22px}
+.year-control button[aria-pressed=true]{color:var(--accent);font-weight:710}
+
+/* Bars always start at zero. The hairline marks the Texas rate or zero change. */
+.annual,.surgery-list{display:grid;gap:12px}
+.annual-row,.series{display:grid;grid-template-columns:5em 1fr 5em;align-items:center;gap:14px}
+.annual-row[data-state=true]{color:var(--accent);font-weight:600}
+.annual-row b,.series{text-align:right}
+.track{position:relative;display:block;height:12px;border-radius:4px;background:var(--tint)}
+.track i{
+  position:absolute;height:100%;left:0;display:block;border-radius:4px;
+  background:linear-gradient(95deg,var(--blue),var(--accent));
+  transition:width .45s cubic-bezier(.22,.85,.27,1),left .45s cubic-bezier(.22,.85,.27,1);
+}
+.track i[data-negative=true]{background:var(--alt)}
+.baseline{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--body);transition:left .45s}
+.surgery-options{margin-bottom:16px}
+.slice{display:flex;align-items:center;gap:10px;min-width:0;color:var(--body);font-size:14px}
+.slice select{color:var(--ink)}
+.surgery-options select{
+  font:500 15px var(--sans);background:var(--panel);
+  min-width:0;max-width:100%;padding:8px 16px;border:1px solid var(--line);border-radius:15px;cursor:pointer;
+}
+.key,.units{font-size:14px;color:var(--muted);text-wrap:pretty}
+.key{margin-bottom:12px;justify-content:flex-end}
+.key span:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--accent)}
+.key span:first-child:before,.before .track i{background:var(--muted);opacity:.65}
+.plot>.units{margin-bottom:12px}
+.surgery-list{gap:0}
+.surgery-row{display:grid;grid-template-columns:5em 1fr;align-items:center;column-gap:12px;padding-block:8px}
+.surgery-row+.surgery-row{border-top:1px solid var(--line)}
+.surgery-row:last-child{padding-bottom:0}
+.by-procedure .surgery-row{grid-template-columns:10em 1fr}
+.row-label{grid-row:span 2;align-self:center;font-weight:520}
+.series{grid-template-columns:1fr 5em;min-height:22px;gap:10px;font-size:14px}
+.series.before{color:var(--muted)}
+.series .track{height:10px}
+.series:only-of-type{min-height:36px}
+.series:only-of-type .track{height:14px}
+
+@container figure (max-width:530px){
+  .texas-data{gap:12px 3%;margin-top:12px}
+  .line-view{grid-template-columns:1fr;gap:18px}
+  .line-view .county-choice{grid-area:3/1;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  .line-view .county-choice button{flex-direction:column;font-size:13px;padding:5px 1px;gap:3px}
+  .map-view{grid-template-columns:54% 43%}
+  .county-choice button{padding-inline:7px}
+  .readings>span{font-size:13px}
+  .surgery-options select,.slice{flex:auto}
+  .surgery-options .choice{margin-left:auto}
+  .annual-row{gap:8px;font-size:14px;grid-template-columns:4.3em 1fr 4.9em}
+  .by-procedure .surgery-row{grid-template-columns:1fr;row-gap:3px}
+  .surgery-row{grid-template-columns:3.4em 1fr;font-size:14px;gap:4px 9px}
+  .presentation{gap:4px}
+  .presentation .choice button{padding-inline:10px}
+  .switch-figure{font-size:13px}
+}
+@container figure (max-width:390px){
+  .readings b{font-size:24px}
+  .readings>span,.line-view .county-choice button{font-size:12px}
+  .explorer .presentation button{font-size:13px}
+  .presentation .choice button{padding-inline:7px}
+  .presentation .switch-figure svg{display:none}
+  .county-choice button{padding-inline:6px;font-size:13px}
+  .year-control button{width:44px;font-size:13px}
+  .trend-legend{gap:7px 12px;font-size:13px}
+  .map-view{grid-template-columns:1fr;gap:8px}
+  .map-view .county-map{height:auto;max-height:275px}
+  .map-view .county-choice{grid-template-columns:1fr 1fr;gap:4px 16px}
+  .key{font-size:13px;gap:6px 10px}
+  .surgery-options .choice,.slice{width:100%}
+  .surgery-options .choice button{flex:1}
+}
+@media print{.companion{display:none!important}}

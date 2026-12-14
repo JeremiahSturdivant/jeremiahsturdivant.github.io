@@ -20,7 +20,7 @@ layout: null
     {%- assign pdf = article.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' -%}
   {%- endif -%}
   {%- assign published = '' -%}
-  {%- if article.date and article.date != site.time -%}
+  {%- if article.date and article.date != site.time and article.undated != true -%}
     {%- assign published = article.date | date: "%Y-%m-%d" -%}
   {%- endif -%}
 {{ comma }}
@@ -30,10 +30,11 @@ layout: null
  "pdf": {{ pdf | jsonify }},
  "date": {{ published | jsonify }},
  "kind": {{ article.kind | jsonify }},
- "demo": {{ article.demo | default: false | jsonify }},
+ "origin": {{ article.origin | default: '' | jsonify }},
+ "interactive": {{ article.interactive | default: false | jsonify }},
  "topic": {{ article.topic | jsonify }},
  "summary": {{ article.summary | default: '' | jsonify }},
- "text": {{ article.content | strip_html | strip_newlines | truncatewords: 1800 | jsonify }}
+ "text": {{ article.content | strip_html | truncatewords: 1800 | jsonify }}
 }
 {%- assign comma = ',' -%}
 {%- endfor -%}
@@ -48,7 +49,8 @@ layout: null
  "pdf": {{ pdf | jsonify }},
  "date": "",
  "kind": "Paper",
- "demo": false,
+ "origin": "",
+ "interactive": false,
  "topic": "",
  "summary": "",
  "text": ""
