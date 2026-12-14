@@ -10,12 +10,24 @@ import {spawnSync} from 'node:child_process'
 const originals = [
   {
     slug: 'child-poverty-across-five-texas-counties',
+    passages: {
+      'texas-overview': ['extreme child poverty','median income'],
+      'texas-trends': ['Harris had the highest rate','Tarrant had the largest drop','Dallas began'],
+      'texas-assistance': ['receiving TANF','public assistance'],
+      'texas-food': ['Food insecurity','receiving SNAP'],
+      'texas-housing': ['housing cost burden','lower-income children'],
+      'texas-ethnicity': ['Black or African American','Hispanic or Latino','non-Hispanic White']
+    },
     text: '4b7b56c67980131ff5c8b283da99f4330968861a3ddaa1cb039322b85c045bf0',
     images: '6388fc4cf1fad0df60cea2994cae0253b93beaff94ce3669906fea1f093d1711',
     csv: '0cc3ba28ee95fec7c746e28a671856c7b946d1d1813dc24f982870fa3b686fbb'
   },
   {
     slug: 'the-future-of-plastic-surgery',
+    passages: {
+      'surgery-ages': ['18-25 age group','middle age groups'],
+      'surgery-procedures': ['facial fat grafting up by 39%','upper body lifts by 22%','lower body lifts by 4%']
+    },
     text: 'ba3520f79f5c2f6eb968b545919ac58fb2a5f4dc3158d1ae239ca79b066fe4b1',
     images: '9da055e2fbc98d36a58914c678f9622035995929153f147e73f486c99009f969',
     csv: 'c94b8258f842becad251d0422448d0821cea826cecf7ca53f96e15eafd7402e7'
@@ -41,6 +53,15 @@ for(const source of originals){
     assert.equal(digest(readFileSync(site+csv,'utf8').replaceAll('\r\n','\n')),source.csv)
   })
 
+  test(source.slug+' pairs charts only with the relevant passages',()=>{
+    const html=readFileSync(site+path+'index.html','utf8')
+    const marked=[...html.matchAll(/<p id="([^"]+)" data-example>(.*?)<\/p>/gs)]
+    assert.deepEqual(marked.map(([,id])=>id),Object.keys(source.passages))
+    for(const [,id,paragraph] of marked){
+      for(const phrase of source.passages[id])assert.ok(paragraph.includes(phrase),id+' should follow '+phrase)
+    }
+  })
+
   test(source.slug+' preserves the submitted text and original images',()=>{
     const html=readFileSync(site+path+'index.html','utf8')
     // Match only the three source regions, excluding site navigation and tools.
@@ -62,3 +83,14 @@ for(const source of originals){
     assert.equal(textDigest(result.stdout),source.text)
   })
 }
+
+test('the statewide charts use the verified series from the nine cited workbooks',()=>{
+  const link='/assets/data/texas-indicators.csv'
+  const html=readFileSync(site+'/writing/'+originals[0].slug+'/index.html','utf8')
+  assert.ok(html.includes('href="'+link+'" download'))
+  const csv=readFileSync(site+link,'utf8').replaceAll('\r\n','\n')
+  assert.equal(digest(csv),'5d66a422a5a727b8861f8afdaa1d05e6dbfc555e5295c0629ba928a49c025f4b')
+  const references=new Set(csv.trim().split('\n').slice(1).map(row=>row.slice(row.lastIndexOf(',')+1)))
+  assert.equal(references.size,9)
+  for(const url of references)assert.ok(html.includes('href="'+url.replaceAll('&','&amp;')+'"'))
+})

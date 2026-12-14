@@ -7,8 +7,7 @@ const count=new Intl.NumberFormat('en-US').format
 const delta=(n:number)=>(n>0?'+':'')+n+'%'
 const ageLabel=(s:string)=>s.replace('-','–')
 
-export function Surgery({lab}:{lab:boolean}){
-  const [view,setView]=useState('By age')
+export function Surgery({view,setView}:{view:string,setView:(view:string)=>void}){
   const [measure,setMeasure]=useState('Counts')
   const [age,setAge]=useState('All ages')
   const [procedure,setProcedure]=useState('All procedures')
@@ -19,7 +18,7 @@ export function Surgery({lab}:{lab:boolean}){
   const smallest=changes?Math.min(0,min(rows,d=>d.change)!):0
   const largest=changes?Math.max(0,max(rows,d=>d.change)!):max(rows,d=>Math.max(d.before,d.after))!
   const scale=scaleLinear([smallest,largest],[0,100])
-  return <Frame name="Cosmetic surgery procedures" lab={lab}
+  return <Frame name="Cosmetic surgery procedures"
     controls={<Choice label="Compare" options={['By age','By procedure']} value={view} select={setView}/>}>
     <div className="surgery-options">
       <label className="slice">

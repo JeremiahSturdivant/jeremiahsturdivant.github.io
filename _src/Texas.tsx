@@ -1,7 +1,7 @@
 import {useId,useState} from 'react'
 import {area,line,scaleLinear} from 'd3'
 import {Choice,Frame} from './FigureFrame'
-import {counties,rate,rates,regions,years} from './data'
+import {counties,rate,rates,years} from './data'
 import texas from './texas.json'
 
 const percent=(value:number)=>value.toFixed(1)+'%'
@@ -82,15 +82,15 @@ function CountyMap({county,choose,year}:{county:string,choose:(value:string)=>vo
   </svg>
 }
 
-export function Texas({lab}:{lab:boolean}){
+export function Texas(){
   const yearId=useId()
-  const [view,setView]=useState(lab?'Map':'Trend')
+  const [view,setView]=useState('Map')
   const [county,setCounty]=useState('Tarrant')
   const [year,setYear]=useState(end)
   const state=rate('Texas',year)
   const current=rate(county,year)
   const gap=current-state
-  return <Frame name="Texas child poverty" lab={lab}
+  return <Frame name="Texas child poverty"
     controls={<Choice label="Texas view" options={['Trend','Map']} value={view} select={setView}/>}>
     <div className="readings" role="status" aria-atomic="true">
       <span>{county} County<b>{percent(current)}</b></span>
@@ -113,35 +113,6 @@ export function Texas({lab}:{lab:boolean}){
           {years.map(value=><button key={value} onClick={()=>setYear(value)} aria-pressed={year===value}>{value}</button>)}
         </div>
       </div>
-    </div>
-  </Frame>
-}
-
-const rateScale=scaleLinear([0,25],[0,100])
-const gapScale=scaleLinear([-15,15],[0,100])
-
-export function Annual({year}:{year:number}){
-  const [view,setView]=useState('Rates')
-  const gaps=view==='Gap vs. Texas'
-  const baseline=rate('Texas',year)
-  const scale=gaps?gapScale:rateScale
-  return <Frame name={'Child poverty in '+year}
-    controls={<Choice label={'Comparison for '+year} options={['Rates','Gap vs. Texas']} value={view} select={setView}/>}>
-    <div className="annual" aria-live="polite">
-      {gaps&&<span className="units">Percentage points above (+) or below (−) the statewide rate</span>}
-      {regions.map(region=>{
-        const value=rate(region,year)-(gaps?baseline:0)
-        const zero=scale(0)
-        return <div key={region} className="annual-row" data-state={region==='Texas'}>
-          <span>{region}</span>
-          <span className="track" aria-hidden="true">
-            <i style={{left:Math.min(zero,scale(value))+'%',width:Math.abs(scale(value)-zero)+'%'}}
-              data-negative={value<0}/>
-            <span className="baseline" style={{left:scale(gaps?0:baseline)+'%'}}/>
-          </span>
-          <b>{gaps?difference(value)+' pp':percent(value)}</b>
-        </div>
-      })}
     </div>
   </Frame>
 }

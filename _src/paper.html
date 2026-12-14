@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="%%CSS%%">
 <script type="module" src="%%JS%%"></script>
-<noscript><style>.reader .actions,.reader .progress,.reader .tools>div:last-child{display:none!important}</style></noscript>
+<noscript><style>.reader .actions,.reader .progress,.reader .tools>div:last-child{display:none!important}@media screen{.reader main{max-width:810px}.reader main article,.prose.submission{display:block!important}}</style></noscript>
 </head>
 <body class="reader">
 <div id="head">%%HEADER%%</div>
@@ -55,7 +55,8 @@
       {% if page.pdf or page.csv %}
       <div class="resources">
         {% if page.pdf %}<a class="link" href="{{ page.pdf | url_encode | replace: '%2F', '/' | replace: '+', '%20' }}" download>Download PDF</a>{% endif %}
-        {% if page.csv %}<a class="link" href="{{ page.csv | escape }}" download>Chart data (CSV)</a>{% endif %}
+        {% if page.csv %}<a class="link" href="{{ page.csv | escape }}" download>{% if page.indicators %}County data{% else %}Chart data{% endif %} (CSV)</a>{% endif %}
+        {% if page.indicators %}<a class="link" href="{{ page.indicators | escape }}" download>State data (CSV)</a>{% endif %}
       </div>
       {% endif %}
       <div><button type="button" id="cite"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></svg> Cite</button><button type="button" id="print"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print / PDF</button></div>

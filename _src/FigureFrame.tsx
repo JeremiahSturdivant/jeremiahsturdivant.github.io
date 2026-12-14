@@ -1,5 +1,4 @@
-import {useState, type ReactNode} from 'react'
-import {ChartNoAxesCombined, Image as ImageIcon} from 'lucide-react'
+import type {ReactNode} from 'react'
 
 export function Choice({label,options,value,select}:{
   label:string, options:string[], value:string, select:(option:string)=>void
@@ -10,17 +9,11 @@ export function Choice({label,options,value,select}:{
   </div>
 }
 
-export function Frame({name,lab,controls,children}:{
-  name:string, lab?:boolean, controls:ReactNode, children:ReactNode
+export function Frame({name,controls,children}:{
+  name:string, controls:ReactNode, children:ReactNode
 }){
-  const [original,setOriginal]=useState(false)
-  return <div className="explorer" role="group" aria-label={name} data-view={original?'original':'interactive'}>
-    <div className="presentation">
-      {!original && controls}
-      {!lab && <button className="switch-figure" type="button" onClick={()=>setOriginal(!original)}>
-        {original?<><ChartNoAxesCombined/>Interactive figure</>:<><ImageIcon/>Original figure</>}
-      </button>}
-    </div>
-    <div className="plot" hidden={original}>{children}</div>
+  return <div className="explorer" role="group" aria-label={name}>
+    <div className="presentation">{controls}</div>
+    <div className="plot">{children}</div>
   </div>
 }

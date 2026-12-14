@@ -289,9 +289,11 @@ function Papers(){
 }
 function Lab(){
   const [index,setIndex]=useState(0)
+  const [surgeryView,setSurgeryView]=useState('By age')
   const [active,activate]=useState(false)
   useEffect(()=>activate(true),[])
   const study=studies[index]
+  const target=study.figure==='surgery-ages' && surgeryView==='By procedure'?'surgery-procedures':study.figure
   return <section id="lab" className="section"><div className="wrap lab-grid">
     <div><h2>Data Lab</h2>
       <p>Compare child poverty rates across five Texas counties or follow changes in cosmetic surgery by age group.</p>
@@ -302,12 +304,12 @@ function Lab(){
         <button key={item.figure} aria-pressed={i===index} onClick={()=>setIndex(i)}>
           <span>{item.title}</span><ArrowRight/></button>)}</div>
       <div className="under">
-        <a className="link" href={study.path+'#'+study.figure}>View figure in paper<ArrowUpRight/></a>
+        <a className="link" href={study.path+'#'+target}>View figure in paper<ArrowUpRight/></a>
       </div>
     </div>
     <div className="lab-figure">
       {active&&<Suspense fallback={<p>Loading figure…</p>}>
-        <Explorer key={study.figure} figure={study.figure} lab/>
+        <Explorer study={study} surgeryView={surgeryView} setSurgeryView={setSurgeryView}/>
       </Suspense>}
     </div>
   </div></section>

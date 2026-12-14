@@ -1,7 +1,3 @@
-/* The submitted image stays in the document even when its companion is active. */
-@media screen {
-  .visual:has([data-view=interactive])>img{display:none}
-}
 .explorer{
   --pad:clamp(14px,3.5cqi,28px);
   container:figure / inline-size;
@@ -21,9 +17,6 @@
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;
 }
 .presentation{padding:10px var(--pad);border-bottom:1px solid var(--line)}
-.explorer[data-view=original] .presentation{border:0}
-.switch-figure{display:flex;align-items:center;gap:7px;color:var(--body);margin-left:auto}
-.switch-figure svg{width:17px}
 .choice{
   background:var(--tint);display:flex;gap:2px;border-radius:30px;padding:3px;align-items:center;
 }
@@ -104,11 +97,8 @@
 .year-control button{color:var(--muted);width:48px;border-radius:22px}
 .year-control button[aria-pressed=true]{color:var(--accent);font-weight:710}
 
-/* Bars always start at zero. The hairline marks the Texas rate or zero change. */
-.annual,.surgery-list{display:grid;gap:12px}
-.annual-row,.series{display:grid;grid-template-columns:5em 1fr 5em;align-items:center;gap:14px}
-.annual-row[data-state=true]{color:var(--accent);font-weight:600}
-.annual-row b,.series{text-align:right}
+/* The hairline on the change bars marks zero. */
+.surgery-list{display:grid}
 .track{position:relative;display:block;height:12px;border-radius:4px;background:var(--tint)}
 .track i{
   position:absolute;height:100%;left:0;display:block;border-radius:4px;
@@ -129,13 +119,12 @@
 .key span:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--accent)}
 .key span:first-child:before,.before .track i{background:var(--muted);opacity:.65}
 .plot>.units{margin-bottom:12px}
-.surgery-list{gap:0}
 .surgery-row{display:grid;grid-template-columns:5em 1fr;align-items:center;column-gap:12px;padding-block:8px}
 .surgery-row+.surgery-row{border-top:1px solid var(--line)}
 .surgery-row:last-child{padding-bottom:0}
 .by-procedure .surgery-row{grid-template-columns:10em 1fr}
 .row-label{grid-row:span 2;align-self:center;font-weight:520}
-.series{grid-template-columns:1fr 5em;min-height:22px;gap:10px;font-size:14px}
+.series{display:grid;align-items:center;text-align:right;grid-template-columns:1fr 5em;min-height:22px;gap:10px;font-size:14px}
 .series.before{color:var(--muted)}
 .series .track{height:10px}
 .series:only-of-type{min-height:36px}
@@ -151,19 +140,16 @@
   .readings>span{font-size:13px}
   .surgery-options select,.slice{flex:auto}
   .surgery-options .choice{margin-left:auto}
-  .annual-row{gap:8px;font-size:14px;grid-template-columns:4.3em 1fr 4.9em}
   .by-procedure .surgery-row{grid-template-columns:1fr;row-gap:3px}
   .surgery-row{grid-template-columns:3.4em 1fr;font-size:14px;gap:4px 9px}
   .presentation{gap:4px}
   .presentation .choice button{padding-inline:10px}
-  .switch-figure{font-size:13px}
 }
 @container figure (max-width:390px){
   .readings b{font-size:24px}
   .readings>span,.line-view .county-choice button{font-size:12px}
   .explorer .presentation button{font-size:13px}
   .presentation .choice button{padding-inline:7px}
-  .presentation .switch-figure svg{display:none}
   .county-choice button{padding-inline:6px;font-size:13px}
   .year-control button{width:44px;font-size:13px}
   .trend-legend{gap:7px 12px;font-size:13px}
@@ -174,4 +160,3 @@
   .surgery-options .choice,.slice{width:100%}
   .surgery-options .choice button{flex:1}
 }
-@media print{.companion{display:none!important}}
