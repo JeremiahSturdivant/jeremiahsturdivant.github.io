@@ -22,7 +22,7 @@
 }
 .choice button{color:var(--body);padding:0 16px;white-space:nowrap;border-radius:26px}
 .choice button[aria-pressed=true]{
-  background:var(--active);color:var(--accent);box-shadow:0 1px 4px #0e347619,var(--bevel);
+  background:var(--active);color:var(--accent);box-shadow:0 1px 4px #0002,var(--bevel);
 }
 .plot{padding:var(--pad)}
 .data-credit{color:var(--muted);font-size:14px;margin:12px 0 0}
@@ -87,11 +87,11 @@
 }
 .year-control input::-webkit-slider-thumb{
   appearance:none;width:21px;height:21px;background:var(--accent);border:3px solid var(--panel);
-  border-radius:50%;box-shadow:0 2px 7px #13387038,0 0 0 1px var(--line)
+  border-radius:50%;box-shadow:0 2px 7px #0003,0 0 0 1px var(--line)
 }
 .year-control input::-moz-range-thumb{
   width:15px;height:15px;background:var(--accent);border:3px solid var(--panel);
-  border-radius:50%;box-shadow:0 2px 7px #13387038,0 0 0 1px var(--line)
+  border-radius:50%;box-shadow:0 2px 7px #0003,0 0 0 1px var(--line)
 }
 .year-control div{display:flex;justify-content:space-between;margin:0 -13.5px -9px}
 .year-control button{color:var(--muted);width:48px;border-radius:22px}
@@ -102,7 +102,7 @@
 .track{position:relative;display:block;height:12px;border-radius:4px;background:var(--tint)}
 .track i{
   position:absolute;height:100%;left:0;display:block;border-radius:4px;
-  background:linear-gradient(95deg,var(--blue),var(--accent));
+  background:linear-gradient(95deg,var(--chart),var(--accent));
   transition:width .45s cubic-bezier(.22,.85,.27,1),left .45s cubic-bezier(.22,.85,.27,1);
 }
 .track i[data-negative=true]{background:var(--alt)}

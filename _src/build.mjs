@@ -16,10 +16,9 @@ const ssr = '_src/.static.mjs'
 try {
   await build({...common,entryPoints:['_src/static.tsx'], outfile:ssr, platform:'node', packages:'external', external:['/assets/*']})
   const {markup,header,footer} = await import(pathToFileURL(ssr).href)
-  const theme = await readFile('_src/theme.js','utf8')
   for (const name of ['index.html', '_layouts/paper.html', 'write.html']) {
     const content = await readFile('_src/'+name.split('/').at(-1), 'utf8')
-    await writeFile(name, content.replace('%%THEME%%',()=>theme).replaceAll('%%CSS%%',css).replaceAll('%%JS%%',js)
+    await writeFile(name, content.replaceAll('%%CSS%%',css).replaceAll('%%JS%%',js)
       .replace('%%APP%%',()=>markup).replace('%%HEADER%%',()=>header).replace('%%FOOTER%%',()=>footer))
   }
 } finally { await rm(ssr,{force:true}) }

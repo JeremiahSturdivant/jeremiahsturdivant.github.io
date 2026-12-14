@@ -1,33 +1,26 @@
 import {useEffect, useRef, useState} from 'react'
-import {MoveHorizontal, Pause, Play} from 'lucide-react'
+import {ArrowUpRight, LocateFixed, MoveHorizontal, Pause, Play} from 'lucide-react'
+import {studies} from './studies'
 import type {createGlobe} from './earth'
 
 type World = ReturnType<typeof createGlobe>
 
-function Orbits(){
-  // The same orbital details frame the WebGL scene and its static fallback.
-  return <svg className="orbits" viewBox="-300 -300 600 600" aria-hidden="true">
-    <defs>
-      <radialGradient id="satellite" cx=".33" cy=".24" r=".75">
-        <stop stopColor="white"/><stop offset=".23" stopColor="#86caff"/>
-        <stop offset=".76" stopColor="#2064f2"/><stop offset="1" stopColor="#1148cf"/>
-      </radialGradient>
-    </defs>
+// An engraved scale stays still while the globe rotates inside it.
+function Scale(){
+  return <svg className="scale" viewBox="-300 -300 600 600" aria-hidden="true">
     <g fill="none" stroke="currentColor">
-      <ellipse rx="295" ry="118" transform="rotate(-29)"/>
-      <ellipse rx="272" ry="155" transform="rotate(27)" strokeOpacity=".63"/>
-      <circle r="242" strokeDasharray="1 7" strokeWidth="1.6"/>
+      <circle r="276" opacity=".35" strokeWidth=".65"/>
+      <circle r="258" opacity=".46" strokeWidth=".55"/>
+      {Array.from({length:120},(_,i)=><path key={i} transform={'rotate('+i*3+')'} d={'M0 -276v'+(i%10?i%5?4:8:14)}
+        opacity={i%10?'.58':'1'} strokeWidth={i%10?'.7':'1.2'}/>)}
     </g>
-    {[[295,118,-29,196,6],[295,118,-29,14,8],[272,155,27,174,3.5],[272,155,27,-19,4],[242,242,0,-61,4],[242,242,0,135,5]].map(([rx,ry,angle,t,r],i)=>
-      <g key={i} transform={`rotate(${angle}) translate(${rx*Math.cos(t*Math.PI/180)} ${ry*Math.sin(t*Math.PI/180)})`}>
-        <circle r={r*2.7} fill="currentColor" opacity=".18"/>
-        <circle r={r} fill="url(#satellite)" stroke="white" strokeWidth=".8"/>
-      </g>)}
+    {[0,90,180,270].map(a=><path key={a} transform={'rotate('+a+')'} fill="currentColor" d="M0-287l3 11-3 11-3-11z"/>)}
   </svg>
 }
 
 export function Globe({covered}:{covered:boolean}) {
   const canvas=useRef<HTMLCanvasElement>(null)
+  const marker=useRef<HTMLDivElement>(null)
   const scene=useRef<World>(undefined)
   const drag=useRef<{id:number,x:number,y:number}|null>(null)
   const [ready,setReady]=useState(false)
@@ -41,7 +34,11 @@ export function Globe({covered}:{covered:boolean}) {
     change()
     motion.addEventListener('change',change,{signal})
     const el=canvas.current!
-    const fail=()=>{controller.abort();scene.current=undefined;setReady(false)}
+    const fail=()=>{
+      controller.abort()
+      scene.current=undefined
+      setReady(false)
+    }
     el.addEventListener('webglcontextlost',fail,{signal})
 
     async function mount() {
@@ -51,11 +48,14 @@ export function Globe({covered}:{covered:boolean}) {
         alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'
       })
       if(!context)return
-      const map=new Image()
-      map.src='/assets/land.png'
-      const [{createGlobe}]=await Promise.all([import('./earth'),map.decode()])
+      const images=['/assets/night-lights.jpg','/assets/terrain.webp'].map(src=>{
+        const image=new Image()
+        image.src=src
+        return image
+      })
+      const [{createGlobe}]=await Promise.all([import('./earth'),...images.map(i=>i.decode())])
       if(signal.aborted)return
-      scene.current=createGlobe(el,context,map,signal)
+      scene.current=createGlobe(el,context,marker.current!,images,signal)
       setReady(true)
     }
     const observer=new IntersectionObserver(([entry])=>{
@@ -71,13 +71,18 @@ export function Globe({covered}:{covered:boolean}) {
     setPlaying(false)
     scene.current?.move(x,y)
   }
+  function reset(){
+    setPlaying(false)
+    scene.current?.reset()
+  }
   return <div className="world" data-enter-media="">
     <div className="planet">
-      <Orbits/>
+      <Scale/>
       <div className={'sphere'+(ready?' live':'')}>
+        {!ready&&<img src="/assets/earth-dark.webp" width="1042" height="1042" alt="North America at night with Denton, Texas marked on the globe." fetchPriority="high"/>}
         <canvas ref={canvas} aria-hidden="true"/>
       </div>
-      {ready&&<button className="spin" aria-label="Rotate globe" aria-description="Drag or use the arrow keys to turn the globe. Activate to turn 45 degrees."
+      {ready&&<button className="spin" aria-label="Rotate globe" aria-description="Drag or use the arrow keys to turn the globe. Activate to turn 45 degrees. Home returns to Denton."
         onClick={e=>{if(e.detail===0||!moved.current)turn(45,0)}}
         onPointerDown={e=>{
           if(e.button!==0||drag.current)return
@@ -96,12 +101,26 @@ export function Globe({covered}:{covered:boolean}) {
           d.x=e.clientX;d.y=e.clientY
         }}
         onKeyDown={e=>{
+          if(e.key==='Home'){e.preventDefault();reset();return}
           const keys:Record<string,[number,number]>={ArrowRight:[12,0],ArrowLeft:[-12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}
           if(Object.hasOwn(keys,e.key)){e.preventDefault();turn(...keys[e.key])}
         }}/>}
+      <div className="campus" ref={marker}>
+        <div className="projection" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <path d="M19 62H23L39.872 42.666" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/>
+          </svg>
+          <i/>
+        </div>
+        <a href={studies[0].path+'#texas-trends'} className="glass secondary"
+          aria-label="Denton, TX. Read the county comparison in my paper" title="Read the county comparison">
+          Denton, TX <ArrowUpRight/>
+        </a>
+      </div>
     </div>
     {ready&&<div className="earth-tools">
       <span><MoveHorizontal/> Drag to rotate</span>
+      <button aria-label="Find Denton on globe" title="Find Denton" onClick={reset}><LocateFixed/></button>
       <button aria-label={playing?'Pause globe':'Animate globe'} title={playing?'Pause globe':'Animate globe'} onClick={()=>setPlaying(!playing)}>
         {playing?<Pause/>:<Play/>}
       </button>

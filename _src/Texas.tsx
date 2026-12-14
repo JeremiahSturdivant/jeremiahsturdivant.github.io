@@ -30,8 +30,8 @@ function Trend({county,year,chooseYear}:{county:string,year:number,chooseYear:(v
       {y.ticks(5).map(tick=><span key={tick} style={{top:y(tick)/2+'%'}}>{tick}%</span>)}
       <svg viewBox="0 0 500 200" preserveAspectRatio="none">
         <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="var(--blue)" stopOpacity=".24"/>
-          <stop offset="1" stopColor="var(--blue)" stopOpacity=".01"/>
+          <stop stopColor="var(--chart)" stopOpacity=".24"/>
+          <stop offset="1" stopColor="var(--chart)" stopOpacity=".01"/>
         </linearGradient></defs>
         <path key={'a'+county} fill={'url(#'+id+')'} d={shade(points)!}/>
         <path d={trace(rates.get('Texas')!)!} stroke="var(--body)" strokeDasharray="6 5" strokeWidth="2"/>
@@ -52,8 +52,8 @@ function CountyMap({county,choose,year}:{county:string,choose:(value:string)=>vo
   return <svg className="county-map" viewBox="0 0 334 332" aria-hidden="true">
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2=".65" y2="1">
-        <stop stopColor="var(--blue)" stopOpacity=".07"/>
-        <stop offset="1" stopColor="var(--blue)" stopOpacity=".26"/>
+        <stop stopColor="var(--chart)" stopOpacity=".07"/>
+        <stop offset="1" stopColor="var(--chart)" stopOpacity=".26"/>
       </linearGradient>
     </defs>
     <path d={texas.outline} fill={'url(#'+id+')'} stroke="var(--accent)" strokeOpacity=".54" strokeWidth="1.3"/>
@@ -85,7 +85,7 @@ function CountyMap({county,choose,year}:{county:string,choose:(value:string)=>vo
 export function Texas(){
   const yearId=useId()
   const [view,setView]=useState('Map')
-  const [county,setCounty]=useState('Tarrant')
+  const [county,setCounty]=useState('Denton')
   const [year,setYear]=useState(end)
   const state=rate('Texas',year)
   const current=rate(county,year)

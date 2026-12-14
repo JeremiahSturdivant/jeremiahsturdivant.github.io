@@ -44,7 +44,7 @@
   .prose :is(th,td){padding:8px 4px;font-size:14px}
 }
 @media print{
-  :root,:root[data-theme]{
+  :root{
     color-scheme:light;--bg:white;--panel:white;--muted:#344;--ink:#111;--body:#222;
     --accent:#23519f;--alt:#993815;--on-accent:white;--line:#8885;--tint:#eff3f7;
   }

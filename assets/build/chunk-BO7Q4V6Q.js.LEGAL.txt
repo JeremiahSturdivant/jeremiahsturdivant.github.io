@@ -35,15 +35,13 @@ lucide-react/dist/esm/icons/arrow-down.js:
 lucide-react/dist/esm/icons/arrow-right.js:
 lucide-react/dist/esm/icons/arrow-up-right.js:
 lucide-react/dist/esm/icons/arrow-up.js:
-lucide-react/dist/esm/icons/chart-no-axes-combined.js:
 lucide-react/dist/esm/icons/file-text.js:
+lucide-react/dist/esm/icons/locate-fixed.js:
 lucide-react/dist/esm/icons/menu.js:
-lucide-react/dist/esm/icons/moon.js:
 lucide-react/dist/esm/icons/move-horizontal.js:
 lucide-react/dist/esm/icons/pause.js:
 lucide-react/dist/esm/icons/play.js:
 lucide-react/dist/esm/icons/search.js:
-lucide-react/dist/esm/icons/sun.js:
 lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   /**

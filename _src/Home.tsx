@@ -1,10 +1,12 @@
 import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react'
-import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,ChartNoAxesCombined,FileText,Menu,Moon,Search,Sun,X} from 'lucide-react'
+import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,FileText,Menu,Search,X} from 'lucide-react'
 import {Globe} from './Globe'
-import {Tide, Field, Cover, TexasMark} from './Prints'
+import {DentonMap, Cover} from './Prints'
 import {studies} from './studies'
+import {rate} from './data'
 
-export const repo = "https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io"
+const profile = "https://github.com/JeremiahSturdivant"
+export const repo = profile+"/jeremiahsturdivant.github.io"
 const links = [['top','Home'],['writing','Papers'],['lab','Data Lab'],['about','About']]
 const Explorer = lazy(()=>import('./Figures'))
 type Entry = {
@@ -82,29 +84,14 @@ function reflect(e:PointerEvent<HTMLElement>){
   pane.style.setProperty('--reflection', (e.clientX-bounds.left)+'px '+(e.clientY-bounds.top)+'px')
 }
 
-function ThemeSwitch() {
-  const [theme,setTheme]=useState<string>()
-  useEffect(()=>{
-    const read=()=>setTheme(document.documentElement.dataset.theme)
-    read()
-    window.addEventListener('themechange',read)
-    return ()=>removeEventListener('themechange',read)
-  },[])
-  return <div className="themes" role="group" aria-label="Appearance">
-    {(['light','dark'] as const).map(mode=>
-      <button key={mode} type="button" aria-label={mode==='dark'?'Dark mode':'Light mode'}
-        aria-pressed={theme===undefined?undefined:theme===mode}
-        title={mode==='dark'?'Dark mode':'Light mode'}
-        onClick={()=>window.dispatchEvent(new CustomEvent('settheme',{detail:mode}))}>
-        {mode==='light'?<Sun/>:<Moon/>}
-      </button>)}
-  </div>
-}
-
 export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered:boolean)=>void}){
   const [focus,setFocus]=useState(reader?'writing':'top')
   const [pinned,setPinned]=useState(reader)
   const [menu,setMenu]=useState(false)
+  const [shortcut,setShortcut]=useState('Ctrl K')
+  useEffect(()=>{
+    if(/Mac|iPhone|iPad/.test(navigator.platform))setShortcut('⌘ K')
+  },[])
   const [search,setSearch]=useState(false)
   const toggle=useRef<HTMLButtonElement>(null)
   useEffect(()=>onCover?.(menu||search),[onCover,menu,search])
@@ -145,18 +132,17 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
   },[reader])
   return <>
     <header className={'nav '+(pinned||menu?'solid':'')}>
-      <div className="wrap mast glass" onPointerMove={reflect} onBlur={e=>{
+      <a className="skip" href={reader?'#top':'#writing'}>Skip to content</a>
+      <nav aria-label="Main" className="wrap mast" onBlur={e=>{
         if(menu&&e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)
       }}>
-        <a className="skip" href={reader?'#top':'#writing'}>Skip to content</a>
         <a href="/#top" onClick={()=>setMenu(false)} className="signature" aria-label="Jeremiah Sturdivant home"><span aria-hidden="true" className="monogram"/></a>
-        <nav id="navigation" aria-label="Main" className={menu?'opened':''}>{links.map(([id,name])=>
-          <a href={'/#'+id} key={id} aria-current={id===focus?'location':undefined} onClick={()=>setMenu(false)}>{name}</a>)}</nav>
-        <div className="actions"><button id="find" title="Search papers (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers" aria-haspopup="dialog" onClick={open}><Search size={20}/></button>
-          <ThemeSwitch/>
+        <div id="navigation" onPointerMove={reflect} className={menu?'glass opened':'glass'}>{links.map(([id,name])=>
+          <a href={'/#'+id} key={id} aria-current={id===focus?'location':undefined} onClick={()=>setMenu(false)}>{name}</a>)}</div>
+        <div className="actions"><button id="find" title="Search papers (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers" aria-haspopup="dialog" onClick={open}><Search size={18}/><span>Search</span><kbd aria-hidden="true" data-shortcut={shortcut}/></button>
           <button className="burger" ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
         </div>
-      </div>
+      </nav>
     </header>
     {menu&&<button aria-label="Dismiss menu" className="dismiss" tabIndex={-1} onClick={()=>setMenu(false)}/>}
     {search&&<Finder close={()=>setSearch(false)}/>}
@@ -165,59 +151,28 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
 
 function Hero({covered}:{covered:boolean}){
   useEffect(()=>{
-    let cancelled=false
-    let end:(()=>void)|undefined
-    // Start the entrance after hydration. Let the CSS safety timeout reveal
-    // the headline even if the optional motion module fails to load.
     import('/assets/motion/motion.js').catch(()=>document.documentElement.classList.add('m-enter-done'))
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      import('/assets/moments/counter-rolls/moment.js').then(({default:run})=>{
-        if(cancelled)return
-        const action=run(document.querySelector('[data-moment]')!,{duration:1100},{
-          reduced:()=>false,
-          once:(node:Element,show:()=>void)=>{
-            const io=new IntersectionObserver(([e])=>{
-              if(!e.isIntersecting)return
-              io.disconnect()
-              show()
-              // Retire the temporary odometer strips once they stop moving.
-              const count=node.querySelector('[data-count]')!
-              Promise.allSettled(count.getAnimations({subtree:true}).map(a=>a.finished)).then(()=>{
-                if(cancelled)return
-                count.textContent=count.getAttribute('aria-label')
-                count.classList.remove('mo-cr')
-              })
-            })
-            io.observe(node)
-            return {destroy:()=>io.disconnect()}
-          }
-        })
-        end=action.destroy
-      }).catch(()=>{ /* The static figure remains readable. */ })
-    }
-    return ()=>{cancelled=true;end?.()}
+    // Mount only after hydration. The text in About stays readable without JS.
+    import('/assets/moments/moments.js').catch(()=>{})
   },[])
   return <section className="hero" id="top" data-enter="">
-    <Tide/>
     <div className="wrap">
       <div className="vista">
         <div className="intro">
-          <div className="kicker">Political Science</div>
-          <h1 data-enter-whole="">Jeremiah <span>Sturdivant</span></h1>
-          <p className="hero__lead">I’m a student at the <strong>University of North Texas</strong> writing about democracy, public policy, and artificial intelligence.</p>
+          <h1 data-enter-whole="">Jeremiah <em>Sturdivant</em></h1>
+          <p className="hero__lead">I study political science at the <strong>University of North Texas</strong>. These are my papers and the data behind them.</p>
           <div className="routes">
-            <a className="btn primary" href="#writing">Browse papers <ArrowDown/></a>
-            <a className="btn glass" onPointerMove={reflect} href="#lab"><ChartNoAxesCombined/>Data Lab</a>
+            <a className="btn glass primary" onPointerMove={reflect} href="#writing">Browse papers <ArrowDown/></a>
+            <a className="link" href="#lab">Open Data Lab <ArrowUpRight/></a>
           </div>
         </div>
         <Globe covered={covered}/>
       </div>
-      <a className="feature glass card" onPointerMove={reflect} href={studies[0].path+'#'+studies[0].figure}>
-        <TexasMark/>
-        <span className="feature-title"><small>Featured interactive</small><b>Child poverty in Texas</b></span>
-        <span className="hook" data-moment="counter-rolls">How did child poverty change across <span data-count="">5</span> counties?</span>
-        <span className="launch">Explore data<ArrowUpRight/></span>
-      </a>
+      <div className="featured">
+        <span>Selected work</span>
+        {studies.map((study,i)=>
+          <a key={study.path} href={study.path}><i aria-hidden="true">{String(i+1).padStart(2,'0')}</i><span>{study.paper}</span><ArrowUpRight/></a>)}
+      </div>
     </div>
   </section>
 }
@@ -260,7 +215,7 @@ function Papers(){
   return <section id="writing" className="section">
     <div className="wrap">
       <div className="heading">
-        <h2>Papers &amp; notes</h2>
+        <h2>Papers <em>&amp; notes</em></h2>
         <div className="filters">
           <Filters label="Format" options={kinds} value={format} onChange={setFormat}/>
           <Filters label="Origin" options={origins} value={origin} onChange={setOrigin}/>
@@ -269,8 +224,7 @@ function Papers(){
       <div aria-live="polite" className="shelf">
         {status}
         <noscript>
-          <a className="link" href={studies[0].path}>Child Poverty Across Five Texas Counties</a><br/>
-          <a className="link" href={studies[1].path}>The Future of Plastic Surgery</a>
+          {studies.map(study=><div key={study.path}><a className="link" href={study.path}>{study.paper}</a></div>)}
         </noscript>
         {visible?.map(item=><a key={item.url} className="paper" href={item.url}>
           <Cover path={item.url}/>
@@ -295,8 +249,8 @@ function Lab(){
   const study=studies[index]
   const target=study.figure==='surgery-ages' && surgeryView==='By procedure'?'surgery-procedures':study.figure
   return <section id="lab" className="section"><div className="wrap lab-grid">
-    <div><h2>Data Lab</h2>
-      <p>Compare child poverty rates across five Texas counties or follow changes in cosmetic surgery by age group.</p>
+    <div><h2>Data <em>Lab</em></h2>
+      <p>{index===0?`In 2022, ${rate('Denton',2022).toFixed(1)}% of children in Denton County lived below the poverty line. How did that compare with the statewide rate?`:'Which age groups saw the biggest changes in cosmetic surgery from 2024 to 2025? You can also look up a single procedure.'}</p>
       <noscript>
         {studies.map(item=><div key={item.figure}><a className="link" href={item.data} download>{item.title} (CSV)</a></div>)}
       </noscript>
@@ -314,25 +268,32 @@ function Lab(){
     </div>
   </div></section>
 }
-export function Footer(){
-  return <footer className="wrap"><span>© 2026 Jeremiah Sturdivant</span><a href={repo}>GitHub<ArrowUpRight/></a><a href="#top">Back to top<ArrowUp/></a></footer>
+export function Footer({children}:{children?:ReactNode}){
+  return <footer id={children?'about':undefined} className={children?'section closing':undefined}>
+    <div className="wrap">
+      {children}
+      <div className="colophon">
+        <span>© 2026 Jeremiah Sturdivant</span>
+        <span className="credit">Earth textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span>
+        <a href={repo}>Site source<ArrowUpRight/></a><a href="#top">Back to top<ArrowUp/></a>
+      </div>
+    </div>
+  </footer>
 }
 export function Home(){
   const [covered,setCovered]=useState(false)
-  const [awake,wake]=useState(false)
-  useEffect(()=>{wake(true)},[])
   return <>
     <Header onCover={setCovered}/>
-    <main><Hero covered={covered}/><Papers/><Lab/>
-      <section id="about" className="section"><div className="wrap about-grid">
-        <div><h2>About me</h2>
-          <p>I study political science at the University of North Texas. I’m interested in who gets represented when voters elect a council and who gets heard when a public agency makes a mistake.</p>
-          <p>My coursework here looks at child poverty in Texas and the changing age distribution of cosmetic surgery procedures.</p>
-          <a className="btn primary" href="#writing">Browse papers<ArrowUp/></a>
+    <main><Hero covered={covered}/><Papers/><Lab/></main>
+    <Footer>
+      <div className="about-grid">
+        <div><h2>About <em>me</em></h2>
+          <h3 className="questions" data-moment="word-highlight">When a city elects a council, who gets represented? When a public agency makes a mistake, <strong>who gets heard?</strong></h3>
+          <p>I’m interested in how people challenge decisions that affect them, especially when a public agency uses artificial intelligence.</p>
+          <a className="btn glass secondary" onPointerMove={reflect} href={profile}>Find me on GitHub <ArrowUpRight/></a>
         </div>
-        <div className="field">{awake&&<Field/>}</div></div>
-      </section>
-    </main>
-    <Footer/>
+        <DentonMap/>
+      </div>
+    </Footer>
   </>
 }
