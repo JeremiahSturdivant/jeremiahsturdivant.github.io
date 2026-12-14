@@ -1,0 +1,14 @@
+Display type for Jeremiah Sturdivant's personal, noncommercial portfolio
+
+Persona 5 Menu Font Prototype (Persona5MenuFontPrototype-Regular.ttf)
+https://www.fontget.com/font/personal-5-menu-font-prototype/
+
+P5Hatty (p5hatty-1.ttf)
+Copyright (c) 2017, User
+https://www.fontget.com/font/p5hatty/
+
+FontGet lists both fan fonts as "Free for Personal Use" and offers
+@font-face downloads. The original font files are unmodified. These
+fonts are not covered by the OFL licences for the site's other type.
+Check permissions or replace these two fonts before commercial reuse.
+This is an independent portfolio and is not affiliated with Atlus.

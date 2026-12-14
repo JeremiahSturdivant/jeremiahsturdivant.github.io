@@ -28,37 +28,43 @@ const surface = {
       float clouds = smoothstep(.03, .9, rock.b);
       float height = rock.r;
       float rim = 1. - z;
-      float sun = max(0., dot(n, normalize(vec3(.55, .84, -.14))));
-      float facing = .5 + dot(n.xy, vec2(.245, .42));
-      float light = .14 + .79 * facing + .75 * pow(sun, 3.);
-      vec3 sea = vec3(.012,.034,.056) + vec3(.038,.104,.137)*light;
-      vec3 dry = vec3(.055,.098,.114) + vec3(.092,.127,.125)*light;
-      dry += vec3(.25,.22,.175)*height*light;
-      vec3 c = mix(sea,dry,land);
-      // Low, raking light picks out coastlines and topographic relief.
-      float relief = texture2D(terrain, atlas+vec2(.00072, .0011)).r-height;
-      c += (vec3(.22,.24,.21)*relief + .027*land)*light;
-      c += vec3(.34,.47,.51)*clouds*(.07+.28*light+.63*pow(sun,4.));
-      c *= .54 + .54 * facing;
-      // Retain dim towns in the mipmaps while the largest cities have a
-      // much broader pool of light. Blue in the source is ocean, not light.
-      vec3 night = texture2D(lights,atlas,-.6).rgb;
-      float city = max(0., night.r - night.b * .62 - .012);
-      float bloom = max(0., texture2D(lights,atlas,2.).r - .047);
-      c += (vec3(1.,.65,.26)*pow(city,.68)*1.63 + vec3(1.,.83,.54)*city*city
-        + vec3(.68,.38,.12)*bloom*1.8) * smoothstep(.035,.36,z) * (1. - .48*clouds);
+      float sun = max(0.,dot(n,normalize(vec3(.38,.78,.32))));
+      float relief = texture2D(terrain,atlas+vec2(.00072,.0011)).r-height;
 
-      // Fine graticule engraved into the inside of the glass.
+      // Screen-printed land and oceans under a polished clear shell.
+      // A world-space raster follows the continents through a rotation.
       vec2 grid = atlas * vec2(24.,12.);
-      vec2 cell = abs(fract(grid+.5)-.5) / max(fwidth(grid),vec2(.00001));
-      float net = 1. - smoothstep(0.,.88,min(cell.x,cell.y));
-      c += vec3(.14,.23,.22)*net*.39*smoothstep(.06,.56,z);
-      // Fresnel reflection of the sky, with a very thin warm terminator.
-      c += vec3(.055,.212,.295) * pow(rim,2.3) * (.15 + 1.45*facing);
-      c += vec3(.46,.72,.76) * pow(rim,8.) * (.19 + .72*facing);
-      c += vec3(.25,.31,.31) * pow(sun,6.);
-      c += vec3(.87,.62,.32) * pow(sun,14.) * pow(rim,1.75);
-      c += vec3(.94,.96,.91) * pow(rim,21.) * (.2 + .85*facing);
+      vec2 coord = grid * 6.;
+      float dotSize = length(fract(coord)-.5);
+      float aa = clamp(length(fwidth(coord))*.38,.02,.35);
+      float screen = 1.-smoothstep(.245-aa,.245+aa,dotSize);
+      float light = .5+.54*sun+.23*n.y;
+      vec3 sea = vec3(.027,.021,.036) + vec3(.052,.046,.056)*sun;
+      vec3 dry = vec3(.84,.016,.056)*light;
+      dry += vec3(.32,.12,.11)*height+vec3(.49,.22,.24)*relief;
+      dry *= 1.-.32*screen;
+      vec3 c = mix(sea,dry,land);
+      c += vec3(.56,.37,.38)*clouds*(.1+.22*sun+.45*pow(sun,5.));
+
+      // City lights use both fine texture and a lower-resolution bloom.
+      vec3 night = texture2D(lights,atlas,-.6).rgb;
+      float city = max(0., night.r-night.b*.62-.012);
+      float bloom = max(0.,texture2D(lights,atlas,2.).r-.047);
+      c += (vec3(1.,.86,.79)*pow(city,.75)*1.86 + vec3(1.,.33,.29)*bloom*1.3)
+        *smoothstep(.035,.36,z)*(1.-.48*clouds);
+
+      vec2 cell = abs(fract(grid+.5)-.5)/max(fwidth(grid),vec2(.00001));
+      float net = 1.-smoothstep(0.,.96,min(cell.x,cell.y));
+      c += vec3(.48,.35,.34)*net*.53*smoothstep(.06,.56,z);
+
+      // The red edge reflected from the cover and a narrow studio light.
+      float glint = max(0.,dot(n,normalize(vec3(-.38,.77,.5))));
+      float edge = .5+.5*dot(n.xy,vec2(-.67,.74));
+      c += vec3(.68,.027,.052)*pow(rim,1.65)*(.45+1.65*edge);
+      c += vec3(.66,.54,.54)*pow(rim,6.)*(.15+1.2*edge);
+      c += vec3(.38,.36,.38)*pow(glint,12.);
+      c += vec3(.72,.68,.66)*pow(glint,55.)*smoothstep(.29,.48,rim);
+      c += vec3(1.,.97,.9)*pow(rim,18.)*(.52+.85*edge);
       gl_FragColor = vec4(c,1.);
     }`
 }
@@ -110,7 +116,7 @@ export function createGlobe(
     const y=(50-50*pin.y).toFixed(3)
     marker.style.setProperty('--x',x+'%')
     marker.style.setProperty('--y',y+'%')
-    leader.setAttribute('d','M19 62H23L'+x+' '+y)
+    leader.setAttribute('d','M17 59H24L'+x+' '+y)
     marker.hidden=pin.z<.08
   }
   function request(){

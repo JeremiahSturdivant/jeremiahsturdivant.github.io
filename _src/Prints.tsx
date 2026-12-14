@@ -10,7 +10,7 @@ const totals=surgery.filter(d=>d.age!=='All ages' && d.procedure==='All procedur
 export function Cover({path}:{path:string}){
   const id=useId()
   const n=Array.from(path).reduce((a,c)=>a+c.charCodeAt(0),0)
-  return <svg className="cover" viewBox="0 0 180 126" aria-hidden="true">
+  return <svg className={path===studies[0].path?'cover map':'cover chart'} viewBox="0 0 180 126" aria-hidden="true">
     <defs>
       <pattern id={id} width="15" height="15" patternUnits="userSpaceOnUse">
         <path d="M15 0H0V15" stroke="var(--muted)" strokeOpacity=".25" strokeWidth=".7" fill="none"/>
@@ -19,11 +19,11 @@ export function Cover({path}:{path:string}){
         <path d="M0 0V3" stroke="var(--alt)" strokeWidth="1.5"/>
       </pattern>
     </defs>
-    <rect width="180" height="126" fill="#122327"/>
+    <rect width="180" height="126" fill="var(--bg)"/>
     <rect width="180" height="126" fill={'url(#'+id+')'}/>
     {path===studies[0].path?<g transform="translate(31 7) scale(.36)">
       <g className="texas-mark" stroke="var(--accent)">
-        <path fill="#524933" d={texas.outline} strokeWidth="3"/>
+        <path fill="var(--signal-shadow)" d={texas.outline} strokeWidth="3"/>
         <path d={texas.borders} fill="none" strokeOpacity=".68" strokeWidth="1.25"/>
         {texas.counties.map(c=><path key={c.name} fill="var(--ink)" strokeWidth="2" d={c.path}/>)}
       </g>
@@ -31,7 +31,7 @@ export function Cover({path}:{path:string}){
       <path d="M15 105H165" stroke="var(--muted)"/>
       {totals.map((d,i)=><g key={d.age} transform={'translate('+(21+i*24)+' 105)'}>
         <rect y={-d.before/5500} width="8" height={d.before/5500} fill={'url(#'+id+'-hatch)'} stroke="var(--alt)" strokeWidth=".6"/>
-        <rect x="10" y={-d.after/5500} width="8" height={d.after/5500} fill="var(--accent)"/>
+        <rect x="10" y={-d.after/5500} width="8" height={d.after/5500} fill="var(--chart)"/>
       </g>)}</g>:
     <g>{range(16).map(i=><ellipse key={i} cx="90" cy="63" rx={n%20+23} ry={34+i*.68} fill="none" stroke={i>11?'var(--muted)':'var(--accent)'}
       transform={'rotate('+(n+i*6)+' 90 63)'} strokeWidth="1.05"/>)}</g>}
@@ -57,31 +57,31 @@ export function DentonMap(){
         <g id={id+'-streets'}>
           <image href="/assets/denton.svg" width="660" height="580"/>
           {stops.map(([[a,b],name])=><g key={name} transform={'translate('+a+' '+b+')'}>
-            <circle r="10" stroke="var(--accent)" strokeWidth="1.3" fill="#081013ad"/>
+            <circle r="10" stroke="var(--accent)" strokeWidth="1.3" fill="var(--smoke)"/>
             <circle r="4.5" fill="var(--accent)"/>
             <text y="-18" textAnchor="middle" fontSize="19" fontWeight="520" fill="var(--ink)" stroke="var(--bg)" strokeWidth="6" strokeLinejoin="round" paintOrder="stroke">{name}</text>
           </g>)}
         </g>
         <clipPath id={id+'-lens'}><circle r="109"/></clipPath>
         <linearGradient id={id+'-edge'} x1=".1" y1=".1" x2=".89" y2=".94">
-          <stop stopColor="#fff5d5"/><stop offset=".38" stopColor="#919780"/><stop offset=".65" stopColor="#5b756d"/>
-          <stop offset="1" stopColor="#f4daa0"/>
+          <stop stopColor="var(--ink)"/><stop offset=".38" stopColor="var(--map-rim)"/><stop offset=".65" stopColor="var(--map-shadow)"/>
+          <stop offset="1" stopColor="var(--map-edge)"/>
         </linearGradient>
         <radialGradient id={id+'-glass'} cx=".38" cy=".34" r=".68">
-          <stop stopColor="#ddfbff" stopOpacity=".08"/><stop offset=".65" stopColor="#78817c" stopOpacity="0"/>
-          <stop offset=".89" stopColor="#6da39c" stopOpacity=".1"/><stop offset="1" stopColor="#e9ffed" stopOpacity=".34"/>
+          <stop stopColor="var(--ink)" stopOpacity=".08"/><stop offset=".65" stopColor="var(--map-rim)" stopOpacity="0"/>
+          <stop offset=".89" stopColor="var(--map-glass)" stopOpacity=".1"/><stop offset="1" stopColor="var(--ink)" stopOpacity=".34"/>
         </radialGradient>
       </defs>
       <use href={'#'+id+'-streets'} opacity=".62"/>
       <g transform={'translate('+x+' '+y+')'}>
-        <circle r="116" fill="#0006"/>
-        <circle r="109" fill="#12282c"/>
+        <circle r="116" fill="var(--shade)"/>
+        <circle r="109" fill="var(--map-ground)"/>
         <g clipPath={'url(#'+id+'-lens)'}>
           <use href={'#'+id+'-streets'} transform={'scale(1.66) translate('+(-x)+' '+(-y)+')'}/>
         </g>
         <circle r="109" fill={'url(#'+id+'-glass)'} stroke={'url(#'+id+'-edge)'} strokeWidth="3"/>
-        <circle r="104" fill="none" stroke="#c4ebe372" strokeWidth="1.5"/>
-        <path d="M-96 -32 A101 101 0 0 1 -9 -101" fill="none" stroke="#fffadf" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+        <circle r="104" fill="none" stroke="var(--shine)" strokeWidth="1.5"/>
+        <path d="M-96 -32 A101 101 0 0 1 -9 -101" fill="none" stroke="var(--map-glint)" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
       </g>
     </svg>
     {interactive&&<button aria-label="Magnify the Denton street map"

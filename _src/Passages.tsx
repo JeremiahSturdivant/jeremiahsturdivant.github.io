@@ -131,7 +131,7 @@ function GroupComparison(){
   const [selected,select]=useState(groups[0])
   return <Note title="Child poverty in Texas" detail="2022 · By race and ethnicity">
     <div className="group-comparison">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
+      <svg className="percentage-chart" viewBox="0 0 100 100" aria-hidden="true">
         {range(100).map(i=><circle key={i} cx={5+(i%10)*10} cy={5+Math.floor(i/10)*10} r="3.9"
           fill={i<selected.value?'var(--accent)':'var(--groove)'}/>)}
       </svg>

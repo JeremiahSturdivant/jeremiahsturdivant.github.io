@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="3" cy="3" r="2.3" fill="#17080d"/><circle cx="9" cy="9" r="2.3" fill="#17080d"/>
+    </pattern>
+    <linearGradient id="fade" x1=".08" y1=".65" x2=".97" y2=".29">
+      <stop stop-color="#fff"/><stop offset=".54"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="screen"><path d="M0 0H1440V900H0Z" fill="url(#fade)"/></mask>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff181c"/><stop offset=".55" stop-color="#eb000a"/><stop offset="1" stop-color="#ae0007"/>
+    </linearGradient>
+    <path id="slash" d="M1067-8H1442V720L1110 757 1214 720 530 837 821 526 745 572 877 377 769 403Z"/>
+  </defs>
+  <path fill="#282529" d="M874 320L1010 0H855L962 41 832 97 920 89 821 287 878 220 720 443 795 416 635 648 981 438ZM505 804L736 546 666 665 823 548 670 740Z"/>
+  <use href="#slash" fill="url(#red)"/>
+  <use href="#slash" fill="url(#dots)" mask="url(#screen)" opacity=".72"/>
+  <path fill="#0b0a0d" d="M1300 0L1139 187 1371 0ZM1440 21L1239 207 1440 95ZM1440 112L1251 270 1440 155ZM1440 393L1245 449 1440 433ZM1440 493L1270 499 1440 509ZM1440 567L1120 520 1440 702ZM1440 720L1160 592 1348 710 864 685 1053 725 519 845 1310 777 1440 797Z"/>
+  <path fill="#fdf9f3" d="M1440 61L1299 163 1440 79ZM1440 184L1348 247 1440 201ZM1440 631L1248 558 1440 666ZM1440 674L1355 639 1440 682ZM1038 0L853 261 1056 0ZM604 738L825 541 776 601Z"/>
+  <path fill="#ec000b" d="M1440 619L1343 586 1440 633ZM786 0L885 140 838 0ZM808 0L714 0 820 57ZM719 313L853 349 766 298ZM602 827L382 843 571 818ZM552 779L741 597 675 679Z"/>
+</svg>

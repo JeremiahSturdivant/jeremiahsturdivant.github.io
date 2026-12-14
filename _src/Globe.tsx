@@ -5,16 +5,23 @@ import type {createGlobe} from './earth'
 
 type World = ReturnType<typeof createGlobe>
 
-// An engraved scale stays still while the globe rotates inside it.
-function Scale(){
-  return <svg className="scale" viewBox="-300 -300 600 600" aria-hidden="true">
-    <g fill="none" stroke="currentColor">
-      <circle r="276" opacity=".35" strokeWidth=".65"/>
-      <circle r="258" opacity=".46" strokeWidth=".55"/>
-      {Array.from({length:120},(_,i)=><path key={i} transform={'rotate('+i*3+')'} d={'M0 -276v'+(i%10?i%5?4:8:14)}
-        opacity={i%10?'.58':'1'} strokeWidth={i%10?'.7':'1.2'}/>)}
+// Separate arcs let the globe occlude the back of the orbit. The front
+// arc and its travelling star never intercept the drag surface or pin.
+function Orbit({front=false}:{front?:boolean}){
+  return <svg className={'orbit '+(front?'near':'far')} viewBox="-370 -305 740 610" aria-hidden="true">
+    <g transform="rotate(-26)">
+      {front?<g>
+        <path className="trail" d="M-337 0C-339 139 327 130 337 0C359 133-330 169-337 0Z"/>
+        <path className="thread" d="M-310 61C-177 161 247 111 315 45Q214 123-102 111C-205 109-268 90-310 61"/>
+        <g transform="translate(294 51) rotate(15)">
+          <path className="comet" d="M-55-17L-12-14 8-58 18-17 65-21 25 8 34 51-4 23-48 47-30 7Z"/>
+          <path className="cut" d="M-26-9L-5-6 6-31 11-9 34-12 15 5 19 26-2 14-26 27-17 4Z"/>
+        </g>
+      </g>:<g>
+        <path className="trail" d="M-337 0C-335-144 355-135 337 0C338-117-314-127-337 0Z"/>
+        <path className="thread" d="M-337-8C-319-123 204-178 311-41C196-167-316-115-337-8"/>
+      </g>}
     </g>
-    {[0,90,180,270].map(a=><path key={a} transform={'rotate('+a+')'} fill="currentColor" d="M0-287l3 11-3 11-3-11z"/>)}
   </svg>
 }
 
@@ -75,13 +82,14 @@ export function Globe({covered}:{covered:boolean}) {
     setPlaying(false)
     scene.current?.reset()
   }
-  return <div className="world" data-enter-media="">
+  return <div className="world">
     <div className="planet">
-      <Scale/>
+      <Orbit/>
       <div className={'sphere'+(ready?' live':'')}>
         {!ready&&<img src="/assets/earth-dark.webp" width="1042" height="1042" alt="North America at night with Denton, Texas marked on the globe." fetchPriority="high"/>}
         <canvas ref={canvas} aria-hidden="true"/>
       </div>
+      <Orbit front/>
       {ready&&<button className="spin" aria-label="Rotate globe" aria-description="Drag or use the arrow keys to turn the globe. Activate to turn 45 degrees. Home returns to Denton."
         onClick={e=>{if(e.detail===0||!moved.current)turn(45,0)}}
         onPointerDown={e=>{
@@ -107,8 +115,8 @@ export function Globe({covered}:{covered:boolean}) {
         }}/>}
       <div className="campus" ref={marker}>
         <div className="projection" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <path d="M19 62H23L39.872 42.666" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M17 59H24L39.872 42.666" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/>
           </svg>
           <i/>
         </div>

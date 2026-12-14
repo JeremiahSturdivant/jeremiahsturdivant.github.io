@@ -21,21 +21,21 @@
 .rm button:active { transform: translateY(1px) }
 .rm :is(button,select,[tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
 .rm b { font-weight: 650 }
-.rm .rm-tools, .rm .rm-body { padding-inline: clamp(14px, 4cqi, 26px) }
+.rm .rm-tools, .rm .rm-body { padding-inline: clamp(var(--space-sm), 4cqi, var(--space-lg)) }
 .rm .rm-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  column-gap: 10px;
+  column-gap: var(--space-xs);
   min-height: 52px;
-  padding-block: 5px;
+  padding-block: var(--space-2xs);
   border-bottom: 1px solid var(--line);
 }
 .rm .rm-tools button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2xs);
   min-height: 44px;
   text-decoration: none;
   color: var(--muted);
@@ -43,31 +43,31 @@
 }
 .rm .rm-tools svg { flex: none; margin: 0 }
 .rm .rm-tools button:hover { color: var(--accent) }
-.rm .rm-body { padding-block: 18px }
-.rm .rm-choice { display: flex; padding: 3px; border-radius: 8px; background: var(--tint); gap: 2px }
+.rm .rm-body { padding-block: var(--space-md) }
+.rm .rm-choice { display: flex; padding: var(--space-2xs); border-radius: 8px; background: var(--tint); gap: var(--space-3xs) }
 .rm .rm-choice button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   flex: 1;
-  padding: 4px 10px;
+  padding: var(--space-2xs) var(--space-xs);
   font-size: 14px;
   font-weight: 550;
   line-height: 1.2;
   color: var(--muted);
   border-radius: 5px;
 }
-.rm .rm-choice button:hover { color: var(--ink); background: #ffffff11 }
+.rm .rm-choice button:hover { color: var(--ink); background: var(--tint) }
 .rm .rm-choice button[aria-pressed=true] { color: var(--on-accent); background: var(--accent) }
 
 /* Numeric tables */
-.rm .rm-chart-title { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 12px }
+.rm .rm-chart-title { display: flex; gap: var(--space-xs); align-items: baseline; flex-wrap: wrap; margin-bottom: var(--space-sm) }
 .rm .rm-chart-title select {
   background: var(--panel);
   color: var(--ink);
-  padding: 5px 8px;
-  border: 1px solid var(--line);
+  padding: var(--space-2xs) var(--space-xs);
+  border: 1px solid var(--muted);
   border-radius: 5px;
   max-width: 100%;
 }
@@ -77,21 +77,21 @@
   display: grid;
   grid-template-columns: 1fr minmax(3em, 35%);
   align-items: baseline;
-  gap: 6px 12px;
-  padding: 8px 0;
+  gap: var(--space-2xs) var(--space-sm);
+  padding: var(--space-xs) 0;
 }
 .rm .rm-row b { text-align: right; font: 14px var(--mono) }
 .rm .rm-track { grid-column: 1/-1; position: relative; background: var(--tint); height: 12px }
-.rm .rm-track span { display: block; position: absolute; height: 100%; transition: left .2s, width .2s }
+.rm .rm-track span { display: block; position: absolute; height: 100%; transition: background-color .2s }
 .rm .rm-track i { position: absolute; width: 1px; top: -2px; bottom: -2px; background: var(--muted) }
 .rm .rm-scroll { overflow-x: auto; border-radius: inherit }
 .rm .rm-scroll table { width: 100%; margin: 0; border-collapse: collapse; font: inherit }
-.rm .rm-scroll :is(th, td) { padding: 10px 14px; text-align: right; border: none; word-break: normal; overflow-wrap: normal }
+.rm .rm-scroll :is(th, td) { padding: var(--space-xs) var(--space-sm); text-align: right; border: none; word-break: normal; overflow-wrap: normal }
 .rm .rm-scroll tbody :is(th, td) { border-top: 1px solid var(--line); font-weight: 400 }
 .rm .rm-scroll th:first-child { text-align: left }
 
 @media print {
-  .rm {break-inside:avoid;background:white;box-shadow:none}
+  .rm {break-inside:avoid;background:var(--print-paper);box-shadow:none}
   .rm .rm-tools, .rm .rm-choice {display:none}
   .rm .rm-scroll {overflow:visible}
 }

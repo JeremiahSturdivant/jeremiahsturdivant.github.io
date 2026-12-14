@@ -1,4 +1,21 @@
+/* Hallmark · shape: Cover and contents · genre: playful · theme: custom · redesign: full · job: listen · idea: "A calling card opens onto Jeremiah’s writing through his city on the globe." · vibe: "Denton after dark in red ink"
+ * paper: oklch(14.8% .006 304) · accent: oklch(58.6% .241 29) · display: P5Hatty · body: Geist · hero: orbit and a two-line nameplate · nav: refracting glass · footer: city map · imagery: live globe and public data · signature: following the Denton pin straight to the paper
+ * axes: ink/menu/red · surface: absolute for original figures and print · posture: Drenched, Persona 5 palette and liquid glass by request · copy: verbatim · v2.0.0 */
+/* Hallmark · hero-review: ship · subagent · 0 findings */
+/* Hallmark · finish-review: subagent · 3 findings · 3 resolved · gap: none */
+/* Hallmark · dropped %%JS%% · templates now reference the TypeScript entry directly and esbuild resolves the same hashed script */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, reserved the largest effects for the front cover and gave papers a quiet reading column */
+/* Hallmark · waive 7b · white is used only under the submitted figures and on paper · preserve the original printed figures for both Texas and surgery papers */
+/* Hallmark · waive 37 · the two requested fan faces have separate roles for the nameplate and menu · Geist handles controls and Newsreader preserves long-form reading */
+/* Hallmark · waive 82 · filled marks in the percentage chart change with the selected population · each circle represents one percentage point of child poverty in Texas */
+/* Hallmark · waive 79 · the hidden skip link is measured as the cover on interior pages · Texas, surgery and publishing pages open directly on the titles and content */
+/* Hallmark · dismissed 29 · the requested liquid glass is confined to interactive chrome and the Data Lab */
+/* Hallmark · dismissed 77 · papers have one reading column, the index includes only the two selected studies */
+/* Hallmark · dismissed 11 · the small index covers straighten on hover and the interactive lettering moves locally */
+/* Hallmark · answered F1 · date format quotes are Liquid syntax and are absent from the rendered text */
+@import './tokens.css';
 @import './base.css';
+@import './cover.css';
 @import './home.css';
 @import './models.css';
 @import './paper.css';

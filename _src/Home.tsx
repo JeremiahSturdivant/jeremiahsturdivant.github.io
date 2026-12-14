@@ -1,5 +1,6 @@
 import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react'
 import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,FileText,Menu,Search,X} from 'lucide-react'
+import {ClickSpark,GlassSurface} from './ReactBits'
 import {Globe} from './Globe'
 import {DentonMap, Cover} from './Prints'
 import {studies} from './studies'
@@ -17,7 +18,10 @@ const formats = ['All','Paper','Essay','Note','Interactive']
 const origins = ['All','Coursework','Independent']
 const tags = (item:Entry) => [
   item.kind, item.origin, item.interactive && item.kind!=='Interactive' && 'Interactive', item.topic
-].filter(Boolean).join(' · ')
+].filter(Boolean)
+function Classification({item}:{item:Entry}){
+  return <small className="classification">{tags(item).map((part,i)=><span key={i}>{part}</span>)}</small>
+}
 let pending:Promise<Entry[]> | undefined
 function useCatalog() {
   const [list,setList]=useState<Entry[]>()
@@ -38,7 +42,7 @@ function useCatalog() {
 }
 const date=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
 const matches=(item:Entry,q:string)=>q.toLowerCase().trim().split(/\s+/).every(term=>
-  [item.title,item.summary,tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase().includes(term))
+  [item.title,item.summary,...tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase().includes(term))
 
 export function Modal({children,close,label,style}:{children:ReactNode,close:()=>void,label:string,style:string}) {
   const ref=useRef<HTMLDialogElement>(null)
@@ -70,7 +74,7 @@ function Finder({close}:{close:()=>void}) {
       if(e.key==='ArrowUp'){e.preventDefault();((e.target.previousElementSibling||document.querySelector('.searchBar input')) as HTMLElement)?.focus()}
     }}>{status}
       {found?.length===0?<p>No matches. Try a title or topic.</p>:found?.map(item=><a key={item.url} href={item.url}>
-        <span><small>{tags(item)}</small>{item.title}</span><ArrowUpRight/>
+        <span>{item.title}<Classification item={item}/></span><ArrowUpRight/>
       </a>)}
     </div></div>
   </Modal>
@@ -131,15 +135,16 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
     return ()=>{removeEventListener('keydown',key);removeEventListener('scroll',scroll)}
   },[reader])
   return <>
+    <ClickSpark/>
     <header className={'nav '+(pinned||menu?'solid':'')}>
       <a className="skip" href={reader?'#top':'#writing'}>Skip to content</a>
       <nav aria-label="Main" className="wrap mast" onBlur={e=>{
         if(menu&&e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)
       }}>
         <a href="/#top" onClick={()=>setMenu(false)} className="signature" aria-label="Jeremiah Sturdivant home"><span aria-hidden="true" className="monogram"/></a>
-        <div id="navigation" onPointerMove={reflect} className={menu?'glass opened':'glass'}>{links.map(([id,name])=>
-          <a href={'/#'+id} key={id} aria-current={id===focus?'location':undefined} onClick={()=>setMenu(false)}>{name}</a>)}</div>
-        <div className="actions"><button id="find" title="Search papers (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers" aria-haspopup="dialog" onClick={open}><Search size={18}/><span>Search</span><kbd aria-hidden="true" data-shortcut={shortcut}/></button>
+        <GlassSurface id="navigation" onPointerMove={reflect} className={menu?'glass opened':'glass'}>{links.map(([id,name])=>
+          <a href={'/#'+id} key={id} aria-current={id===focus?'location':undefined} onClick={()=>setMenu(false)}>{name}</a>)}</GlassSurface>
+        <div className="actions"><button id="find" className="glass" onPointerMove={reflect} title="Search papers (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers" aria-haspopup="dialog" onClick={open}><Search size={18}/><span>Search</span><kbd aria-hidden="true" data-shortcut={shortcut}/></button>
           <button className="burger" ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
         </div>
       </nav>
@@ -149,21 +154,28 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
   </>
 }
 
+// Keep the actual name in the document. Upper and lower case in the menu
+// face have different cutouts, so each line has its own hand-set pattern.
+function Nameplate(){
+  return <h1 aria-label="Jeremiah Sturdivant">
+    {['Jeremiah','Sturdivant'].map((word,row)=>
+      <span key={word} className="name-line" aria-hidden="true">
+        {[...word].map((char,i)=><span key={i}>{char}</span>)}
+        {row===0?' ':null}
+      </span>)}
+  </h1>
+}
+
 function Hero({covered}:{covered:boolean}){
-  useEffect(()=>{
-    import('/assets/motion/motion.js').catch(()=>document.documentElement.classList.add('m-enter-done'))
-    // Mount only after hydration. The text in About stays readable without JS.
-    import('/assets/moments/moments.js').catch(()=>{})
-  },[])
-  return <section className="hero" id="top" data-enter="">
+  return <section className="hero" id="top">
     <div className="wrap">
       <div className="vista">
         <div className="intro">
-          <h1 data-enter-whole="">Jeremiah <em>Sturdivant</em></h1>
+          <Nameplate/>
           <p className="hero__lead">I study political science at the <strong>University of North Texas</strong>. These are my papers and the data behind them.</p>
           <div className="routes">
             <a className="btn glass primary" onPointerMove={reflect} href="#writing">Browse papers <ArrowDown/></a>
-            <a className="link" href="#lab">Open Data Lab <ArrowUpRight/></a>
+            <a className="btn glass secondary" onPointerMove={reflect} href="#lab">Open Data Lab <ArrowUpRight/></a>
           </div>
         </div>
         <Globe covered={covered}/>
@@ -215,7 +227,7 @@ function Papers(){
   return <section id="writing" className="section">
     <div className="wrap">
       <div className="heading">
-        <h2>Papers <em>&amp; notes</em></h2>
+        <h2>Papers &amp; notes</h2>
         <div className="filters">
           <Filters label="Format" options={kinds} value={format} onChange={setFormat}/>
           <Filters label="Origin" options={origins} value={origin} onChange={setOrigin}/>
@@ -229,8 +241,8 @@ function Papers(){
         {visible?.map(item=><a key={item.url} className="paper" href={item.url}>
           <Cover path={item.url}/>
           <span className="summary">
-            <small>{tags(item)}</small>
             <b>{item.title}</b>
+            <Classification item={item}/>
             {item.summary&&<span>{item.summary}</span>}
           </span>
           <span className="date">{item.url===item.pdf?<><FileText size={18}/>Open PDF</>:item.date?<time dateTime={item.date}>{date(item.date)}</time>:'Read paper'}</span>
@@ -249,7 +261,7 @@ function Lab(){
   const study=studies[index]
   const target=study.figure==='surgery-ages' && surgeryView==='By procedure'?'surgery-procedures':study.figure
   return <section id="lab" className="section"><div className="wrap lab-grid">
-    <div><h2>Data <em>Lab</em></h2>
+    <div><h2>Data Lab</h2>
       <p>{index===0?`In 2022, ${rate('Denton',2022).toFixed(1)}% of children in Denton County lived below the poverty line. How did that compare with the statewide rate?`:'Which age groups saw the biggest changes in cosmetic surgery from 2024 to 2025? You can also look up a single procedure.'}</p>
       <noscript>
         {studies.map(item=><div key={item.figure}><a className="link" href={item.data} download>{item.title} (CSV)</a></div>)}
@@ -287,8 +299,8 @@ export function Home(){
     <main><Hero covered={covered}/><Papers/><Lab/></main>
     <Footer>
       <div className="about-grid">
-        <div><h2>About <em>me</em></h2>
-          <h3 className="questions" data-moment="word-highlight">When a city elects a council, who gets represented? When a public agency makes a mistake, <strong>who gets heard?</strong></h3>
+        <div><h2>About me</h2>
+          <h3 className="questions">When a city elects a council, who gets represented? When a public agency makes a mistake, <strong>who gets heard?</strong></h3>
           <p>I’m interested in how people challenge decisions that affect them, especially when a public agency uses artificial intelligence.</p>
           <a className="btn glass secondary" onPointerMove={reflect} href={profile}>Find me on GitHub <ArrowUpRight/></a>
         </div>

@@ -18,7 +18,7 @@ try {
   const {markup,header,footer} = await import(pathToFileURL(ssr).href)
   for (const name of ['index.html', '_layouts/paper.html', 'write.html']) {
     const content = await readFile('_src/'+name.split('/').at(-1), 'utf8')
-    await writeFile(name, content.replaceAll('%%CSS%%',css).replaceAll('%%JS%%',js)
+    await writeFile(name, content.replaceAll('./site.css',css).replaceAll('./app.tsx',js)
       .replace('%%APP%%',()=>markup).replace('%%HEADER%%',()=>header).replace('%%FOOTER%%',()=>footer))
   }
 } finally { await rm(ssr,{force:true}) }

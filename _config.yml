@@ -17,6 +17,7 @@ defaults:
       topic: Political science
 exclude:
   - AGENTS.md
+  - DESIGN.md
   - README.md
   - Gemfile
   - Gemfile.lock
