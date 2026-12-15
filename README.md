@@ -74,7 +74,7 @@ The two submitted articles use HTML in the Jekyll collection to preserve punctua
 
 ## Independent projects
 
-The Data Lab and the Interactive / Independent filters share the entries in `_data/projects.json`. Each has a 480 × 336 WebP preview from the project in `assets/projects/`. The homepage loads only the previews. Opening a project loads its own site in a frame, with controls for full screen and a separate tab.
+The Data Lab and the Interactive / Independent filters share the entries in `_data/projects.json`. Each has a 480 × 336 WebP preview from the project in `assets/projects/`. Keep the author's original “Why I built this” paragraphs in the `why` field. Each project page shows this introduction before loading the app. The Open button starts the app in a frame, with controls for full screen and a separate tab. The book button returns to the introduction and keeps the current session open.
 
 - [Live-Globe](https://jeremiahsturdivant.github.io/interactive/live-globe/) runs on [Cloudflare Workers](https://live-globe.atlas-desk.workers.dev/). The hosted app handles its own data refreshes. Keep its source and feeds out of this repository.
 - [CivicLens](https://jeremiahsturdivant.github.io/interactive/civiclens/) uses the static build from [Policy-Ai-Demo](https://github.com/JeremiahSturdivant/Policy-Ai-Demo) at `f09b8dd`. Its Rust simulation engine runs in the browser via WebAssembly. The separate-tab link carries over the current scenario.

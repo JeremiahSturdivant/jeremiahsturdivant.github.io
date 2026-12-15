@@ -1,7 +1,30 @@
 const viewer = document.body
+const intro = document.querySelector<HTMLElement>('#project-intro')!
+const launch = document.querySelector<HTMLButtonElement>('#launch')!
+const readWhy = document.querySelector<HTMLButtonElement>('#read-why')!
+const actions = document.querySelector<HTMLElement>('.viewer-actions')!
 const expand = document.querySelector<HTMLButtonElement>('#expand')!
-const frame = document.querySelector('iframe')!
+const stage = document.querySelector<HTMLElement>('#project-app')!
+const frame = stage.querySelector('template')!.content.querySelector('iframe')!
 const standalone = document.querySelector<HTMLAnchorElement>('#standalone')!
+
+// Keep the app inert until the reader opens it. Hide it in place on
+// subsequent visits to the introduction to preserve maps and scenarios.
+function showIntro(reading:boolean) {
+  viewer.classList.toggle('introducing',reading)
+  intro.hidden=!reading
+  stage.hidden=actions.hidden=reading
+  if(!reading && !frame.isConnected) stage.append(frame)
+  window.scrollTo(0,0)
+  document.querySelector<HTMLElement>(reading?'#why-heading':'h1')!.focus({preventScroll:true})
+}
+launch.hidden=false
+launch.onclick=()=>showIntro(false)
+readWhy.onclick=async()=>{
+  if(document.fullscreenElement) await document.exitFullscreen()
+  expanded(false)
+  showIntro(true)
+}
 
 // Tab moves focus into a different document. Chromium reports the iframe
 // as active without matching :focus-visible on the frame itself.
@@ -23,7 +46,6 @@ function expanded(active:boolean) {
   expand.setAttribute('aria-label',label)
   expand.querySelector('span')!.textContent=label
 }
-expand.hidden=false
 expand.onclick=async()=>{
   if(document.fullscreenElement) return document.exitFullscreen()
   if(viewer.classList.contains('expanded')) return expanded(false)

@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {renderToStaticMarkup} from 'react-dom/server'
 
@@ -44,6 +45,24 @@ test('both independent projects open from Data Lab and the searchable catalog wi
     assert.match(viewer,/href="\/#lab"/)
     const script=viewer.match(/<script type="module" src="([^"]+)"/)[1]
     assert.ok(page(script).includes('requestFullscreen'))
+  }
+})
+
+test('each project presents the original introduction before its launch control and inert embed',()=>{
+  // Include punctuation, spacing and the approved final paragraph in CivicLens.
+  const originals={
+    'live-globe':'acf36350b0ada083a61c82314a8afa737cdf87a1f65d1020a2dfda67d33bc388',
+    civiclens:'af417dd4f8ccdaed0271cee81ab024245da672a5ab7fd3834ad86545fccfaf5f'
+  }
+  for(const [slug,digest] of Object.entries(originals)){
+    const viewer=page('/interactive/'+slug+'/')
+    const intro=viewer.match(/<section id="project-intro"[^>]*>([\s\S]*?)<button type="button" id="launch"/)?.[1]
+    assert.ok(intro,slug)
+    assert.match(intro,/<h2[^>]*>Why I built this<\/h2>/)
+    const paragraphs=Array.from(intro.matchAll(/<p>(.*?)<\/p>/g),m=>m[1])
+    assert.equal(createHash('sha256').update(paragraphs.join('\n')).digest('hex'),digest,slug)
+    assert.match(viewer,/<\/section>\s*<div[^>]*id="project-app"[^>]*hidden[^>]*>\s*<template>\s*<iframe /)
+    assert.match(viewer,/id="read-why"[^>]*aria-controls="project-intro"/)
   }
 })
 

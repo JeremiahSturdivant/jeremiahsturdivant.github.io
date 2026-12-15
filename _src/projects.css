@@ -116,3 +116,83 @@
   .return-lab .monogram{display:none}
   .return-lab{font-size:14px;gap:var(--space-2xs)}
 }
+
+/* The opening spread uses the same print as the project in the Data Lab.
+   Let the text determine the height, even on a small or zoomed screen. */
+.project-main{display:grid;min-width:0;min-height:0}
+.viewer.introducing{
+  height:auto;min-height:100vh;min-height:100svh;grid-template-rows:auto 1fr;
+  padding:0;
+}
+.introducing:before{
+  clip-path:none;background:url(/assets/impact.svg) right center/100% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent 53%,var(--bg) 66%);
+}
+.introducing:after{
+  background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:7px 7px;
+  mask-image:linear-gradient(38deg,var(--bg),transparent 24%,transparent 84%,var(--bg));
+}
+.introducing .viewer-bar{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:max(var(--edge),var(--space-md));
+}
+#project-intro{
+  display:grid;align-items:center;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  gap:var(--gap-columns);padding-block:var(--space-xl) clamp(56px,10svh,108px);
+}
+.project-story{max-width:620px}
+.project-story h2{
+  position:relative;isolation:isolate;width:fit-content;max-width:100%;
+  font:400 clamp(44px,5.6vw,84px)/1.05 var(--display);letter-spacing:-.01em;
+  transform:rotate(-3deg);margin-bottom:clamp(28px,4.5svh,44px);
+}
+.project-story h2:before{
+  content:"";position:absolute;inset:68% -6% -6% -4%;background:var(--signal);z-index:-1;
+  clip-path:polygon(4% 8%,97% 0,90% 31%,100% 67%,41% 53%,0 100%,6% 42%);
+}
+.project-story p{
+  color:var(--body);font:400 clamp(20px,1.66vw,24px)/1.5 var(--serif);
+  letter-spacing:0;white-space:pre-wrap;
+}
+.project-story p+p{margin-top:var(--space-md)}
+.project-story .btn,.project-story noscript{margin-top:clamp(var(--space-lg),4svh,var(--space-xl))}
+@media(scripting:none){.project-story noscript{display:block}}
+.project-print{
+  position:relative;isolation:isolate;width:94%;justify-self:end;transform:rotate(6deg);
+  filter:drop-shadow(10px 16px 0 var(--bg));
+  --cut:polygon(0 4%,96% 0,100% 94%,4% 100%,6% 89%,3% 93%);
+}
+.project-print:before{
+  content:"";position:absolute;z-index:-1;inset:-2.5% -1.7%;
+  background:var(--ink);clip-path:var(--cut);
+}
+.project-print .project-cover{clip-path:var(--cut)}
+.project-print:after{
+  content:"";position:absolute;inset:-10% -6% auto auto;width:21%;aspect-ratio:1;
+  background:var(--ink);transform:rotate(10deg);
+  clip-path:polygon(50% 0,61% 34%,99% 36%,69% 58%,79% 98%,50% 76%,16% 98%,31% 58%,0 36%,37% 34%);
+}
+@media(max-width:1420px){
+  .viewer-actions #read-why{min-width:44px;padding:0}
+  #read-why span{display:none}
+}
+@media(max-width:820px){
+  .introducing:before{display:none}
+  #project-intro{
+    position:relative;grid-template-columns:minmax(0,1fr);max-width:600px;align-content:center;
+    padding-block:var(--space-lg) var(--space-xl);gap:clamp(var(--space-lg),6vw,var(--space-xl));
+  }
+  #project-intro:before{
+    content:"";position:absolute;grid-row:1/2;z-index:-1;inset:auto calc(50% - 50vw) -36%;height:max(230px,200%);
+    background:url(/assets/impact.svg) center/100% 100% no-repeat;
+    clip-path:polygon(0 36%,100% 0,100% 96%,0 100%);
+    mask-image:linear-gradient(125deg,transparent 30%,var(--bg) 74%);
+  }
+  .project-print{grid-row:1;justify-self:center;width:min(48vw,260px);filter:drop-shadow(6px 8px 0 var(--bg))}
+  .project-story h2{font-size:clamp(37px,11.5vw,60px);margin-bottom:var(--space-lg)}
+  .project-story p{font-size:clamp(19px,4.8vw,21px);line-height:1.45}
+}
+@media(max-width:400px){
+  .viewer:not(.introducing) .return-lab{min-width:44px;justify-content:center}
+  .viewer:not(.introducing) .return-lab span{display:none}
+  .viewer-actions{gap:var(--space-2xs)}
+}

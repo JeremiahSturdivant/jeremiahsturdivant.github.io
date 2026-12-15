@@ -5,6 +5,9 @@
     "subtitle": "Global conflict atlas",
     "topic": "International relations",
     "summary": "Select a country to explore monthly estimates of conflict deaths and read recent reporting.",
+    "why": [
+      "I made Live-Globe to see and visualize conflicts around the world quickly.  I felt the need for something like this; as someone who follows the news closely, I found it hard to quickly understand who controlled what, where it was, how long a conflict had been going on, and how it had evolved."
+    ],
     "keywords": "live globe liveglobe world map timeline news",
     "src": "https://live-globe.atlas-desk.workers.dev/"
   },
@@ -14,6 +17,10 @@
     "subtitle": "AI policy simulator",
     "topic": "Public policy",
     "summary": "What could change if public agencies used more AI? Adjust assumptions and compare outcomes across 24 policy models.",
+    "why": [
+      "CivicLens started as a thought experiment for a paper. Still, before I wrote the paper, I felt the need to visualize the potential impacts AI could have, as there is not a lot of concrete data on the issue, so there is no definitive conclusion, so the paper would rely on a lot of hypotheticals and assumptions, which I believed could not be represented through text alone without being confusing, so I collected collections of data and made models that would calculate those assumptions.",
+      "My goal was to explore a range of possible outcomes and make the assumptions behind each one transparent."
+    ],
     "keywords": "civic lens policy ai demo artificial intelligence government scenarios SNAP",
     "src": "/apps/civiclens/"
   }
