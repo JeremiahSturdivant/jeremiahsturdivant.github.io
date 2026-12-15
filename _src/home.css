@@ -49,7 +49,7 @@
 .lab-figure .data-credit a{margin-left:auto}
 .lab-grid .explorer:focus-within{border-color:var(--muted)}
 .lab-grid,.about-grid{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap-columns)}
-.lab-grid>:first-child{grid-column:span 4}
+.lab-grid>:first-child{grid-column:span 5}
 .lab-figure{grid-column:6/-1}
 .about-grid>:first-child{grid-column:span 5}
 .about-grid{align-items:center}
@@ -149,6 +149,7 @@
   .about-grid .questions{margin:var(--space-lg) 0}
 }
 @media(max-width:374px){
+  .heading h2{font-size:13.3vw}
   .heading .filter-line .seg button{font-size:12px;padding-inline:var(--space-2xs)}
   .chooser button{font-size:22px}
   .under{gap:var(--space-xs)}

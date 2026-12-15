@@ -1,0 +1,118 @@
+/* Use the same two prints in the archive and the Lab. Keep their
+   source colors intact for the actual sites inside the viewer. */
+.project-cover{
+  display:block;isolation:isolate;background:var(--signal);
+  aspect-ratio:10/7;
+}
+.project-cover img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.35);
+}
+.project-cover.civiclens img{filter:grayscale(1) invert(1) contrast(1.55) brightness(1.45)}
+.lab-grid h3{
+  display:flex;align-items:center;gap:var(--space-xs);
+  font:590 15px/1.35 var(--sans);letter-spacing:-.015em;color:var(--body);
+}
+.lab-grid h3:before{
+  content:"";width:18px;height:18px;background:var(--signal-bright);transform:rotate(-12deg);
+  clip-path:polygon(50% 0,63% 35%,100% 37%,72% 59%,80% 100%,50% 78%,20% 100%,30% 60%,0 37%,38% 36%);
+}
+.lab-projects{margin-block:clamp(var(--space-lg),4svh,var(--space-xl)) var(--space-lg)}
+.lab-projects h3{margin-bottom:var(--space-xs)}
+.lab-projects a{
+  display:grid;grid-template-columns:clamp(62px,5vw,76px) minmax(0,1fr) auto;
+  gap:var(--space-md);align-items:center;border-bottom:1px solid var(--line);
+  padding:var(--space-sm) 0 var(--space-sm) var(--space-2xs);
+}
+.lab-projects .cover{border-radius:4px;outline-width:1px;box-shadow:3px 3px 0 var(--signal)}
+.lab-projects a:nth-of-type(even) .cover{transform:rotate(3deg)}
+.lab-projects b{display:block;font:400 clamp(29px,2.5vw,36px)/1.05 var(--display);letter-spacing:0}
+.lab-projects small{display:block;font-size:14px;color:var(--muted);margin-top:var(--space-3xs)}
+.lab-projects svg{width:22px;transition:transform var(--dur-short)}
+.lab-projects a:is(:hover,:focus-visible){color:var(--accent)}
+.lab-projects a:is(:hover,:focus-visible) .cover{transform:rotate(0) scale(1.06)}
+.lab-projects a:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}
+.lab-grid .chooser{margin:var(--space-sm) 0 0}
+.lab-grid .chooser button{font-size:clamp(25px,2.2vw,32px)}
+.lab-grid p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;margin:var(--space-md) 0 var(--space-2xs)}
+@media(min-width:961px){
+  .lab-grid>:first-child{padding-right:clamp(var(--space-sm),2vw,32px)}
+  .lab-figure{align-self:center}
+}
+@media(max-width:960px){
+  .lab-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap-columns)}
+  .lab-projects h3{grid-column:1/-1}
+  .lab-grid .chooser{margin-top:0}
+}
+@media(max-width:660px){
+  .lab-projects{display:block}
+  .lab-grid .chooser button{font-size:clamp(21px,6.3vw,25px)}
+}
+
+/* Each project gets its own reading area with the portfolio controls
+   outside it. The host never scrolls on top of the app. */
+.viewer{
+  --edge:clamp(18px,2vw,44px);
+  position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr);
+  height:100vh;height:100dvh;padding:0 var(--edge) var(--edge);
+}
+.viewer:before,.viewer:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.viewer:before{
+  background:var(--signal);
+  clip-path:polygon(0 62%,14% 100%,6% 91%,21% 100%,35% 100%,0 73%,0 95%,75% 9%,87% 0,82% 9%,97% 0,100% 0,100% 29%,86% 16%,0 100%);
+}
+.viewer:after{background-image:radial-gradient(circle,var(--shade) 1.35px,transparent 1.6px);background-size:6px 6px}
+.viewer-bar{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:var(--space-md);min-width:0;padding-block:clamp(var(--space-sm),1.8vh,20px);
+}
+.return-lab,.viewer-actions,.viewer-actions a,.viewer-actions button,.viewer-name{display:flex;align-items:center}
+.return-lab,.viewer-actions a,.viewer-actions button{
+  min-height:44px;gap:var(--space-xs);font-size:15px;font-weight:560;line-height:1.2;
+}
+.return-lab{justify-self:start}
+.return-lab .monogram{width:52px;margin-right:var(--space-sm)}
+.viewer-bar svg{width:18px;height:18px;stroke-width:2}
+.viewer-name{gap:var(--space-md)}
+.viewer-bar h1{font:400 clamp(28px,2.6vw,40px)/1 var(--display);letter-spacing:0;position:relative;isolation:isolate;transform:rotate(-3deg)}
+.viewer-bar h1:before{
+  content:"";position:absolute;inset:64% -7% -2% -6%;background:var(--signal);z-index:-1;
+  clip-path:polygon(0 9%,100% 0,95% 57%,100% 100%,30% 75%,2% 96%,6% 58%);
+}
+.viewer-name span{font:450 15px/1.3 var(--sans);letter-spacing:-.02em;color:var(--muted)}
+.viewer-actions{justify-self:end;gap:var(--space-xs)}
+.viewer-actions a,.viewer-actions button{justify-content:center;border-radius:var(--radius-pill);padding-inline:var(--space-md)}
+.return-lab:hover{color:var(--accent)}
+.viewer-stage{
+  display:grid;grid-template-rows:minmax(0,1fr);position:relative;min-width:0;min-height:0;
+  border-radius:var(--radius-card);outline:1px solid var(--shine);overflow:clip;
+  background:var(--color-paper-2);box-shadow:var(--lift);
+}
+.viewer-stage iframe{width:100%;height:100%;min-width:0;min-height:0;border:0;display:block}
+.viewer-stage iframe:is(:focus-visible,.keyboard-focus){outline:3px solid var(--signal);outline-offset:-3px}
+.viewer-stage noscript{place-self:center;padding:var(--space-lg)}
+@media(scripting:none){.viewer-stage iframe{display:none}}
+.viewer:not(.expanded) .lucide-minimize,.viewer.expanded .lucide-maximize{display:none}
+.viewer.expanded{--edge:0px}
+.viewer.expanded:before,.viewer.expanded:after,.viewer.expanded .monogram{display:none}
+.viewer.expanded .viewer-stage{border-radius:0;outline:0}
+.viewer.expanded .viewer-bar{padding:var(--space-2xs) var(--space-md)}
+.viewer.expanded h1{font-size:24px}
+@media(max-width:1120px){
+  .viewer-name span{display:none}
+}
+@media(max-width:920px){
+  .viewer-bar{grid-template-columns:auto minmax(0,1fr) auto}
+  .viewer-actions a,.viewer-actions button{min-width:44px;padding:0}
+  .viewer-actions span{display:none}
+  .viewer-name{justify-self:center}
+}
+@media(max-width:600px){
+  .viewer{--edge:0px}
+  .viewer-bar{padding:var(--space-xs) var(--space-sm);gap:var(--space-xs)}
+  .viewer.expanded .viewer-bar{padding:var(--space-3xs) var(--space-sm)}
+  .viewer-stage{border-radius:0;outline:0;border-top:1px solid var(--line)}
+  .viewer-bar h1,.viewer.expanded h1{font-size:clamp(21px,6.6vw,28px)}
+  .return-lab .monogram{display:none}
+  .return-lab{font-size:14px;gap:var(--space-2xs)}
+}

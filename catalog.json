@@ -38,6 +38,23 @@ layout: null
 }
 {%- assign comma = ',' -%}
 {%- endfor -%}
+{%- for project in site.data.projects -%}
+{{ comma }}
+{
+ "title": {{ project.title | jsonify }},
+ "url": "/interactive/{{ project.slug }}/",
+ "project": {{ project.slug | jsonify }},
+ "pdf": "",
+ "date": "",
+ "kind": "Interactive",
+ "origin": "Independent",
+ "interactive": true,
+ "topic": {{ project.topic | jsonify }},
+ "summary": {{ project.summary | jsonify }},
+ "text": {{ project.subtitle | append: ' ' | append: project.keywords | jsonify }}
+}
+{%- assign comma = ',' -%}
+{%- endfor -%}
 {%- for file in uploads -%}
   {%- if attached contains file.path -%}{%- continue -%}{%- endif -%}
   {%- assign pdf = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' -%}

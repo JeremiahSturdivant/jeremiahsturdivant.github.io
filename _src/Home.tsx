@@ -4,6 +4,7 @@ import {ClickSpark,GlassSurface} from './ReactBits'
 import {Globe} from './Globe'
 import {DentonMap, Cover} from './Prints'
 import {studies} from './studies'
+import projects from '../_data/projects.json'
 import {rate} from './data'
 
 const profile = "https://github.com/JeremiahSturdivant"
@@ -12,7 +13,7 @@ const links = [['top','Home'],['writing','Papers'],['lab','Data Lab'],['about','
 const Explorer = lazy(()=>import('./Figures'))
 type Entry = {
   title:string, url:string, date:string, summary:string, kind:string, topic:string,
-  origin:string, interactive:boolean, pdf:string, text:string
+  origin:string, interactive:boolean, pdf:string, text:string, project?:string
 }
 const formats = ['All','Paper','Essay','Note','Interactive']
 const origins = ['All','Coursework','Independent']
@@ -37,12 +38,16 @@ function useCatalog() {
     pending.then(l=>{if(active)setList(l)}).catch(()=>{pending=undefined;if(active)setError(true)})
     return ()=>{active=false}
   },[cycle])
-  const status=error?<p>Couldn’t load the papers. <button className="link" onClick={()=>{setError(false);setCycle(c=>c+1)}}>Try again</button></p>:!list?<p>Loading papers…</p>:null
+  const status=error?<p>Couldn’t load the catalog. <button className="link" onClick={()=>{setError(false);setCycle(c=>c+1)}}>Try again</button></p>:!list?<p>Loading papers and projects…</p>:null
   return {list,status}
 }
 const date=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
-const matches=(item:Entry,q:string)=>q.toLowerCase().trim().split(/\s+/).every(term=>
-  [item.title,item.summary,...tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase().includes(term))
+function matches(item:Entry,q:string){
+  const text=[item.title,item.summary,...tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase()
+  // Match short terms at word boundaries so “AI” doesn’t pick up “claims” or “raises”.
+  return q.toLowerCase().trim().split(/\s+/).every(term=>
+    term.length===2 ? text.split(/[^\p{L}\p{N}]+/u).some(word=>word.startsWith(term)) : text.includes(term))
+}
 
 export function Modal({children,close,label,style}:{children:ReactNode,close:()=>void,label:string,style:string}) {
   const ref=useRef<HTMLDialogElement>(null)
@@ -61,8 +66,8 @@ function Finder({close}:{close:()=>void}) {
   const {list,status}=useCatalog()
   const [q,setQ]=useState('')
   const found=list?.filter(item=>matches(item,q))
-  return <Modal label="Search papers and notes" close={close} style="finder">
-    <div><div className="searchBar"><Search/><input aria-label="Search papers and notes" placeholder="Search papers and notes" type="search" value={q}
+  return <Modal label="Search papers and projects" close={close} style="finder">
+    <div><div className="searchBar"><Search/><input aria-label="Search papers and projects" placeholder="Search papers and projects" type="search" value={q}
       onChange={e=>setQ(e.target.value)} onKeyDown={e=>{
       if(e.key==='Escape'){e.preventDefault();close();return}
       if(e.key==='Enter'&&found?.length)location.assign(found[0].url)
@@ -144,7 +149,7 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
         <a href="/#top" onClick={()=>setMenu(false)} className="signature" aria-label="Jeremiah Sturdivant home"><span aria-hidden="true" className="monogram"/></a>
         <GlassSurface id="navigation" onPointerMove={reflect} className={menu?'glass opened':'glass'}>{links.map(([id,name])=>
           <a href={'/#'+id} key={id} aria-current={id===focus?'location':undefined} onClick={()=>setMenu(false)}>{name}</a>)}</GlassSurface>
-        <div className="actions"><button id="find" className="glass" onPointerMove={reflect} title="Search papers (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers" aria-haspopup="dialog" onClick={open}><Search size={18}/><span>Search</span><kbd aria-hidden="true" data-shortcut={shortcut}/></button>
+        <div className="actions"><button id="find" className="glass" onPointerMove={reflect} title="Search papers and projects (Ctrl/⌘ K)" aria-keyshortcuts="Meta+k Control+k" aria-label="Search papers and projects" aria-haspopup="dialog" onClick={open}><Search size={18}/><span>Search</span><kbd aria-hidden="true" data-shortcut={shortcut}/></button>
           <button className="burger" ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
         </div>
       </nav>
@@ -199,6 +204,18 @@ function Filters({label,options,value,onChange}:{
     </div>
   </div>
 }
+function EntryAction({item}:{item:Entry}){
+  if(item.project) return 'Open project'
+  if(item.url===item.pdf) return <><FileText size={18}/>Open PDF</>
+  if(item.date) return <time dateTime={item.date}>{date(item.date)}</time>
+  return 'Read paper'
+}
+function ProjectCover({slug}:{slug:string}){
+  return <span className={'cover project-cover '+slug}>
+    <img src={'/assets/projects/'+slug+'.webp'} loading="lazy" width="480" height="336" alt=""/>
+  </span>
+}
+
 function Papers(){
   const {list,status}=useCatalog()
   const [format,setFormat]=useState('All')
@@ -227,7 +244,7 @@ function Papers(){
   return <section id="writing" className="section">
     <div className="wrap">
       <div className="heading">
-        <h2>Papers &amp; notes</h2>
+        <h2>Papers &amp; projects</h2>
         <div className="filters">
           <Filters label="Format" options={kinds} value={format} onChange={setFormat}/>
           <Filters label="Origin" options={origins} value={origin} onChange={setOrigin}/>
@@ -237,15 +254,16 @@ function Papers(){
         {status}
         <noscript>
           {studies.map(study=><div key={study.path}><a className="link" href={study.path}>{study.paper}</a></div>)}
+          {projects.map(project=><div key={project.slug}><a className="link" href={'/interactive/'+project.slug+'/'}>{project.title}</a></div>)}
         </noscript>
         {visible?.map(item=><a key={item.url} className="paper" href={item.url}>
-          <Cover path={item.url}/>
+          {item.project?<ProjectCover slug={item.project}/>:<Cover path={item.url}/>}
           <span className="summary">
             <b>{item.title}</b>
             <Classification item={item}/>
             {item.summary&&<span>{item.summary}</span>}
           </span>
-          <span className="date">{item.url===item.pdf?<><FileText size={18}/>Open PDF</>:item.date?<time dateTime={item.date}>{date(item.date)}</time>:'Read paper'}</span>
+          <span className="date"><EntryAction item={item}/></span>
           <span className="circle"><ArrowUpRight/></span>
         </a>)}
         {visible?.length===0&&<p>Nothing here for now</p>}
@@ -262,13 +280,22 @@ function Lab(){
   const target=study.figure==='surgery-ages' && surgeryView==='By procedure'?'surgery-procedures':study.figure
   return <section id="lab" className="section"><div className="wrap lab-grid">
     <div><h2>Data Lab</h2>
-      <p>{index===0?`In 2022, ${rate('Denton',2022).toFixed(1)}% of children in Denton County lived below the poverty line. How did that compare with the statewide rate?`:'Which age groups saw the biggest changes in cosmetic surgery from 2024 to 2025? You can also look up a single procedure.'}</p>
+      <div className="lab-projects">
+        <h3>Independent projects</h3>
+        {projects.map(project=><a key={project.slug} href={'/interactive/'+project.slug+'/'}>
+          <ProjectCover slug={project.slug}/>
+          <span><b>{project.title}</b><small>{project.subtitle}</small></span>
+          <ArrowUpRight aria-hidden="true"/>
+        </a>)}
+      </div>
+      <h3>From my papers</h3>
       <noscript>
         {studies.map(item=><div key={item.figure}><a className="link" href={item.data} download>{item.title} (CSV)</a></div>)}
       </noscript>
       <div role="group" aria-label="Select a study" className="chooser">{studies.map((item,i)=>
         <button key={item.figure} aria-pressed={i===index} onClick={()=>setIndex(i)}>
           <span>{item.title}</span><ArrowRight/></button>)}</div>
+      <p>{index===0?`In 2022, ${rate('Denton',2022).toFixed(1)}% of children in Denton County lived below the poverty line. How did that compare with the statewide rate?`:'Which age groups saw the biggest changes in cosmetic surgery from 2024 to 2025? You can also look up a single procedure.'}</p>
       <div className="under">
         <a className="link" href={study.path+'#'+target}>View figure in paper<ArrowUpRight/></a>
       </div>

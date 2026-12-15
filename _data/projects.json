@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "live-globe",
+    "title": "Live-Globe",
+    "subtitle": "Global conflict atlas",
+    "topic": "International relations",
+    "summary": "Select a country to explore monthly estimates of conflict deaths and read recent reporting.",
+    "keywords": "live globe liveglobe world map timeline news",
+    "src": "https://live-globe.atlas-desk.workers.dev/"
+  },
+  {
+    "slug": "civiclens",
+    "title": "CivicLens",
+    "subtitle": "AI policy simulator",
+    "topic": "Public policy",
+    "summary": "What could change if public agencies used more AI? Adjust assumptions and compare outcomes across 24 policy models.",
+    "keywords": "civic lens policy ai demo artificial intelligence government scenarios SNAP",
+    "src": "/apps/civiclens/"
+  }
+]

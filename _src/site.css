@@ -10,7 +10,7 @@
 /* Hallmark · waive 82 · filled marks in the percentage chart change with the selected population · each circle represents one percentage point of child poverty in Texas */
 /* Hallmark · waive 79 · the hidden skip link is measured as the cover on interior pages · Texas, surgery and publishing pages open directly on the titles and content */
 /* Hallmark · dismissed 29 · the requested liquid glass is confined to interactive chrome and the Data Lab */
-/* Hallmark · dismissed 77 · papers have one reading column, the index includes only the two selected studies */
+/* Hallmark · dismissed 77 · papers have one reading column, the index includes coursework and independent projects */
 /* Hallmark · dismissed 11 · the small index covers straighten on hover and the interactive lettering moves locally */
 /* Hallmark · answered F1 · date format quotes are Liquid syntax and are absent from the rendered text */
 @import './tokens.css';
@@ -21,3 +21,4 @@
 @import './paper.css';
 @import './figures.css';
 @import './passages.css';
+@import './projects.css';

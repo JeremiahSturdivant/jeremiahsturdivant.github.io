@@ -1,6 +1,6 @@
 # Jeremiah Sturdivant
 
-[Academic site](https://jeremiahsturdivant.github.io/) · [Papers and notes](https://jeremiahsturdivant.github.io/#writing) · [Data Lab](https://jeremiahsturdivant.github.io/#lab)
+[Academic site](https://jeremiahsturdivant.github.io/) · [Papers and projects](https://jeremiahsturdivant.github.io/#writing) · [Data Lab](https://jeremiahsturdivant.github.io/#lab)
 
 ## Preserve submitted work
 
@@ -12,7 +12,7 @@ Only include work Jeremiah has chosen to share. Keep the editable documents and 
 
 1. [Open PDF upload](https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/upload/main/papers) while signed in to GitHub. Drop a PDF into the uploader. Use a descriptive filename such as `Who Gets a Hearing.pdf`. The filename becomes the title.
 2. Choose **Commit changes** on the main branch. The PDF and its revision history will be public. Check that the selected document is suitable for public release before committing.
-3. After [GitHub Pages deploys](https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/actions), the paper appears in Papers & notes. Readers can find it by title and open the PDF. To revise a paper without breaking its link, replace the file using exactly the same path.
+3. After [GitHub Pages deploys](https://github.com/JeremiahSturdivant/jeremiahsturdivant.github.io/actions), the paper appears in Papers & projects. Readers can find it by title and open the PDF. To revise a paper without breaking its link, replace the file using exactly the same path.
 
 ## Publish a note or introduce a paper
 
@@ -72,6 +72,15 @@ The two submitted articles use HTML in the Jekyll collection to preserve punctua
 - [The Future of Plastic Surgery](https://jeremiahsturdivant.github.io/writing/the-future-of-plastic-surgery/) uses the American Society of Plastic Surgeons 2025 Procedural Statistics Release as transcribed in the supplied spreadsheets. Pages 9 and 32–37 provide national and age-specific procedure counts and reported changes. The age chart shows all procedures by age group. The closing chart shows the three procedures named in the paragraph across all ages. Keep the published totals and reported changes intact, including rounding. These counts measure procedures. A person can have several procedures.
 - The PDFs use the reader's print stylesheet, US Letter page size and original PNGs. The original PNG files load at low priority when the article opens. Native print dialogs can omit hidden images that use lazy loading, even when a print stylesheet makes them visible. Verify every figure before exporting. Pair each print file with its matching `pdf` field to avoid duplicate entries.
 
+## Independent projects
+
+The Data Lab and the Interactive / Independent filters share the entries in `_data/projects.json`. Each has a 480 × 336 WebP preview from the project in `assets/projects/`. The homepage loads only the previews. Opening a project loads its own site in a frame, with controls for full screen and a separate tab.
+
+- [Live-Globe](https://jeremiahsturdivant.github.io/interactive/live-globe/) runs on [Cloudflare Workers](https://live-globe.atlas-desk.workers.dev/). The hosted app handles its own data refreshes. Keep its source and feeds out of this repository.
+- [CivicLens](https://jeremiahsturdivant.github.io/interactive/civiclens/) uses the static build from [Policy-Ai-Demo](https://github.com/JeremiahSturdivant/Policy-Ai-Demo) at `f09b8dd`. Its Rust simulation engine runs in the browser via WebAssembly. The separate-tab link carries over the current scenario.
+
+To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a separate checkout of Policy-Ai-Demo. Run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` with their counterparts in `dist/`, keeping the bundled credits intact. Update the revision above. Regular portfolio builds need no Rust toolchain.
+
 ## Maintaining the site
 
 GitHub Pages builds `catalog.json` and renders the paper collection with Jekyll from the repository root. Uploading PDFs and posts requires no local software or build steps. The old [publishing link](https://jeremiahsturdivant.github.io/write.html) also offers a draft download if one is still in that browser on this domain.
@@ -80,9 +89,9 @@ For design or code changes, use [Hallmark](https://github.com/nutlope/hallmark) 
 
 All pages use a dark glass theme on screen, including before the scripts load. Print retains a white background and the original figures. Reduced motion starts the globe at rest, keeps the map lens still until activated, and disables the nameplate animation and click effects. The site shows a still rendering when WebGL is unavailable.
 
-With Node 22 or newer, run `npm ci` and `npm run build` from the repository root. Commit the source and generated `index.html`, `write.html`, `_layouts/paper.html` and `assets/build/` together. The homepage is pre-rendered, and the scripts and fonts are served locally. There are no client-side tokens or analytics. The two fan-made display fonts are Persona 5 Menu Font Prototype for the cover name and P5Hatty for headings and controls. FontGet lists them for personal use. Check permission before commercial reuse. Geist carries the interface and Newsreader sets the articles. Font sources and licenses are in `fonts/`.
+With Node 22 or newer, run `npm ci` and `npm run build` from the repository root. Commit the source and generated `index.html`, `write.html`, `_layouts/paper.html`, `interactive/` and `assets/build/` together. The homepage is pre-rendered, and the portfolio's scripts and fonts are served locally. There are no client-side tokens or analytics. The two fan-made display fonts are Persona 5 Menu Font Prototype for the cover name and P5Hatty for headings and controls. FontGet lists them for personal use. Check permission before commercial reuse. Geist carries the interface and Newsreader sets the articles. Font sources and licenses are in `fonts/`.
 
-After a local Jekyll build, run `npm test` to check the initial dark theme, featured paper titles and the Denton link as well as the papers. Use `npm run test:papers` to check just the coursework listings, paired PDFs, submitted text, paragraph associations, original images and credited CSV files. The PDF text check uses Poppler’s `pdftotext` when available. The tests ignore whitespace introduced by the layout. Resolve any differences against the private source documents before publishing.
+After a local Jekyll build, run `npm test` to check the initial dark theme, project links and embeds, CivicLens engine, featured paper titles and the Denton link as well as the papers. Use `npm run test:papers` to check just the coursework listings, paired PDFs, submitted text, paragraph associations, original images and credited CSV files. The PDF text check uses Poppler’s `pdftotext` when available. The tests ignore whitespace introduced by the layout. Resolve any differences against the private source documents before publishing.
 
 ## Design and rendering credits
 
