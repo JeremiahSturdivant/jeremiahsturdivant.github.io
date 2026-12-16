@@ -34,6 +34,24 @@ test('two-character searches start at a word or number and keep literal punctuat
   for(const title of ['9','19%','0.9%']) assert.ok(!matches({title},'9%'),title)
 })
 
+test('percentage searches match whole values in prose and table cells',()=>{
+  const texas = papers.find(item=>item.url.includes('child-poverty'))
+  const surgery = papers.find(item=>item.url.includes('plastic-surgery'))
+  assert.ok(matches(surgery,'22%'))
+  for(const term of ['22%','66%','9.2%','202018.8%']) assert.ok(!matches(texas,term),term)
+  for(const term of ['0.22%','0.66%','19.2%','18.8%','19.5%','Texas 7.6%']){
+    assert.ok(matches(texas,term),term)
+  }
+})
+
+test('percentage terms retain decimal points and thousands separators',()=>{
+  for(const [value,part] of [['.22%','22%'],['22.22%','.22%'],['1,200%','200%'],['11,200%','1,200%']]){
+    const item={title:'Change ('+value+')'}
+    assert.ok(matches(item,value),value)
+    assert.ok(!matches(item,part),part+' in '+value)
+  }
+})
+
 test('every screen starts in dark mode without reading a saved theme',()=>{
   const paths=[...papers,...projects].map(item=>item.url)
   for(const url of ['/','/write.html',...paths]){
