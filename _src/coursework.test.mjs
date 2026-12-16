@@ -53,6 +53,12 @@ for(const source of originals){
     assert.equal(digest(readFileSync(site+csv,'utf8').replaceAll('\r\n','\n')),source.csv)
   })
 
+  test(source.slug+' keeps the header and search overlay out of print',()=>{
+    const html=readFileSync(site+path+'index.html','utf8')
+    assert.match(html,/<div id="head">[\s\S]*?id="find"[\s\S]*?<main id="top"/)
+    assert.ok(html.includes('<style media="print">#head{display:none}</style>'))
+  })
+
   test(source.slug+' pairs charts only with the relevant passages',()=>{
     const html=readFileSync(site+path+'index.html','utf8')
     const marked=[...html.matchAll(/<p id="([^"]+)" data-example>(.*?)<\/p>/gs)]
