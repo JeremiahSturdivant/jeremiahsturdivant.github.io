@@ -152,6 +152,8 @@ dialog[open]{animation:rise .28s both}
   .btn{padding-inline:var(--space-md)}
 }
 @media(max-width:374px){
+  /* Leave room for the full search hint and the browser's clear control. */
+  .searchBar>svg{display:none}
   .btn{padding-inline:var(--space-sm);font-size:18px}
   .colophon .credit{font-size:12px}
 }

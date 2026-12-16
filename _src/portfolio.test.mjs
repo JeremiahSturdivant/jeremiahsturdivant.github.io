@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {renderToStaticMarkup} from 'react-dom/server'
+import {transformSync} from 'esbuild'
 
 // Inspect what Jekyll serves, before JavaScript runs or WebGL is available.
 const page = url => readFileSync('_site'+url+(url.endsWith('/')?'index.html':''),'utf8')
@@ -10,6 +11,28 @@ const home = page('/')
 const catalog = JSON.parse(page('/catalog.json'))
 const papers = catalog.filter(entry=>entry.url.startsWith('/writing/'))
 const projects = catalog.filter(entry=>entry.project)
+
+// Early Node 22 releases cannot import TypeScript directly.
+const source = readFileSync(new URL('./catalog.ts',import.meta.url),'utf8')
+const {code} = transformSync(source,{loader:'ts',format:'esm'})
+const {matches} = await import('data:text/javascript,'+encodeURIComponent(code))
+
+test('catalog search preserves punctuation in initials and percentages',()=>{
+  const texas = papers.find(item=>item.url.includes('child-poverty'))
+  const surgery = papers.find(item=>item.url.includes('plastic-surgery'))
+  assert.ok(matches(texas,'Annie E. Casey'))
+  assert.ok(matches(texas,'9%'))
+  assert.ok(matches(surgery,'9%'))
+  assert.ok(!matches(surgery,'Annie E. Casey'))
+})
+
+test('two-character searches start at a word or number and keep literal punctuation',()=>{
+  assert.ok(matches({title:'Aims'},'AI'))
+  assert.ok(!matches({title:'Claims and raises'},'AI'))
+  assert.ok(!matches({title:'A machine.'},'E.'))
+  assert.ok(matches({title:'Change (9%)'},'9%'))
+  for(const title of ['9','19%','0.9%']) assert.ok(!matches({title},'9%'),title)
+})
 
 test('every screen starts in dark mode without reading a saved theme',()=>{
   const paths=[...papers,...projects].map(item=>item.url)

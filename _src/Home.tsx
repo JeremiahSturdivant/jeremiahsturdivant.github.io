@@ -6,20 +6,14 @@ import {DentonMap, Cover} from './Prints'
 import {studies} from './studies'
 import projects from '../_data/projects.json'
 import {rate} from './data'
+import {matches,tags,type Entry} from './catalog'
 
 const profile = "https://github.com/JeremiahSturdivant"
 export const repo = profile+"/jeremiahsturdivant.github.io"
 const links = [['top','Home'],['writing','Papers'],['lab','Data Lab'],['about','About']]
 const Explorer = lazy(()=>import('./Figures'))
-type Entry = {
-  title:string, url:string, date:string, summary:string, kind:string, topic:string,
-  origin:string, interactive:boolean, pdf:string, text:string, project?:string
-}
 const formats = ['All','Paper','Essay','Note','Interactive']
 const origins = ['All','Coursework','Independent']
-const tags = (item:Entry) => [
-  item.kind, item.origin, item.interactive && item.kind!=='Interactive' && 'Interactive', item.topic
-].filter(Boolean)
 function Classification({item}:{item:Entry}){
   return <small className="classification">{tags(item).map((part,i)=><span key={i}>{part}</span>)}</small>
 }
@@ -42,12 +36,6 @@ function useCatalog() {
   return {list,status}
 }
 const date=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
-function matches(item:Entry,q:string){
-  const text=[item.title,item.summary,...tags(item),item.pdf?'PDF':'',item.text].join(' ').toLowerCase()
-  // Match short terms at word boundaries so “AI” doesn’t pick up “claims” or “raises”.
-  return q.toLowerCase().trim().split(/\s+/).every(term=>
-    term.length===2 ? text.split(/[^\p{L}\p{N}]+/u).some(word=>word.startsWith(term)) : text.includes(term))
-}
 
 export function Modal({children,close,label,style}:{children:ReactNode,close:()=>void,label:string,style:string}) {
   const ref=useRef<HTMLDialogElement>(null)
