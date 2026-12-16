@@ -107,6 +107,23 @@ test('each project presents the original introduction before its launch control 
   }
 })
 
+test('the CivicLens introduction offers a way back instead of a script-only launch',()=>{
+  const intro=page('/interactive/civiclens/').match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]
+  assert.ok(intro)
+  assert.match(intro,/enable JavaScript.*reload/i)
+  assert.match(intro,/href="\/#lab"/)
+  assert.doesNotMatch(intro,/href="\/apps\/civiclens\//)
+})
+
+test('standalone CivicLens replaces the loading screen with instructions and a return link without JavaScript',()=>{
+  const [head,body]=page('/apps/civiclens/').split('<body>')
+  assert.match(head,/<noscript>\s*<style>[^<]*#root\s*\{\s*display:\s*none/)
+  const fallback=body.match(/<noscript>([\s\S]*?)<\/noscript>\s*<div id="root">/)?.[1]
+  assert.ok(fallback)
+  assert.match(fallback,/enable JavaScript.*reload/i)
+  assert.match(fallback,/href="\/interactive\/civiclens\/"/)
+})
+
 test('the hosted CivicLens build includes its executable engine, interface and credits',()=>{
   const root='/apps/civiclens/'
   const html=page(root)
