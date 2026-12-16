@@ -34,7 +34,7 @@ layout: null
  "interactive": {{ article.interactive | default: false | jsonify }},
  "topic": {{ article.topic | jsonify }},
  "summary": {{ article.summary | default: '' | jsonify }},
- "text": {{ article.content | strip_html | truncatewords: 1800 | jsonify }}
+ "text": {{ article.content | replace: '</th>', ' ' | replace: '</td>', ' ' | strip_html | truncatewords: 1800 | jsonify }}
 }
 {%- assign comma = ',' -%}
 {%- endfor -%}
