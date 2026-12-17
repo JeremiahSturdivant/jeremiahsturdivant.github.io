@@ -47,9 +47,12 @@ export function Project({project,css,script}:{
             <button type="button" id="launch" className="btn glass primary" aria-controls="project-app" hidden>
               Open {title}<ArrowRight/>
             </button>
-            <noscript>
+            {slug==='civiclens' ? <noscript>
+              <div>To run CivicLens, enable JavaScript in your browser and reload this page.</div>
+              <a className="link" href="/#lab"><ArrowLeft/>Back to Data Lab</a>
+            </noscript> : <noscript>
               This project needs JavaScript to run. <a className="link" href={src}>Open {title}<ExternalLink/></a>
-            </noscript>
+            </noscript>}
           </div>
           <div className="project-print" aria-hidden="true">
             <div className={'project-cover '+slug}>

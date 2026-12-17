@@ -79,7 +79,11 @@ The Data Lab and the Interactive / Independent filters share the entries in `_da
 - [Live-Globe](https://jeremiahsturdivant.github.io/interactive/live-globe/) runs on [Cloudflare Workers](https://live-globe.atlas-desk.workers.dev/). The hosted app handles its own data refreshes. Keep its source and feeds out of this repository.
 - [CivicLens](https://jeremiahsturdivant.github.io/interactive/civiclens/) uses the static build from [Policy-Ai-Demo](https://github.com/JeremiahSturdivant/Policy-Ai-Demo) at `f09b8dd`. Its Rust simulation engine runs in the browser via WebAssembly. The separate-tab link carries over the current scenario.
 
-To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a separate checkout of Policy-Ai-Demo. Run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` with their counterparts in `dist/`, keeping the bundled credits intact. Update the revision above. Regular portfolio builds need no Rust toolchain.
+To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a clean, separate checkout of Policy-Ai-Demo. Regular portfolio builds need no Rust toolchain.
+
+1. Apply the [portfolio fallback](_src/civiclens.patch) to the simulator's source HTML. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). With JavaScript disabled, readers will see instructions and a link back to the introduction. If the patch no longer applies, check the upstream HTML and update the patch before rebuilding.
+2. In Policy-Ai-Demo, run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. The browser tests need Chrome or Chromium. Set `CHROMIUM_PATH` to its executable if needed, including on macOS.
+3. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` together with their counterparts in `dist/`, keeping the bundled credits intact. The gzip header in the bundled data can change the script filename across operating systems. Update the revision above and run the portfolio checks below.
 
 ## Maintaining the site
 

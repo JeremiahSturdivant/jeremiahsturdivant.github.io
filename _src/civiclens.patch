@@ -1,0 +1,42 @@
+diff --git a/index.html b/index.html
+index ac80221..e6e81b5 100644
+--- a/index.html
++++ b/index.html
+@@ -10,8 +10,37 @@
+     />
+     <link rel="icon" href="./ui/assets/mark.svg" type="image/svg+xml" />
+     <title>CivicLens — Policy Impact Simulator</title>
++    <noscript>
++      <style>
++        #root { display: none; }
++        html, body { overflow-x: clip; }
++        main { max-width: 36rem; margin: 12vh auto; padding: 1.5rem; font-size: 1.125rem; }
++        h1 { min-width: 0; overflow-wrap: break-word; }
++        main p { margin: 1rem 0; }
++        main a { display: inline-block; padding: 0.75rem 0; }
++        a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
++        @media screen {
++          html:root {
++            color-scheme: dark;
++            --paper: oklch(14.8% .006 304);
++            --ink: oklch(98.3% .007 72);
++            --accent: oklch(77.2% .148 22);
++            background: var(--paper);
++            color: var(--ink);
++          }
++          main a { color: var(--accent); }
++        }
++      </style>
++    </noscript>
+   </head>
+   <body>
++    <noscript>
++      <main>
++        <h1>CivicLens</h1>
++        <p>To run the simulator, enable JavaScript in your browser settings and reload this page.</p>
++        <a href="/interactive/civiclens/">Back to the introduction</a>
++      </main>
++    </noscript>
+     <div id="root">
+       <div style="padding: 4rem; font: 16px system-ui; color: #1c3153">Loading CivicLens…</div>
+     </div>
