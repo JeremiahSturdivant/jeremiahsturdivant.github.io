@@ -44,6 +44,19 @@ test('percentage searches match whole values in prose and table cells',()=>{
   }
 })
 
+test('punctuation after a percentage still requires the whole value',()=>{
+  const texas = papers.find(item=>item.url.includes('child-poverty'))
+  const surgery = papers.find(item=>item.url.includes('plastic-surgery'))
+  for(const [item,full,part] of [
+    [texas,'13.9%.','3.9%.'], [texas,'16.4%,','4%,'], [surgery,'22%,','2%,'],
+    [{title:'Change (1,200%).'},'1,200%).','200%).']
+  ]){
+    assert.ok(matches(item,full),full)
+    assert.ok(!matches(item,part),part+' in '+full)
+  }
+  assert.ok(!matches({title:'22%.'},'22%,'))
+})
+
 test('percentage terms retain decimal points and thousands separators',()=>{
   for(const [value,part] of [['.22%','22%'],['22.22%','.22%'],['1,200%','200%'],['11,200%','1,200%']]){
     const item={title:'Change ('+value+')'}
