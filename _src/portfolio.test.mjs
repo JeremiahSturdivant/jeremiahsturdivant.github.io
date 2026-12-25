@@ -26,6 +26,16 @@ test('catalog search preserves punctuation in initials and percentages',()=>{
   assert.ok(!matches(surgery,'Annie E. Casey'))
 })
 
+test('Texas paper references are searchable by their displayed URLs',()=>{
+  const texas = papers.find(item=>item.url.includes('child-poverty'))
+  const links = [...page(texas.url).matchAll(/>(https:[^<]+&amp;[^<]+)<\/a>/g)]
+  assert.ok(links.length>0)
+  for(const [,label] of links){
+    const url = label.replaceAll('&amp;','&')
+    assert.ok(matches(texas,url),url)
+  }
+})
+
 test('two-character searches start at a word or number and keep literal punctuation',()=>{
   assert.ok(matches({title:'Aims'},'AI'))
   assert.ok(!matches({title:'Claims and raises'},'AI'))
