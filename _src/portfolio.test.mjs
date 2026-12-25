@@ -72,6 +72,15 @@ test('every screen starts in dark mode without reading a saved theme',()=>{
   }
 })
 
+test('printing the homepage or publishing instructions hides navigation and search overlays',()=>{
+  // Home mounts the header and its overlays as siblings. The publishing page
+  // puts them in the same header container as the paper readers.
+  assert.ok(home.includes('<style media="print">.nav,.finder,.dismiss,.click-spark{display:none!important}</style>'))
+  const publish = page('/write.html')
+  assert.match(publish,/<div id="head">[\s\S]*?id="find"[\s\S]*?<main id="top"/)
+  assert.ok(publish.includes('<style media="print">#head{display:none}</style>'))
+})
+
 test('both independent projects open from Data Lab and the searchable catalog without eager embeds',()=>{
   const lab = home.split('<section id="lab"')[1].split('</section>')[0]
   assert.doesNotMatch(home,/<iframe\b|live-globe\.atlas-desk\.workers\.dev|\/apps\/civiclens\//)
