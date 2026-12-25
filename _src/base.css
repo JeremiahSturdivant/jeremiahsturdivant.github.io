@@ -158,4 +158,9 @@ dialog[open]{animation:rise .28s both}
   .colophon .credit{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{.progress{display:none!important}html{background:var(--print-paper)}}
+@media print{
+  .progress{display:none!important}
+  html{background:var(--print-paper)}
+  /* A hovered glass control can keep its screen background in print preview. */
+  .glass,.btn.primary{background:var(--print-paper)!important;color:var(--print-type);box-shadow:none;text-shadow:none;transition:none}
+}

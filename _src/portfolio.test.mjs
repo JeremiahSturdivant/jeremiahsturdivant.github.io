@@ -172,6 +172,15 @@ test('the selected paper links match the titles in the published catalog',()=>{
   }
 })
 
+test('the printed Data Lab has light panels and retains chart marks without page backgrounds',()=>{
+  const css = page(home.match(/<link rel="stylesheet" href="([^"]+)"/)[1])
+  const print = css.match(/@media print\s*\{(?:[^{}]|\{[^{}]*\})*\}/g)?.join('\n') ?? ''
+  assert.match(print,/\.glass,\s*\.btn\.primary\s*\{[^}]*background:\s*var\(--print-paper\)\s*!important[^}]*color:\s*var\(--print-type\)/)
+  assert.match(print,/#lab\s*\{[^}]*background:\s*var\(--print-paper\)/)
+  assert.match(print,/\.lab-grid \.explorer\s*\{[^}]*background:\s*var\(--print-paper\)/)
+  assert.match(print,/\.lab-figure \.plot\s*\{[^}]*print-color-adjust:\s*exact/)
+})
+
 test('the still globe links directly to the original county comparison',()=>{
   assert.match(home,/<img\b[^>]*src="\/assets\/earth-dark\.webp"/)
   assert.ok(readFileSync('_site/assets/earth-dark.webp').length)
