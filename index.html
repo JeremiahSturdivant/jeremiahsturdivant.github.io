@@ -23,7 +23,12 @@
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/build/site-AN2YV6IF.css">
 <script type="module" src="/assets/build/app-4TEEF4VF.js"></script>
-<noscript><style>.filters,.shelf>p,.actions,.chooser,.under,.lab-figure,.earth-tools{display:none!important}#lab{min-height:auto}</style></noscript>
+<noscript><style>
+  .filters,.shelf>p,.actions,.chooser,.under,.lab-figure,.earth-tools{display:none!important}
+  #lab{min-height:auto}
+  /* Without the chart, the red wedge sits behind the download links and text. */
+  @media(max-width:960px){#lab:before{display:none}}
+</style></noscript>
 <style media="print">.nav,.finder,.dismiss,.click-spark{display:none!important}</style>
 </head>
 <body>
