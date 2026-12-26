@@ -62,6 +62,14 @@ test('percentage terms retain decimal points and thousands separators',()=>{
   }
 })
 
+test('static homepage navigation does not announce Home for every section',()=>{
+  const nav = home.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(nav)
+  for(const id of ['top','writing','lab','about']) assert.ok(nav.includes('href="/#'+id+'"'))
+  assert.doesNotMatch(nav,/aria-current=/)
+  for(const {url} of papers) assert.match(page(url),/<a href="\/#writing" aria-current="location"/)
+})
+
 test('every screen starts in dark mode without reading a saved theme',()=>{
   const paths=[...papers,...projects].map(item=>item.url)
   for(const url of ['/','/write.html',...paths]){
