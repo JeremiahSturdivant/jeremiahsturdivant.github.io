@@ -97,6 +97,8 @@ With Node 22 or newer, run `npm ci` and `npm run build` from the repository root
 
 After a local Jekyll build, run `npm test` to check the initial dark theme, project links and embeds, CivicLens engine, featured paper titles and the Denton link as well as the papers. Use `npm run test:papers` to check just the coursework listings, paired PDFs, submitted text, paragraph associations, original images and credited CSV files. The PDF text check uses Poppler’s `pdftotext` when available. The tests ignore whitespace introduced by the layout. Resolve any differences against the private source documents before publishing.
 
+To check keyboard focus, load Data Lab (`/#lab`) at a viewport width of 720 pixels or less. Press Ctrl+K or ⌘K, then Escape. Repeat with a link in the mobile menu focused. In both cases, focus should return to Search without scrolling, and Tab should reach the menu button. When a link stays visible, the shortcut should return focus to that link.
+
 ## Design and rendering credits
 
 - [React Bits](https://github.com/DavidHDev/react-bits/tree/c39f1f69222288986e4336c74f7e1a9b6a7060fb) by David Haz supplies the basis for GlassSurface and ClickSpark in `_src/ReactBits.tsx`. The navigation uses an SVG refraction map in Chromium and a CSS blur fallback. The small spark canvas runs only after a control is pressed. See [the React Bits license](assets/react-bits-LICENSE.txt).
