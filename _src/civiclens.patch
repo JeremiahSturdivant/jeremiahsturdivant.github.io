@@ -40,3 +40,102 @@ index ac80221..e6e81b5 100644
      <div id="root">
        <div style="padding: 4rem; font: 16px system-ui; color: #1c3153">Loading CivicLens…</div>
      </div>
+diff --git a/tests/browser.mjs b/tests/browser.mjs
+index abc2b07..ef65ef0 100644
+--- a/tests/browser.mjs
++++ b/tests/browser.mjs
+@@ -93,6 +93,31 @@ try {
+   await p.getByLabel("Exact AI adoption").press("Enter");
+   assert.equal(await p.getByRole("slider", { name: "AI adoption" }).inputValue(), "84");
+   const address = p.url();
++  // The portfolio opens the current view in another tab using its URL alone.
++  for (const [label, route] of [
++    ["Policy library", "library"],
++    ["Data explorer", "data"],
++  ]) {
++    await click(p, label);
++    const tab = await pageFor(1280, 800);
++    try {
++      await tab.goto(p.url());
++      assert.equal(new URL(tab.url()).hash.split("/")[0], "#" + route);
++      await click(tab, "Simulator");
++      assert.equal(tab.url(), address);
++      assert.equal(await tab.getByRole("slider", { name: "AI adoption" }).inputValue(), "84");
++      await click(tab, "Reset");
++      await click(tab, /Saved scenarios/);
++      await tab.locator(".paste summary").click();
++      await tab.getByLabel("Scenario link or code").fill(p.url());
++      assert(await tab.getByRole("button", { name: "Open scenario" }).isEnabled());
++      await click(tab, "Open scenario");
++      assert.equal(tab.url(), address);
++    } finally {
++      await tab.close();
++    }
++    await click(p, "Simulator");
++  }
+   await p.reload();
+   await enabled(p);
+   assert.equal(await p.getByRole("slider", { name: "AI adoption" }).inputValue(), "84");
+@@ -106,6 +131,14 @@ try {
+   await click(p, "Compare");
+   assert.equal(await p.locator(".key.violet").count(), 1);
+   await p.getByLabel("Chart metric").selectOption("2");
++  // Going back between views of the same scenario should retain the analysis.
++  await click(p, "Policy library");
++  await click(p, "Data explorer");
++  await p.goBack();
++  await p.getByRole("heading", { name: "Policy Library", exact: true }).waitFor();
++  await click(p, "Simulator");
++  assert.equal(await p.getByLabel("Chart metric").inputValue(), "2");
++  assert.equal(await p.locator(".key.violet").count(), 1);
+   await p.locator(".plot").press("Home");
+   assert.match(await p.locator(".plot-tip").innerText(), /2025/);
+   await p.locator(".plot").press("ArrowRight");
+diff --git a/ui/Scenarios.tsx b/ui/Scenarios.tsx
+index 7d4896d..06fe4d9 100644
+--- a/ui/Scenarios.tsx
++++ b/ui/Scenarios.tsx
+@@ -142,7 +142,8 @@ export function SavedDialog({
+ }) {
+   const [confirm, ask] = useState("");
+   const [code, paste] = useState("");
+-  const imported = decode(code.trim().split("#simulator/").at(-1) ?? "");
++  const scenarioLink = /#(?:simulator|library|data)\//;
++  const imported = decode(code.trim().split(scenarioLink).at(-1) ?? "");
+   const openImported = () => {
+     if (imported)
+       load({ name: "Shared scenario", key: "import", settings: imported, created: Date.now() });
+diff --git a/ui/main.tsx b/ui/main.tsx
+index fc98336..1f21219 100644
+--- a/ui/main.tsx
++++ b/ui/main.tsx
+@@ -86,7 +86,8 @@ function App() {
+     const onHash = () => {
+       setPage(getScreen());
+       const parsed = fromUrl();
+-      if (parsed) {
++      // Switching views alone should not clear the chart metric or comparison.
++      if (parsed && encode(parsed) !== encode(s)) {
+         update(parsed);
+         select(0);
+         compare(undefined);
+@@ -97,7 +98,7 @@ function App() {
+     };
+     window.addEventListener("hashchange", onHash);
+     return () => window.removeEventListener("hashchange", onHash);
+-  }, []);
++  }, [s]);
+   useEffect(() => {
+     if (!message) return;
+     const id = setTimeout(() => notify(""), 3400);
+@@ -110,8 +111,8 @@ function App() {
+     setPage(dest);
+     show(null);
+     filter(category);
+-    if (dest !== "simulator") window.history.pushState(null, "", "#" + dest);
+-    else window.history.pushState(null, "", "#simulator/" + encode(settings));
++    // Every view can open in a separate tab with the current scenario.
++    window.history.pushState(null, "", "#" + dest + "/" + encode(settings));
+     window.scrollTo(0, 0);
+   }
+   function set(settings: Settings) {
