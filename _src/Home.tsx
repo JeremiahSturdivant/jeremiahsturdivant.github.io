@@ -100,7 +100,16 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
     compact.addEventListener('change',resize)
     return ()=>compact.removeEventListener('change',resize)
   },[menu])
-  function open(){setMenu(false);setSearch(true)}
+  function open(){
+    // Give the dialog a visible return target when there is no focused
+    // control or the focused menu link is about to be hidden.
+    const origin=document.activeElement
+    if(!origin||origin===document.body||origin.closest('#navigation.opened')){
+      document.getElementById('find')?.focus({preventScroll:true})
+    }
+    setMenu(false)
+    setSearch(true)
+  }
   useEffect(()=>{
     const scroll=()=>{
       setPinned(reader||scrollY>14)
