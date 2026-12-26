@@ -26,6 +26,16 @@ test('catalog search preserves punctuation in initials and percentages',()=>{
   assert.ok(!matches(surgery,'Annie E. Casey'))
 })
 
+test('Texas paper references are searchable by their displayed URLs',()=>{
+  const texas = papers.find(item=>item.url.includes('child-poverty'))
+  const links = [...page(texas.url).matchAll(/>(https:[^<]+&amp;[^<]+)<\/a>/g)]
+  assert.ok(links.length>0)
+  for(const [,label] of links){
+    const url = label.replaceAll('&amp;','&')
+    assert.ok(matches(texas,url),url)
+  }
+})
+
 test('two-character searches start at a word or number and keep literal punctuation',()=>{
   assert.ok(matches({title:'Aims'},'AI'))
   assert.ok(!matches({title:'Claims and raises'},'AI'))
@@ -65,6 +75,14 @@ test('percentage terms retain decimal points and thousands separators',()=>{
   }
 })
 
+test('static homepage navigation does not announce Home for every section',()=>{
+  const nav = home.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(nav)
+  for(const id of ['top','writing','lab','about']) assert.ok(nav.includes('href="/#'+id+'"'))
+  assert.doesNotMatch(nav,/aria-current=/)
+  for(const {url} of papers) assert.match(page(url),/<a href="\/#writing" aria-current="location"/)
+})
+
 test('every screen starts in dark mode without reading a saved theme',()=>{
   const paths=[...papers,...projects].map(item=>item.url)
   for(const url of ['/','/write.html',...paths]){
@@ -72,6 +90,25 @@ test('every screen starts in dark mode without reading a saved theme',()=>{
     assert.match(html,/<html\b[^>]*\bdata-theme="dark"/,url)
     assert.match(html,/<meta name="color-scheme" content="dark"/,url)
     assert.doesNotMatch(html,/portfolio-theme|earth-light\.webp|prefers-color-scheme:\s*light/i,url)
+  }
+})
+
+test('printing the homepage or publishing instructions hides navigation and search overlays',()=>{
+  // Home mounts the header and its overlays as siblings. The publishing page
+  // puts them in the same header container as the paper readers.
+  assert.ok(home.includes('<style media="print">.nav,.finder,.dismiss,.click-spark{display:none!important}</style>'))
+  const publish = page('/write.html')
+  assert.match(publish,/<div id="head">[\s\S]*?id="find"[\s\S]*?<main id="top"/)
+  assert.ok(publish.includes('<style media="print">#head{display:none}</style>'))
+})
+
+test('the narrow no-script Data Lab keeps its CSV links and copy off the red backdrop',()=>{
+  const style = home.match(/<noscript><style>([\s\S]*?)<\/style><\/noscript>/)?.[1]
+  assert.match(style,/@media\s*\(max-width:\s*960px\)\s*\{\s*#lab::?before\s*\{\s*display:\s*none/)
+  const lab = home.split('<section id="lab"')[1].split('</section>')[0]
+  const downloads = lab.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]
+  for(const name of ['texas-child-poverty','cosmetic-surgery']){
+    assert.ok(downloads?.includes('href="/assets/data/'+name+'.csv" download'),name)
   }
 })
 
@@ -164,6 +201,15 @@ test('the selected paper links match the titles in the published catalog',()=>{
     const title = content.match(/<span>(.*?)<\/span>/)?.[1]
     assert.equal(title,renderToStaticMarkup(paper.title),url)
   }
+})
+
+test('the printed Data Lab has light panels and retains chart marks without page backgrounds',()=>{
+  const css = page(home.match(/<link rel="stylesheet" href="([^"]+)"/)[1])
+  const print = css.match(/@media print\s*\{(?:[^{}]|\{[^{}]*\})*\}/g)?.join('\n') ?? ''
+  assert.match(print,/\.glass,\s*\.btn\.primary\s*\{[^}]*background:\s*var\(--print-paper\)\s*!important[^}]*color:\s*var\(--print-type\)/)
+  assert.match(print,/#lab\s*\{[^}]*background:\s*var\(--print-paper\)/)
+  assert.match(print,/\.lab-grid \.explorer\s*\{[^}]*background:\s*var\(--print-paper\)/)
+  assert.match(print,/\.lab-figure \.plot\s*\{[^}]*print-color-adjust:\s*exact/)
 })
 
 test('the still globe links directly to the original county comparison',()=>{

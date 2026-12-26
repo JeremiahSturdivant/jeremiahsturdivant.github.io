@@ -156,3 +156,12 @@
   .under .link{font-size:14px}
 
 }
+@media print{
+  /* The print palette uses dark ink even when the browser prints backgrounds. */
+  .hero:after,#lab:before,#lab:after{display:none}
+  #root{--smoke:var(--print-paper);--map-ground:var(--print-paper)}
+  .seg button[aria-pressed=true]{background:var(--tint);box-shadow:none}
+  #lab{background:var(--print-paper)}
+  .lab-grid .explorer{background:var(--print-paper);box-shadow:none}
+  .lab-figure .plot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

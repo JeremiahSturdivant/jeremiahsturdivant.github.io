@@ -82,7 +82,9 @@ function reflect(e:PointerEvent<HTMLElement>){
 }
 
 export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered:boolean)=>void}){
-  const [focus,setFocus]=useState(reader?'writing':'top')
+  // The same static homepage serves every fragment. Only mark a section
+  // current once the scroll handler can track which one is in view.
+  const [focus,setFocus]=useState(reader?'writing':undefined)
   const [pinned,setPinned]=useState(reader)
   const [menu,setMenu]=useState(false)
   const [shortcut,setShortcut]=useState('Ctrl K')
@@ -100,7 +102,16 @@ export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered
     compact.addEventListener('change',resize)
     return ()=>compact.removeEventListener('change',resize)
   },[menu])
-  function open(){setMenu(false);setSearch(true)}
+  function open(){
+    // Give the dialog a visible return target when there is no focused
+    // control or the focused menu link is about to be hidden.
+    const origin=document.activeElement
+    if(!origin||origin===document.body||origin.closest('#navigation.opened')){
+      document.getElementById('find')?.focus({preventScroll:true})
+    }
+    setMenu(false)
+    setSearch(true)
+  }
   useEffect(()=>{
     const scroll=()=>{
       setPinned(reader||scrollY>14)

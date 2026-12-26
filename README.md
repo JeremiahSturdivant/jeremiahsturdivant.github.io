@@ -81,7 +81,7 @@ The Data Lab and the Interactive / Independent filters share the entries in `_da
 
 To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a clean, separate checkout of Policy-Ai-Demo. Regular portfolio builds need no Rust toolchain.
 
-1. Apply the [portfolio fallback](_src/civiclens.patch) to the simulator's source HTML. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). With JavaScript disabled, readers will see instructions and a link back to the introduction. If the patch no longer applies, check the upstream HTML and update the patch before rebuilding.
+1. Apply the [portfolio patch](_src/civiclens.patch) to the simulator source. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). The patch adds the no-JavaScript fallback and keeps the current scenario in Policy Library and Data Explorer links. Its browser tests check that opening or pasting either link restores the scenario and that Back preserves comparisons between views of the same scenario. If the patch no longer applies, check the upstream changes and update it before rebuilding.
 2. In Policy-Ai-Demo, run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. The browser tests need Chrome or Chromium. Set `CHROMIUM_PATH` to its executable if needed, including on macOS.
 3. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` together with their counterparts in `dist/`, keeping the bundled credits intact. The gzip header in the bundled data can change the script filename across operating systems. Update the revision above and run the portfolio checks below.
 
@@ -96,6 +96,8 @@ All pages use a dark glass theme on screen, including before the scripts load. P
 With Node 22 or newer, run `npm ci` and `npm run build` from the repository root. Commit the source and generated `index.html`, `write.html`, `_layouts/paper.html`, `interactive/` and `assets/build/` together. The homepage is pre-rendered, and the portfolio's scripts and fonts are served locally. There are no client-side tokens or analytics. The two fan-made display fonts are Persona 5 Menu Font Prototype for the cover name and P5Hatty for headings and controls. FontGet lists them for personal use. Check permission before commercial reuse. Geist carries the interface and Newsreader sets the articles. Font sources and licenses are in `fonts/`.
 
 After a local Jekyll build, run `npm test` to check the initial dark theme, project links and embeds, CivicLens engine, featured paper titles and the Denton link as well as the papers. Use `npm run test:papers` to check just the coursework listings, paired PDFs, submitted text, paragraph associations, original images and credited CSV files. The PDF text check uses Poppler’s `pdftotext` when available. The tests ignore whitespace introduced by the layout. Resolve any differences against the private source documents before publishing.
+
+To check keyboard focus, load Data Lab (`/#lab`) at a viewport width of 720 pixels or less. Press Ctrl+K or ⌘K, then Escape. Repeat with a link in the mobile menu focused. In both cases, focus should return to Search without scrolling, and Tab should reach the menu button. When a link stays visible, the shortcut should return focus to that link.
 
 ## Design and rendering credits
 
