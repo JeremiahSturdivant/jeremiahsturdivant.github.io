@@ -82,7 +82,9 @@ function reflect(e:PointerEvent<HTMLElement>){
 }
 
 export function Header({reader=false,onCover}:{reader?:boolean,onCover?:(covered:boolean)=>void}){
-  const [focus,setFocus]=useState(reader?'writing':'top')
+  // The same static homepage serves every fragment. Only mark a section
+  // current once the scroll handler can track which one is in view.
+  const [focus,setFocus]=useState(reader?'writing':undefined)
   const [pinned,setPinned]=useState(reader)
   const [menu,setMenu]=useState(false)
   const [shortcut,setShortcut]=useState('Ctrl K')

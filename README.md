@@ -81,7 +81,7 @@ The Data Lab and the Interactive / Independent filters share the entries in `_da
 
 To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a clean, separate checkout of Policy-Ai-Demo. Regular portfolio builds need no Rust toolchain.
 
-1. Apply the [portfolio fallback](_src/civiclens.patch) to the simulator's source HTML. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). With JavaScript disabled, readers will see instructions and a link back to the introduction. If the patch no longer applies, check the upstream HTML and update the patch before rebuilding.
+1. Apply the [portfolio patch](_src/civiclens.patch) to the simulator source. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). The patch adds the no-JavaScript fallback and keeps the current scenario in Policy Library and Data Explorer links. Its browser tests check that opening or pasting either link restores the scenario and that Back preserves comparisons between views of the same scenario. If the patch no longer applies, check the upstream changes and update it before rebuilding.
 2. In Policy-Ai-Demo, run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. The browser tests need Chrome or Chromium. Set `CHROMIUM_PATH` to its executable if needed, including on macOS.
 3. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` together with their counterparts in `dist/`, keeping the bundled credits intact. The gzip header in the bundled data can change the script filename across operating systems. Update the revision above and run the portfolio checks below.
 

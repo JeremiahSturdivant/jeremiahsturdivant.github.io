@@ -62,6 +62,14 @@ test('percentage terms retain decimal points and thousands separators',()=>{
   }
 })
 
+test('static homepage navigation does not announce Home for every section',()=>{
+  const nav = home.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(nav)
+  for(const id of ['top','writing','lab','about']) assert.ok(nav.includes('href="/#'+id+'"'))
+  assert.doesNotMatch(nav,/aria-current=/)
+  for(const {url} of papers) assert.match(page(url),/<a href="\/#writing" aria-current="location"/)
+})
+
 test('every screen starts in dark mode without reading a saved theme',()=>{
   const paths=[...papers,...projects].map(item=>item.url)
   for(const url of ['/','/write.html',...paths]){
@@ -79,6 +87,16 @@ test('printing the homepage or publishing instructions hides navigation and sear
   const publish = page('/write.html')
   assert.match(publish,/<div id="head">[\s\S]*?id="find"[\s\S]*?<main id="top"/)
   assert.ok(publish.includes('<style media="print">#head{display:none}</style>'))
+})
+
+test('the narrow no-script Data Lab keeps its CSV links and copy off the red backdrop',()=>{
+  const style = home.match(/<noscript><style>([\s\S]*?)<\/style><\/noscript>/)?.[1]
+  assert.match(style,/@media\s*\(max-width:\s*960px\)\s*\{\s*#lab::?before\s*\{\s*display:\s*none/)
+  const lab = home.split('<section id="lab"')[1].split('</section>')[0]
+  const downloads = lab.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]
+  for(const name of ['texas-child-poverty','cosmetic-surgery']){
+    assert.ok(downloads?.includes('href="/assets/data/'+name+'.csv" download'),name)
+  }
 })
 
 test('both independent projects open from Data Lab and the searchable catalog without eager embeds',()=>{
