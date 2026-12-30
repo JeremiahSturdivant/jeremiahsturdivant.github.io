@@ -77,12 +77,19 @@ The two submitted articles use HTML in the Jekyll collection to preserve punctua
 The Data Lab and the Interactive / Independent filters share the entries in `_data/projects.json`. Each has a 480 × 336 WebP preview from the project in `assets/projects/`. Keep the author's original “Why I built this” paragraphs in the `why` field. Each project page shows this introduction before loading the app. The Open button starts the app in a frame, with controls for full screen and a separate tab. The book button returns to the introduction and keeps the current session open.
 
 - [Live-Globe](https://jeremiahsturdivant.github.io/interactive/live-globe/) runs on [Cloudflare Workers](https://live-globe.atlas-desk.workers.dev/). The hosted app handles its own data refreshes. Keep its source and feeds out of this repository.
-- [CivicLens](https://jeremiahsturdivant.github.io/interactive/civiclens/) uses the static build from [Policy-Ai-Demo](https://github.com/JeremiahSturdivant/Policy-Ai-Demo) at `f09b8dd`. Its Rust simulation engine runs in the browser via WebAssembly. The separate-tab link carries over the current scenario.
+- [CivicLens](https://jeremiahsturdivant.github.io/interactive/civiclens/) uses the static build from [Policy-Ai-Demo](https://github.com/JeremiahSturdivant/Policy-Ai-Demo) at `ff572d0`. Its Rust simulation engine runs in the browser via WebAssembly. The separate-tab link carries over the current scenario.
 
 To refresh CivicLens, use Node 24 and stable Rust with the `wasm32-unknown-unknown` target in a clean, separate checkout of Policy-Ai-Demo. Regular portfolio builds need no Rust toolchain.
 
-1. Apply the [portfolio patch](_src/civiclens.patch) to the simulator source. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). The patch adds the no-JavaScript fallback and keeps the current scenario in Policy Library and Data Explorer links. Its browser tests check that opening or pasting either link restores the scenario and that Back preserves comparisons between views of the same scenario. If the patch no longer applies, check the upstream changes and update it before rebuilding.
-2. In Policy-Ai-Demo, run `npm ci`, `npm test` (which builds the app) and `npm run test:browser`. The browser tests need Chrome or Chromium. Set `CHROMIUM_PATH` to its executable if needed, including on macOS.
+1. Apply the [portfolio patch](_src/civiclens.patch) to the simulator source. From the portfolio root, run `git -C ../Policy-Ai-Demo apply "$PWD/_src/civiclens.patch"` (adjust the checkout path if needed). The patch adds the no-JavaScript fallback, keeps the current scenario in Policy Library and Data Explorer links, and fits the default findings table on narrow phones. Its browser tests check that opening or pasting either link restores the scenario, Back preserves comparisons between views of the same scenario, and the Change column stays visible down to 320 pixels. If the patch no longer applies, check the upstream changes and update it before rebuilding.
+2. In Policy-Ai-Demo, run `npm ci`. To keep local Rust toolchain paths out of the published WebAssembly, run the following in the same shell before building. The browser tests need Chrome or Chromium. Set `CHROMIUM_PATH` to its executable if needed, including on macOS.
+
+   ```sh
+   export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="--remap-path-prefix=$(rustc --print sysroot)/lib/rustlib/src/rust=/rustc/$(rustc -vV | awk '/^commit-hash:/ {print $2}')"
+   npm test  # Includes the production build
+   npm run test:browser
+   ```
+
 3. Replace `apps/civiclens/index.html` and `apps/civiclens/assets/` together with their counterparts in `dist/`, keeping the bundled credits intact. The gzip header in the bundled data can change the script filename across operating systems. Update the revision above and run the portfolio checks below.
 
 ## Maintaining the site

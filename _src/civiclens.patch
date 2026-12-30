@@ -1,30 +1,33 @@
 diff --git a/index.html b/index.html
-index ac80221..e6e81b5 100644
+index 779549f..2c0dfe7 100644
 --- a/index.html
 +++ b/index.html
-@@ -10,8 +10,37 @@
+@@ -10,8 +10,40 @@
      />
      <link rel="icon" href="./ui/assets/mark.svg" type="image/svg+xml" />
-     <title>CivicLens — Policy Impact Simulator</title>
+     <title>CivicLens: Policy Impact Simulator</title>
 +    <noscript>
 +      <style>
++        /* Hallmark · shape: app screen · theme: portfolio dark · no-script fallback */
 +        #root { display: none; }
 +        html, body { overflow-x: clip; }
 +        main { max-width: 36rem; margin: 12vh auto; padding: 1.5rem; font-size: 1.125rem; }
-+        h1 { min-width: 0; overflow-wrap: break-word; }
++        h1 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
 +        main p { margin: 1rem 0; }
 +        main a { display: inline-block; padding: 0.75rem 0; }
 +        a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 +        @media screen {
 +          html:root {
 +            color-scheme: dark;
-+            --paper: oklch(14.8% .006 304);
-+            --ink: oklch(98.3% .007 72);
-+            --accent: oklch(77.2% .148 22);
-+            background: var(--paper);
-+            color: var(--ink);
++            --color-paper: oklch(14.8% .006 304);
++            --color-ink: oklch(98.3% .007 72);
++            --color-ink-2: var(--color-ink);
++            --color-accent: oklch(77.2% .148 22);
++            background: var(--color-paper);
++            color: var(--color-ink);
 +          }
-+          main a { color: var(--accent); }
++          main a { color: var(--color-accent); }
++          main a:active { color: var(--color-ink); }
 +        }
 +      </style>
 +    </noscript>
@@ -38,10 +41,24 @@ index ac80221..e6e81b5 100644
 +      </main>
 +    </noscript>
      <div id="root">
-       <div style="padding: 4rem; font: 16px system-ui; color: #1c3153">Loading CivicLens…</div>
+       <div class="loading">Loading CivicLens…</div>
      </div>
+diff --git a/scripts/bundle.mjs b/scripts/bundle.mjs
+index 17dcdc5..06da247 100644
+--- a/scripts/bundle.mjs
++++ b/scripts/bundle.mjs
+@@ -47,7 +47,8 @@ const credits = [
+   "@fontsource/ibm-plex-mono",
+ ]
+   .map((pkg) => pkg + "\n" + readFileSync("node_modules/" + pkg + "/LICENSE", "utf8"))
+-  .join("\n\n");
++  .join("\n\n")
++  .replace(/[ \t]+$/gm, "");
+ const license =
+   '<template id="third-party-licenses">' +
+   credits.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
 diff --git a/tests/browser.mjs b/tests/browser.mjs
-index abc2b07..ef65ef0 100644
+index abc2b07..2e4c2df 100644
 --- a/tests/browser.mjs
 +++ b/tests/browser.mjs
 @@ -93,6 +93,31 @@ try {
@@ -91,11 +108,27 @@ index abc2b07..ef65ef0 100644
    await p.locator(".plot").press("Home");
    assert.match(await p.locator(".plot-tip").innerText(), /2025/);
    await p.locator(".plot").press("ArrowRight");
+@@ -239,6 +272,15 @@ try {
+   const mobile = await pageFor(390, 844);
+   await mobile.goto(url);
+   await enabled(mobile);
++  // The default findings should show the whole Change column, including units.
++  for (const width of [320, 360, 375, 390]) {
++    await mobile.setViewportSize({ width, height: 844 });
++    const findings = mobile.locator(".analysis-body .table-wrap");
++    assert(
++      await findings.evaluate((el) => el.scrollWidth <= el.clientWidth),
++      "Default findings overflow at " + width,
++    );
++  }
+   await accessible(mobile, "phone");
+   await mobile.locator(".mobile-toggle").click();
+   await mobile.getByRole("slider", { name: "Outreach effectiveness" }).press("End");
 diff --git a/ui/Scenarios.tsx b/ui/Scenarios.tsx
-index 7d4896d..06fe4d9 100644
+index 6fd53e8..a80d144 100644
 --- a/ui/Scenarios.tsx
 +++ b/ui/Scenarios.tsx
-@@ -142,7 +142,8 @@ export function SavedDialog({
+@@ -145,7 +145,8 @@ export function SavedDialog({
  }) {
    const [confirm, ask] = useState("");
    const [code, paste] = useState("");
@@ -106,10 +139,10 @@ index 7d4896d..06fe4d9 100644
      if (imported)
        load({ name: "Shared scenario", key: "import", settings: imported, created: Date.now() });
 diff --git a/ui/main.tsx b/ui/main.tsx
-index fc98336..1f21219 100644
+index cd63a03..13eccae 100644
 --- a/ui/main.tsx
 +++ b/ui/main.tsx
-@@ -86,7 +86,8 @@ function App() {
+@@ -74,7 +74,8 @@ function App() {
      const onHash = () => {
        setPage(getScreen());
        const parsed = fromUrl();
@@ -119,7 +152,7 @@ index fc98336..1f21219 100644
          update(parsed);
          select(0);
          compare(undefined);
-@@ -97,7 +98,7 @@ function App() {
+@@ -85,7 +86,7 @@ function App() {
      };
      window.addEventListener("hashchange", onHash);
      return () => window.removeEventListener("hashchange", onHash);
@@ -128,7 +161,7 @@ index fc98336..1f21219 100644
    useEffect(() => {
      if (!message) return;
      const id = setTimeout(() => notify(""), 3400);
-@@ -110,8 +111,8 @@ function App() {
+@@ -98,8 +99,8 @@ function App() {
      setPage(dest);
      show(null);
      filter(category);
@@ -139,3 +172,31 @@ index fc98336..1f21219 100644
      window.scrollTo(0, 0);
    }
    function set(settings: Settings) {
+diff --git a/ui/style.css b/ui/style.css
+index 03909a0..352df30 100644
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -1698,9 +1698,20 @@ dialog::backdrop {
+     padding: 0 var(--space-xs);
+     gap: var(--space-3xs);
+   }
+-  /* All four columns, the change included, fit a phone. */
+-  .analysis-body :is(th, td):not(:first-child, :last-child) {
+-    padding-inline: var(--space-3xs);
++  /* Wrap column headings only. Keep amounts and their units together. */
++  .analysis-body thead th {
++    white-space: normal;
++  }
++  @media (max-width: 22rem) {
++    .analysis-body .table-wrap {
++      margin-inline: calc(-1 * var(--space-sm));
++    }
++  }
++  .analysis-body :is(th, td):not(:first-child) {
++    padding-left: var(--space-3xs);
++  }
++  .analysis-body :is(th, td):not(:last-child) {
++    padding-right: var(--space-3xs);
+   }
+   .analysis-body :is(thead th, td) {
+     font-size: var(--text-xs);
