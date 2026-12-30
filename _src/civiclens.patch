@@ -1,5 +1,5 @@
 diff --git a/index.html b/index.html
-index 779549f..2c0dfe7 100644
+index f756838..b23503b 100644
 --- a/index.html
 +++ b/index.html
 @@ -10,8 +10,40 @@
@@ -173,30 +173,35 @@ index cd63a03..13eccae 100644
    }
    function set(settings: Settings) {
 diff --git a/ui/style.css b/ui/style.css
-index 03909a0..352df30 100644
+index a057046..625ce9c 100644
 --- a/ui/style.css
 +++ b/ui/style.css
-@@ -1698,9 +1698,20 @@ dialog::backdrop {
+@@ -1732,6 +1732,10 @@ dialog::backdrop {
      padding: 0 var(--space-xs);
      gap: var(--space-3xs);
    }
--  /* All four columns, the change included, fit a phone. */
--  .analysis-body :is(th, td):not(:first-child, :last-child) {
--    padding-inline: var(--space-3xs);
 +  /* Wrap column headings only. Keep amounts and their units together. */
 +  .analysis-body thead th {
 +    white-space: normal;
 +  }
+   /* All four columns, the change included, fit a phone. */
+   .analysis-body :is(th, td):not(:first-child, :last-child) {
+     padding-inline: var(--space-3xs);
+@@ -1742,6 +1746,17 @@ dialog::backdrop {
+   .analysis-body :is(th, td):last-child {
+     padding-left: var(--space-2xs);
+   }
 +  @media (max-width: 22rem) {
 +    .analysis-body .table-wrap {
 +      margin-inline: calc(-1 * var(--space-sm));
 +    }
++    .analysis-body :is(th, td):first-child {
++      padding-right: var(--space-3xs);
++    }
++    .analysis-body :is(th, td):last-child {
++      padding-left: var(--space-3xs);
++    }
 +  }
-+  .analysis-body :is(th, td):not(:first-child) {
-+    padding-left: var(--space-3xs);
-+  }
-+  .analysis-body :is(th, td):not(:last-child) {
-+    padding-right: var(--space-3xs);
-   }
    .analysis-body :is(thead th, td) {
      font-size: var(--text-xs);
+   }
