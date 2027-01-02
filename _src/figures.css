@@ -168,9 +168,13 @@
   .track,.key span:before,.gap-toggle>span,.year-control input{
     forced-color-adjust:none;
     --accent:Highlight;--chart:Highlight;--alt:CanvasText;--muted:CanvasText;--body:CanvasText;
-    --line:CanvasText;--tint:transparent;--panel:Canvas;--shadow:transparent;--on-accent:HighlightText;
+    --line:CanvasText;--tint:transparent;--panel:Canvas;--shadow:transparent;--on-accent:HighlightText;outline-color:CanvasText;
   }
   :is(.choice,.seg,.county-choice,.group-comparison,.rm .rm-choice) button[aria-pressed=true]{
-    forced-color-adjust:none;background:Highlight;color:HighlightText;
+    forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:CanvasText;
   }
+  #navigation a[aria-current]{
+    forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight;outline-color:CanvasText;box-shadow:none;text-shadow:none;
+  }
+  .chooser button[aria-pressed=true]{border-bottom:4px solid Highlight}
 }
