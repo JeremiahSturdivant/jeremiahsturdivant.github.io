@@ -162,3 +162,15 @@
   .surgery-options .choice,.slice{width:100%}
   .surgery-options .choice button{flex:1}
 }
+
+/* Forced colors drop backgrounds. Keep the bars, keys, switches and selected options visible. */
+@media (forced-colors:active){
+  .track,.key span:before,.gap-toggle>span,.year-control input{
+    forced-color-adjust:none;
+    --accent:Highlight;--chart:Highlight;--alt:CanvasText;--muted:CanvasText;--body:CanvasText;
+    --line:CanvasText;--tint:transparent;--panel:Canvas;--shadow:transparent;--on-accent:HighlightText;
+  }
+  :is(.choice,.seg,.county-choice,.group-comparison,.rm .rm-choice) button[aria-pressed=true]{
+    forced-color-adjust:none;background:Highlight;color:HighlightText;
+  }
+}
