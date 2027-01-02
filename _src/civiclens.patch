@@ -1,8 +1,8 @@
 diff --git a/index.html b/index.html
-index f756838..b23503b 100644
+index 554bdda..16b32f0 100644
 --- a/index.html
 +++ b/index.html
-@@ -10,8 +10,40 @@
+@@ -10,20 +10,45 @@
      />
      <link rel="icon" href="./ui/assets/mark.svg" type="image/svg+xml" />
      <title>CivicLens: Policy Impact Simulator</title>
@@ -33,16 +33,33 @@ index f756838..b23503b 100644
 +    </noscript>
    </head>
    <body>
+-    <div id="root">
+-      <noscript>
+-        <main>
+-          <h1>CivicLens policy simulator</h1>
+-          <p>
+-            Enable JavaScript and reload this page to explore policy scenarios. Your browser runs
+-            the calculations locally using WebAssembly. A downloaded HTML scenario report can be
+-            read with JavaScript disabled.
+-          </p>
+-        </main>
+-      </noscript>
+-    </div>
 +    <noscript>
 +      <main>
-+        <h1>CivicLens</h1>
-+        <p>To run the simulator, enable JavaScript in your browser settings and reload this page.</p>
++        <h1>CivicLens policy simulator</h1>
++        <p>
++          Enable JavaScript and reload this page to explore policy scenarios. Your browser runs
++          the calculations locally using WebAssembly. A downloaded HTML scenario report can be
++          read with JavaScript disabled.
++        </p>
 +        <a href="/interactive/civiclens/">Back to the introduction</a>
 +      </main>
 +    </noscript>
-     <div id="root">
-       <div class="loading">Loading CivicLens…</div>
-     </div>
++    <div id="root"></div>
+     <script type="module" src="./ui/main.tsx"></script>
+   </body>
+ </html>
 diff --git a/scripts/bundle.mjs b/scripts/bundle.mjs
 index 17dcdc5..06da247 100644
 --- a/scripts/bundle.mjs
@@ -58,12 +75,12 @@ index 17dcdc5..06da247 100644
    '<template id="third-party-licenses">' +
    credits.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
 diff --git a/tests/browser.mjs b/tests/browser.mjs
-index abc2b07..2e4c2df 100644
+index 0edd9dd..898aac6 100644
 --- a/tests/browser.mjs
 +++ b/tests/browser.mjs
-@@ -93,6 +93,31 @@ try {
-   await p.getByLabel("Exact AI adoption").press("Enter");
+@@ -122,6 +122,32 @@ try {
    assert.equal(await p.getByRole("slider", { name: "AI adoption" }).inputValue(), "84");
+   await click(p, "5 years");
    const address = p.url();
 +  // The portfolio opens the current view in another tab using its URL alone.
 +  for (const [label, route] of [
@@ -74,6 +91,7 @@ index abc2b07..2e4c2df 100644
 +    const tab = await pageFor(1280, 800);
 +    try {
 +      await tab.goto(p.url());
++      await tab.getByRole("heading", { name: label, level: 1 }).waitFor();
 +      assert.equal(new URL(tab.url()).hash.split("/")[0], "#" + route);
 +      await click(tab, "Simulator");
 +      assert.equal(tab.url(), address);
@@ -93,115 +111,83 @@ index abc2b07..2e4c2df 100644
    await p.reload();
    await enabled(p);
    assert.equal(await p.getByRole("slider", { name: "AI adoption" }).inputValue(), "84");
-@@ -106,6 +131,14 @@ try {
+@@ -135,6 +161,19 @@ try {
    await click(p, "Compare");
    assert.equal(await p.locator(".key.violet").count(), 1);
    await p.getByLabel("Chart metric").selectOption("2");
-+  // Going back between views of the same scenario should retain the analysis.
++  // The outcome and comparison should survive Back and a separate tab.
 +  await click(p, "Policy library");
 +  await click(p, "Data explorer");
 +  await p.goBack();
 +  await p.getByRole("heading", { name: "Policy Library", exact: true }).waitFor();
-+  await click(p, "Simulator");
-+  assert.equal(await p.getByLabel("Chart metric").inputValue(), "2");
-+  assert.equal(await p.locator(".key.violet").count(), 1);
++  const copy = await pageFor(1280, 800);
++  await copy.goto(p.url());
++  for (const view of [p, copy]) {
++    await click(view, "Simulator");
++    assert.equal(await view.getByLabel("Chart metric").inputValue(), "2");
++    assert.equal(await view.locator(".key.violet").count(), 1);
++  }
++  await copy.close();
    await p.locator(".plot").press("Home");
    assert.match(await p.locator(".plot-tip").innerText(), /2025/);
    await p.locator(".plot").press("ArrowRight");
-@@ -239,6 +272,15 @@ try {
-   const mobile = await pageFor(390, 844);
-   await mobile.goto(url);
-   await enabled(mobile);
-+  // The default findings should show the whole Change column, including units.
-+  for (const width of [320, 360, 375, 390]) {
-+    await mobile.setViewportSize({ width, height: 844 });
-+    const findings = mobile.locator(".analysis-body .table-wrap");
-+    assert(
-+      await findings.evaluate((el) => el.scrollWidth <= el.clientWidth),
-+      "Default findings overflow at " + width,
-+    );
-+  }
-   await accessible(mobile, "phone");
-   await mobile.locator(".mobile-toggle").click();
-   await mobile.getByRole("slider", { name: "Outreach effectiveness" }).press("End");
+diff --git a/tests/scenarios.mjs b/tests/scenarios.mjs
+index 71ee66d..12b0edd 100644
+--- a/tests/scenarios.mjs
++++ b/tests/scenarios.mjs
+@@ -150,6 +150,7 @@ async function checkStartup(browser, url) {
+   try {
+     await plain.goto(url);
+     assert.match(await plain.locator("body").innerText(), /Enable JavaScript/);
++    assert(await plain.getByRole("link", { name: "Back to the introduction" }).isVisible());
+     await missing.addInitScript(() => {
+       window.DecompressionStream = undefined;
+     });
 diff --git a/ui/Scenarios.tsx b/ui/Scenarios.tsx
-index 6fd53e8..a80d144 100644
+index 007671a..55e68b4 100644
 --- a/ui/Scenarios.tsx
 +++ b/ui/Scenarios.tsx
-@@ -145,7 +145,8 @@ export function SavedDialog({
- }) {
+@@ -140,7 +140,7 @@ export function SavedDialog({
    const [confirm, ask] = useState("");
    const [code, paste] = useState("");
--  const imported = decode(code.trim().split("#simulator/").at(-1) ?? "");
-+  const scenarioLink = /#(?:simulator|library|data)\//;
-+  const imported = decode(code.trim().split(scenarioLink).at(-1) ?? "");
-   const openImported = () => {
-     if (imported)
-       load({ name: "Shared scenario", key: "import", settings: imported, created: Date.now() });
+   const imported = code.trim()
+-    ? parseView(code.trim().replace(/^[^#]*#simulator\//, ""))
++    ? parseView(code.trim().replace(/^[^#]*#(?:simulator|library|data)\//, ""))
+     : undefined;
+   return (
+     <Dialog title="Saved scenarios" close={close}>
 diff --git a/ui/main.tsx b/ui/main.tsx
-index cd63a03..13eccae 100644
+index 92d6801..83d251d 100644
 --- a/ui/main.tsx
 +++ b/ui/main.tsx
-@@ -74,7 +74,8 @@ function App() {
-     const onHash = () => {
-       setPage(getScreen());
-       const parsed = fromUrl();
--      if (parsed) {
-+      // Switching views alone should not clear the chart metric or comparison.
-+      if (parsed && encode(parsed) !== encode(s)) {
-         update(parsed);
-         select(0);
-         compare(undefined);
-@@ -85,7 +86,7 @@ function App() {
+@@ -55,12 +55,11 @@ function readRoute(): Route {
+   const initial: Route = { page: "simulator", view: { settings: defaults(), metric: 0 } };
+   if (!hash || hash === "simulator") return initial;
+   const state = history.state;
+-  const page = hash === "data" || hash === "library" ? hash : "simulator";
+-  if (page === "simulator" && !hash.startsWith("simulator/"))
+-    return { ...initial, error: "The page address is incomplete or unsupported." };
+-  // A library or explorer entry can remember the scenario the user came from.
+-  const code = page === "simulator" ? hash.slice("simulator/".length) : state?.view;
+-  if (typeof code !== "string") return { ...initial, page };
++  // Every view carries the scenario in its address, so it can open in a separate tab.
++  const [, dest, code] = hash.match(/^(simulator|library|data)(?:\/(.*))?$/) ?? [];
++  if (!dest) return { ...initial, error: "The page address is incomplete or unsupported." };
++  const page = dest as Screen;
++  if (code === undefined) return { ...initial, page };
+   const parsed = parseView(code);
+   if (!parsed.view) return { ...initial, error: parsed.error };
+   if (parsed.view.comparison && state?.comparisonKey)
+@@ -132,11 +131,8 @@ function App() {
+   }, [details, error]);
+ 
+   function navigate(next: Route, replace = false) {
+-    const active = next.page === "simulator";
+-    const code = viewCode(next.view);
+-    const hash = active ? "#simulator/" + code : "#" + next.page;
++    const hash = "#" + next.page + "/" + viewCode(next.view);
+     const state = {
+-      view: active ? undefined : code,
+       topic: next.topic,
+       comparisonKey: next.view.comparison?.key,
      };
-     window.addEventListener("hashchange", onHash);
-     return () => window.removeEventListener("hashchange", onHash);
--  }, []);
-+  }, [s]);
-   useEffect(() => {
-     if (!message) return;
-     const id = setTimeout(() => notify(""), 3400);
-@@ -98,8 +99,8 @@ function App() {
-     setPage(dest);
-     show(null);
-     filter(category);
--    if (dest !== "simulator") window.history.pushState(null, "", "#" + dest);
--    else window.history.pushState(null, "", "#simulator/" + encode(settings));
-+    // Every view can open in a separate tab with the current scenario.
-+    window.history.pushState(null, "", "#" + dest + "/" + encode(settings));
-     window.scrollTo(0, 0);
-   }
-   function set(settings: Settings) {
-diff --git a/ui/style.css b/ui/style.css
-index a057046..625ce9c 100644
---- a/ui/style.css
-+++ b/ui/style.css
-@@ -1732,6 +1732,10 @@ dialog::backdrop {
-     padding: 0 var(--space-xs);
-     gap: var(--space-3xs);
-   }
-+  /* Wrap column headings only. Keep amounts and their units together. */
-+  .analysis-body thead th {
-+    white-space: normal;
-+  }
-   /* All four columns, the change included, fit a phone. */
-   .analysis-body :is(th, td):not(:first-child, :last-child) {
-     padding-inline: var(--space-3xs);
-@@ -1742,6 +1746,17 @@ dialog::backdrop {
-   .analysis-body :is(th, td):last-child {
-     padding-left: var(--space-2xs);
-   }
-+  @media (max-width: 22rem) {
-+    .analysis-body .table-wrap {
-+      margin-inline: calc(-1 * var(--space-sm));
-+    }
-+    .analysis-body :is(th, td):first-child {
-+      padding-right: var(--space-3xs);
-+    }
-+    .analysis-body :is(th, td):last-child {
-+      padding-left: var(--space-3xs);
-+    }
-+  }
-   .analysis-body :is(thead th, td) {
-     font-size: var(--text-xs);
-   }
