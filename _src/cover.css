@@ -42,7 +42,7 @@
 }
 .intro p{max-width:24.6em;font-size:var(--text-lead);line-height:1.5;color:var(--body);text-wrap:balance}
 .intro strong{font-weight:640;color:var(--ink);white-space:nowrap}
-.routes{display:flex;gap:var(--space-md);align-items:center;margin-top:clamp(var(--space-lg),3.8svh,44px)}
+.routes{display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;margin-top:clamp(var(--space-lg),3.8svh,44px)}
 
 /* The drag plane, globe, location and orbit use one scale. */
 .world{
